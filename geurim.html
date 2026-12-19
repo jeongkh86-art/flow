@@ -1662,7 +1662,8 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 #7B520A!i
       var NH = 0, NX = 0, acqRE = function (owner, cause, amt, std) { if (!re || a.t === 'right' || !(amt > 0)) return 0; var hv = owner === 'corp' && corpHeavy(corpTo(), a); if (hv) X.acqHv = true; var AR = ACQ.calc({ kind: acqKind(a), cause: cause, owner: owner, price: Math.round(amt), std: Math.round(std), mv: Math.round(amt), share: 100, date: GD, adj: !!a.adj && isHouse(a), cap: !!a.ovc, area: 84, donorOne: houseCnt() === 1, nH: owner === 'person' ? NH : 0, nX: owner === 'person' ? NX : 0, metro: hv ? 'est' : '', corpNew: hv }); if (AR && ((AR.mode && AR.mode !== 'std') || AR.metro)) X.acqHv = true; return a10(AR); };
       if (side === 'kids') {
         kidsIt.push(it);
-        ks.forEach(function (x) {
+        ks.forEach(function (x0) {
+          var x = opt.kf && opt.kf[x0.p.id] != null ? { p: x0.p, s: x0.s * opt.kf[x0.p.id] } : x0; if (!(x.s > 0)) return; /* kf = 수증자별 이번 회차 이전 비율(사람별 자금출처 · 2026-12-20 아빠) */
           NH = houseN(x.p.id); NX = acqX(x.p.id); var v = Math.round(V * x.s), o = KG[x.p.id] || (KG[x.p.id] = { x: x, amt: 0, debt: 0, at: 0, cash: 0 });
           if (k === 'gift') { o.amt += v; o.at += acqRE('person', 'gift', v, pub * x.s); }
           else if (k === 'low') { o.cash += Math.round(price * x.s); o.amt += IGTC.lowBuy({ fmv: v, price: Math.round(price * x.s), related: true }).value || 0; o.at += acqRE('person', 'buy', v, pub * x.s); }
@@ -1721,37 +1722,42 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 #7B520A!i
      회차마다 시가는 연 GR 상승, 앞 회차 증여는 10년이 지나 합산·공제 한도가 새로 시작 */
   function fundOf(id) { var f = (S.fund || {})[id] || {}; return { now: (+f.now || 0) * E8, yr: f.yr != null && f.yr !== '' ? +f.yr * 1e4 : null }; }
   function yrSave(id) { var f = fundOf(id); if (f.yr != null) return { v: f.yr, est: false }; var v = 0; try { var a = Math.max(0, PS(id).after); v = a - a * 0.5; } catch (e) {} return { v: v, est: true }; } /* 수증자 = 세후 소득의 50%를 쓰고 나머지를 모음(2026-12-19 아빠) */
-  function fundPlan(items) {
+  function fundPlan(items) { /* 사람마다 자기 자금출처로 낼 수 있는 만큼만 따로 넘김 — 회차·사람별 이전 비율이 다름(2026-12-20 아빠 「그 사람의 자금출처에 맞춰서」) */
     var KI = items.filter(function (it) { return it.side === 'kids'; }); if (!KI.length) return null;
-    var ids = kidsTo().map(function (x) { return x.p.id; }), av = {}, ys = {}, rows = [], rem = 1;
-    ids.forEach(function (id) { av[id] = fundOf(id).now; ys[id] = yrSave(id); });
-    var needAt = function (f, gm, date) { var r = routeB(KI.map(function (it) { return { a: it.a, k: it.k, side: 'kids', f: f, gm: gm }; }), { needOnly: true, date: date }); if (r.na) return null; var o = {}; r.X.need.forEach(function (x) { o[x.id] = x; }); return { by: o, gift: r.X.gift, acq: r.X.acq }; };
-    var nb = function (q, id) { return q && q.by[id] ? q.by[id].need : 0; };
-    for (var t = 0; t < 4 && rem > 0.0005; t++) {
-      var date = addYD(D0, 10 * t, t), gm = Math.pow(1 + GR, 10 * t);
+    var KS = kidsTo(), ids = KS.map(function (x) { return x.p.id; }), sh = {}, av = {}, ys = {}, rm = {}, rows = [];
+    KS.forEach(function (x) { sh[x.p.id] = x.s; });
+    ids.forEach(function (id) { av[id] = fundOf(id).now; ys[id] = yrSave(id); rm[id] = 1; });
+    var needAt = function (kf, gm, date) { var r = routeB(KI.map(function (it) { return { a: it.a, k: it.k, side: 'kids', gm: gm }; }), { needOnly: true, date: date, kf: kf }); if (r.na) return null; var o = {}; r.X.need.forEach(function (x) { o[x.id] = x; }); return { by: o, gift: r.X.gift, acq: r.X.acq }; };
+    var one = function (id, f, gm, date) { var kf = {}; ids.forEach(function (j) { kf[j] = j === id ? f : 0; }); var q = needAt(kf, gm, date); return q && q.by[id] ? q.by[id].need : 0; };
+    var left = function () { return ids.reduce(function (t, id) { return t + rm[id] * sh[id]; }, 0); };
+    for (var t = 0; t < 4 && left() > 0.0005; t++) {
+      var date = addYD(D0, 10 * t, t), gm = Math.pow(1 + GR, 10 * t), kf = {};
       if (t > 0) ids.forEach(function (id) { av[id] += ys[id].v * 10; });
-      var fb = S.fundBase, srt = ids.slice().sort(function (x, y) { return av[y] - av[x]; }), b = fb && ids.indexOf(fb) >= 0 ? fb : fb === '@min' ? srt[srt.length - 1] : srt[0], f = rem, full = needAt(rem, gm, date); if (!full) return null;
-      if (nb(full, b) > av[b] + 0.5) { var lo = 0, hi = rem; for (var i = 0; i < 22; i++) { var md = (lo + hi) / 2; if (nb(needAt(md, gm, date), b) <= av[b]) lo = md; else hi = md; } f = Math.floor(lo * 1000) / 1000; }
-      var res = f > 0 ? (f === rem ? full : needAt(f, gm, date)) : null;
-      var per = ids.map(function (id) { var nd = nb(res, id); return { id: id, n: nameOf(id), have: av[id], need: nd, short: Math.max(0, nd - av[id]), x: res && res.by[id] }; });
-      rows.push({ t: t, date: date, f: f, base: b, gift: res ? res.gift : 0, acq: res ? res.acq : 0, per: per });
-      per.forEach(function (q) { av[q.id] = Math.max(0, av[q.id] - q.need); });
-      rem = Math.max(0, Math.round((rem - f) * 1000) / 1000);
-      if (f <= 0 && ids.every(function (id) { return ys[id].v <= 0; })) break;
+      ids.forEach(function (id) {
+        var r0 = rm[id], f = r0; if (!(r0 > 0.0005)) { kf[id] = 0; return; }
+        if (one(id, r0, gm, date) > av[id] + 0.5) { var lo = 0, hi = r0; for (var i = 0; i < 22; i++) { var md = (lo + hi) / 2; if (one(id, md, gm, date) <= av[id]) lo = md; else hi = md; } f = Math.floor(lo * 1000) / 1000; }
+        kf[id] = f;
+      });
+      var res = needAt(kf, gm, date); if (!res) return null;
+      var tf = ids.reduce(function (s0, id) { return s0 + kf[id] * sh[id]; }, 0);
+      var per = ids.map(function (id) { var nd = res.by[id] ? res.by[id].need : 0; return { id: id, n: nameOf(id), have: av[id], need: nd, short: Math.max(0, nd - av[id]), f: kf[id], done: Math.round((1 - rm[id] + kf[id]) * 1000) / 1000 }; });
+      rows.push({ t: t, date: date, f: tf, gift: res.gift, acq: res.acq, per: per });
+      per.forEach(function (q) { av[q.id] = Math.max(0, av[q.id] - q.need); rm[q.id] = Math.max(0, Math.round((rm[q.id] - q.f) * 1000) / 1000); });
+      if (tf <= 0 && ids.every(function (id) { return ys[id].v <= 0; })) break;
     }
-    return { rows: rows, rem: rem, ys: ys, ids: ids };
+    return { rows: rows, rem: left(), ys: ys, ids: ids, sh: sh, rm: rm };
   }
-  /* 자금출처 기준 사람 고르기 — 자동(가장 많은 사람) · 가장 적은 사람(아무도 안 모자람) · 특정 사람 (2026-12-19 아빠) */
-  function fbChips(ids, auto) { var c = S.fundBase && ids.indexOf(S.fundBase) >= 0 ? S.fundBase : auto; var L = ids.map(function (id) { return [id, nameOf(id) + ' 기준']; }); return '<div class="pv-fb"><span>지분 산정 기준</span>' + L.map(function (x) { return '<button type="button" data-fb="' + x[0] + '" aria-pressed="' + (c === x[0]) + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>'; }
   function fundCard(items, lab) {
     var fp; try { fp = fundPlan(items); } catch (e) { return '<div class="gm-hint">자금출처 계산 중 문제 : ' + esc(e.message) + '</div>'; } if (!fp || !fp.rows.length) return '';
     var pc = function (v) { return Math.round(v * 1000) / 10 + '%'; };
-    var head = '<tr><th scope="col">회차 · 이전일</th><th scope="col">이전 지분</th><th scope="col">증여세 + 취득세</th>' + fp.ids.map(function (id) { var y = fp.ys[id]; return '<th scope="col">' + esc(nameOf(id)) + '<br><small>연 ' + W(y.v) + (y.est ? ' 추정' : '') + ' 축적</small></th>'; }).join('') + '</tr>';
-    var body = fp.rows.map(function (r) { return '<tr><th scope="row">' + (r.t + 1) + '차 · ' + r.date.replace(/-/g, '.') + (r.t ? '<br><small>앞 회차 + 10년 + 1일</small>' : '') + '</th><td>' + (r.f > 0 ? pc(r.f) : '<span class="z">0</span>') + '<br><small>기준 ' + esc(nameOf(r.base)) + '</small></td><td>' + W(r.gift + r.acq) + '</td>' + r.per.map(function (q) { return '<td>' + (q.short > 0.5 ? '<b class="pv-bad">부족 ' + W(q.short) + '</b>' : (q.need > 0.5 ? '충족' : '—')) + '<br><small>납부 소요액 ' + W(q.need) + ' / 보유자금 ' + W(q.have) + '</small></td>'; }).join('') + '</tr>'; }).join('');
-    var tail = fp.rem > 0.0005 ? '<tr class="na"><th scope="row">미이전 지분</th><td colspan="' + (2 + fp.ids.length) + '">' + pc(fp.rem) + ' · 30년 축적자금으로도 부족 · 연간 축적가능액 입력 또는 수증 지분율 조정 필요</td></tr>' : '';
-    var sh = fp.rows.some(function (r) { return r.per.some(function (q) { return q.short > 0.5; }); });
-    return '<div class="pv-fundbox"><div class="pv-fbh">자금출처 검토 · 분할 이전 계획 — ' + esc(lab) + '<small>납부 소요액 = 증여세 + 취득세 + 저가양수 대가 + 인수 채무 · 1차 = 현재 보유자금, 2차부터 = 직전 이전일 + 10년 + 1일까지 축적자금 · 이전 지분 산정 기준 수증자 선택</small></div>' + fbChips(fp.ids, fp.rows[0].base) + '<div class="pv-tw"><table class="pv-all pv-fund"><thead>' + head + '</thead><tbody>' + body + tail + '</tbody></table></div><div class="pv-nal">' + (fp.rows.length === 1 && fp.rows[0].f >= 0.9995 ? '1차 일시 이전 가능' : '일시 이전 시 자금출처 부족 → ' + fp.rows.length + '회 분할 이전') + (sh ? ' · 빨간 부족액 = 해당 수증자 자금출처 부족분(같은 지분율 수증 가정)' : '') + ' · 아래 비교표 세금 합계 = 일시 이전 기준</div></div>';
+    var head = '<tr><th scope="col">회차 · 이전일</th><th scope="col">이전 지분 합계<br><small>증여자 몫 기준</small></th><th scope="col">증여세 + 취득세</th>' + fp.ids.map(function (id) { var y = fp.ys[id]; return '<th scope="col">' + esc(nameOf(id)) + ' <small>(' + pc(fp.sh[id]) + ')</small><br><small>연 ' + W(y.v) + (y.est ? ' 추정' : '') + ' 축적</small></th>'; }).join('') + '</tr>';
+    var body = fp.rows.map(function (r) { return '<tr><th scope="row">' + (r.t + 1) + '차 · ' + r.date.replace(/-/g, '.') + (r.t ? '<br><small>앞 회차 + 10년 + 1일</small>' : '') + '</th><td>' + (r.f > 0 ? pc(r.f) : '<span class="z">0</span>') + '</td><td>' + W(r.gift + r.acq) + '</td>' + r.per.map(function (q) { return '<td>' + (q.f > 0 ? '<b>이전 ' + pc(q.f) + '</b> <small>· 누적 ' + pc(q.done) + '</small>' : (q.done >= 0.9995 ? '<small>이전 끝</small>' : '<b class="pv-bad">이번 이전 0</b>')) + '<br><small>납부 소요액 ' + W(q.need) + ' / 보유자금 ' + W(q.have) + '</small></td>'; }).join('') + '</tr>'; }).join('');
+    var lf = fp.ids.filter(function (id) { return fp.rm[id] > 0.0005; });
+    var tail = lf.length ? '<tr class="na"><th scope="row">미이전 지분</th><td colspan="' + (2 + fp.ids.length) + '">' + lf.map(function (id) { return esc(nameOf(id)) + ' 몫의 ' + pc(fp.rm[id]); }).join(' · ') + ' · 30년 축적자금으로도 부족 · 연간 축적가능액 입력 또는 수증 지분율 조정 필요</td></tr>' : '';
+    var nR = fp.rows.filter(function (r) { return r.f > 0; }).length;
+    return '<div class="pv-fundbox"><div class="pv-fbh">자금출처 검토 · 분할 이전 계획 — ' + esc(lab) + '<small>납부 소요액 = 증여세 + 취득세 + 저가양수 대가 + 인수 채무 · 수증자마다 자기 자금출처로 낼 수 있는 만큼 따로 이전 · 1차 = 현재 보유자금, 2차부터 = 직전 이전일 + 10년 + 1일까지 축적자금 · 사람 칸 % = 그 사람 몫 중 이전 비율</small></div><div class="pv-tw"><table class="pv-all pv-fund"><thead>' + head + '</thead><tbody>' + body + tail + '</tbody></table></div><div class="pv-nal">' + (nR <= 1 && !lf.length && fp.rows[0].f >= 0.9995 ? '1차 일시 이전 가능' : '일시 이전 시 자금출처 부족 → 사람별 ' + fp.rows.length + '회 분할 이전') + ' · 아래 비교표 세금 합계 = 일시 이전 기준</div></div>';
   }
+
   /* 증여자 ${GY}년 소득세·보유세·건보료 (세금 합계에 들어감 · 받는 쪽은 늘어나는 만큼만) */
   function own10(ps) { return { it: ps.T.total * GY, prop: (ps.H.total - ps.H.jbs) * GY, jbs: ps.H.jbs * GY, hi: (ps.hi || 0) * GY }; }
   function keepWay() { var ps = PS(GV()), o = own10(ps), ih = inhTax(base10()); return { key: 'keep', base: true, now: 0, d10: 0, inh: ih, own: o, X: { acq: 0, gift: 0, gby: [], cgt: 0, ctax: 0, cgift: 0, cgsum: 0, prior: 0, pcred: 0 }, rcv: { hold: 0, inc: 0 }, total: ih + ps.taxes * GY }; }
