@@ -2283,6 +2283,7 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
       : '<div class="pv-hero"><span>' + (nGo ? '체크한 재산 ' + (nGo === nAll ? nAll + '건을 모두' : nAll + '건 중 ' + nGo + '건을') + ' 위 방법대로 이전 시 · 세금 합계 ' + W(P1.total) : '전부 「미이전」 → 현상유지와 동일') + '</span><b>' + (df === 0 ? '현상유지와 같음' : '현상유지보다 ' + W(Math.abs(df)) + (df < 0 ? ' 적음' : ' 많음')) + '</b><em>' + (P1ref ? REFT + '(가업상속공제 길을 골라서 참고 값 · 추천 조합에서는 뺌) · ' : '') + '현상유지 = 아무것도 안 이전하고 ' + GY + '년 뒤 상속 · 세금 합계 ' + W(base0) + '</em></div>';
     S._cur = P1.na ? null : snap(own.map(function (a) { var k = S.plan[a.id] || S._rec[a.id]; return [a.name, optName(k)]; }), P1, base0);
     if (!P1.na && items.length) h += '<div class="pv-bkh">이 플랜 세목별 · 어디서 줄고 어디서 늘었나</div>' + brk(P1, KW, '이 플랜');
+    if (!P1.na && items.length) h += rankList([{ lab: '현상유지', now: 0, inh: KW.inh, total: KW.total, base: true }, { lab: '이 플랜', now: P1.now, inh: P1.inh, total: P1.total }], base0, '현상유지'); /* 2026-12-20 아빠 「두줄막대만 되살려서 올려」 */
     if (!P1.na && items.length) { try { h += perChart(periods(function () { var k0 = keepWay(), p1 = routeB(items); return [{ key: 'keep', lab: '현상유지', total: k0.total, base: true }, { key: 'plan', lab: '이 플랜', total: p1.na ? null : p1.total }]; }), '상속개시 시점별 비교 그래프'); } catch (e) {} }
     el.innerHTML = h + foot; bindCmp();
   }
