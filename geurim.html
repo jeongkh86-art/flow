@@ -1274,6 +1274,7 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
 #pkRoot .pv-nbadd{font:inherit;font-size:16px;font-weight:700;color:var(--s-acc,#2F3330);background:#FFFFFF;border:1.5px solid var(--s-acc,#2F3330);border-radius:999px;padding:11px 22px;margin-left:10px;cursor:pointer}
 #pkRoot .pv-nbrow{margin:10px 0 0;padding:10px 14px;border-radius:10px;background:var(--s-hl-soft,#EEF3E8);border:1px solid var(--s-line2,#D7D7D7);font-size:15px;color:var(--s-ink,#212121);word-break:keep-all}
 #pkRoot .pv-nbrow button{font:inherit;font-size:14px;font-weight:700;padding:3px 12px;border-radius:999px;border:1px solid var(--s-acc,#2F3330);background:#FFFFFF;color:var(--s-acc,#2F3330);cursor:pointer;margin-left:6px}
+#pkRoot .pv-nb th small.pv-nbs{display:block;font-size:12px;font-weight:400;margin-top:2px;color:var(--s-sub,#707070)}
 #pkRoot .pv-nbrow small{color:var(--s-sub,#707070);margin-left:4px}
 #pkRoot .pv-ln{display:block;font-size:12px;font-weight:400;color:var(--s-sub,#707070);margin-top:2px}#pkRoot .pv-ln.ov{color:#B0695D}
 </style></head><body><div class="wrap gm-wide" id="pkRoot">
@@ -2073,39 +2074,70 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
        법인 = 취득세(대도시 설립 5년 안 중과) + 해마다 재산세·종부세(법인) + 법인세(월세 − 보유세 − 대출이자) · 감가상각·배당·청산 세금 뺌 */
   function nbAsset() { var n = S.nb; if (!n) return null; var o = {}; o[GV()] = 100; return { id: 'nbx', t: n.t === 'land' ? 'land' : 'bldg', name: n.name || '새로 살 재산', val: +n.val || 0, pub: n.pub != null && n.pub !== '' ? +n.pub : null, rent: n.t === 'land' ? 0 : +n.rent || 0, dep: n.t === 'land' ? 0 : +n.dep || 0, loan: +n.loan || 0, ovc: !!n.ovc, own: o, ad: D0.slice(0, 7).replace('-', '.'), ap: +n.val || 0, nbx: true }; }
   function nbWays() {
-    var a = nbAsset(), g = GV(), V = Math.round(a.val * E8), pub = Math.round(pubOf(a) * E8), DB = Math.round(debtOf(a) * E8), K = keepWay(), ps0 = PS(g);
-    var acq = function (owner, hv) { return a10(ACQ.calc({ kind: acqKind(a), cause: 'buy', owner: owner, price: V, std: pub, mv: V, share: 100, date: D0, adj: false, cap: !!a.ovc, area: 84, donorOne: houseCnt() === 1, nH: owner === 'person' ? houseN(g) : 0, nX: owner === 'person' ? acqX(g) : 0, metro: hv ? 'est' : '', corpNew: hv })); };
+    var a = nbAsset(), g = GV(), V = Math.round(a.val * E8), pub = Math.round(pubOf(a) * E8), DB = Math.round(debtOf(a) * E8), Np = Math.max(0, V - DB), K = keepWay(), ps0 = PS(g), c = corpTo(), ks = kidsTo();
+    var acq = function (owner, hv, f, id) { f = f == null ? 1 : f; return a10(ACQ.calc({ kind: acqKind(a), cause: 'buy', owner: owner, price: Math.round(V * f), std: Math.round(pub * f), mv: Math.round(V * f), share: 100, date: D0, adj: false, cap: !!a.ovc, area: 84, donorOne: houseCnt() === 1, nH: owner === 'person' ? houseN(id || g) : 0, nX: owner === 'person' ? acqX(id || g) : 0, metro: hv ? 'est' : '', corpNew: hv })); };
+    var inhOf = function (adj, PR) { var B = grownB(null, false, ps0, -adj); B.fin = Math.max(0, B.fin - adj); return p10(inhR(B, PR)); };
+    var mk = function (o) { o.now = o.now || 0; o.gift = o.gift || 0; o.prop = o.prop || 0; o.inc = o.inc || 0; o.ctax = o.ctax || 0; o.total = o.now + o.gift + o.prop + o.inc + o.ctax + o.inh; o.short = o.short || []; return o; };
+    var base0 = function () { return { prop: ps0.H.total * GY, inc: (ps0.T.total + (ps0.hi || 0)) * GY }; };
+    var W2 = [];
+    /* 1) 증여자 개인 매입(기준) */
     var aP = acq('person', false), nP = V + aP - DB, psP, ihP;
     S.assets.push(a); try { psP = PS(g); var B = grownB(null, false, psP, -nP); B.fin = Math.max(0, B.fin - nP); ihP = p10(inhR(B)); } finally { S.assets = S.assets.filter(function (x) { return x !== a; }); }
-    var P = { key: 'nbP', base: true, lab: gnm() + ' 개인 매입', now: aP, inh: ihP, prop: psP.H.total * GY, inc: (psP.T.total + (psP.hi || 0)) * GY, ctax: 0, total: aP + ihP + psP.taxes * GY, need: nP, dRent: (psP.after - ps0.after) };
-    var c = corpTo(), C;
-    if (!c) C = { key: 'nbC', na: '② 가계도에 자녀법인 추가 필요', lab: '자녀법인 매입' };
-    else { var hv = corpHeavy(c, a), aC = acq('corp', hv), nC = V + aC - DB, cap = lnCap(), Lf = Math.max(0, Math.min(nC, isFinite(cap) ? Math.floor(cap / 1e6) * 1e6 : nC)), bank = Math.max(0, nC - Lf), hc = holdL([{ a: a, r: 1, d: 1 }], '법인', 0).total, ic = (+a.loan || 0) * E8 * IR + bank * IR, rentY = (+a.rent || 0) * 12 * 1e4, ct = Math.max(0, rentY - hc - ic) * CT * 1.1, e = lnEng(Lf);
-      C = { key: 'nbC', lab: c.n + ' 매입', now: aC, inh: K.inh, prop: (ps0.H.total + hc) * GY, inc: (ps0.T.total + (ps0.hi || 0)) * GY, ctax: ct * GY, total: K.total + aC + (hc + ct) * GY, hv: hv, need: nC, lf: Lf, bank: bank, ben: e ? e.maxBenefit : Lf * 0.046 * lnMx(), ic: ic, hc: hc, ct: ct, rentY: rentY }; }
-    return { a: a, V: V, P: P, C: C };
+    W2.push(mk({ key: 'nbP', base: true, lab: gnm() + ' 개인 매입', now: aP, inh: ihP, prop: psP.H.total * GY, inc: (psP.T.total + (psP.hi || 0)) * GY, fl: '매입 자금 ' + W(nP) + '(매입가 ' + W(V) + ' + 취득세 ' + W(aP) + (DB ? ' − 담보대출·보증금 ' + W(DB) : '') + ') ' + gnm() + ' 예금 등에서 · 월세 = 종합소득 합산 · 보유세 = 기존 재산과 합산' }));
+    /* 2) 자녀·손자녀 개인 : 매입대금(− 담보대출·보증금) 현금 증여 → 수증 지분대로 매입 · 증여세·취득세는 수증자 자금출처로 */
+    if (!ks.length) W2.push({ key: 'nbK', lab: '자녀·손자녀 개인 · 현금 증여 후 매입', na: '② 수증자(자녀·손자녀) 체크 필요' });
+    else { var PR = { amt: 0, base: 0, tax: 0, heir: 0, nhB: 0, nhT: 0 }, o2 = { gift: 0, now: 0, dh: 0, di: 0, short: [], nm: [] };
+      ks.forEach(function (x) { var id = x.p.id, gi = Math.round(Np * x.s), gr = gi > 0 ? IGTC.gift(Object.assign({ amount: gi }, relOf(id, D0), priorArg(id, D0))) : null, gt = gr ? p10(gr) : 0, ai = acq('person', false, x.s, id), have = fundOf(id).now, sh0 = Math.max(0, gt + ai - have);
+        o2.gift += gt; o2.now += ai; if (sh0 > 0.5) o2.short.push([x.p.n, sh0]); o2.nm.push(x.p.n + ' ' + Math.round(x.s * 1000) / 10 + '% 증여 ' + W(gi) + ' · 증여세 ' + W(gt) + ' · 취득세 ' + W(ai));
+        var rt = relTo(id), hr = rt.rel === 'child' || rt.rel === 'spouse'; if (gi > 0 && GY < (hr ? 10 : 5)) { var bs = gr ? Math.max(0, (gr.taxBase || 0) - (gr.priorGiftTaxBase || 0)) : 0; PR.amt += gi; PR.base += bs; PR.tax += gt; if (hr) PR.heir += gi; else { PR.nhB += bs; PR.nhT += gt; } }
+        if (!x.p.par) { var q0 = PS(id), q1 = PS(id, { add: [{ a: a, r: x.s, d: x.s }] }); o2.dh += q1.H.total - q0.H.total; o2.di += (q1.taxes - q1.H.total) - (q0.taxes - q0.H.total); } });
+      var b2 = base0(); W2.push(mk({ key: 'nbK', lab: '자녀·손자녀 개인 · 현금 증여 후 매입', now: o2.now, gift: o2.gift, prop: b2.prop + o2.dh * GY, inc: b2.inc + o2.di * GY, inh: inhOf(Np, PR), short: o2.short, fl: '현금 증여 ' + W(Np) + ' → ' + o2.nm.join(' / ') + ' · 증여세·취득세 = 수증자 자금출처(② 칸)에서' })); }
+    /* 3~5) 자녀법인 */
+    var CL = '자녀법인 · 대여 후 매입', CGN = '자녀법인 · 현금 증여 후 매입', CMN = '자녀법인 · 일부 대여 + 나머지 증여';
+    if (!c) [['nbCG', CGN], ['nbC', CL], ['nbCM', CMN]].forEach(function (x) { W2.push({ key: x[0], lab: x[1], na: '② 가계도에 자녀법인 추가 필요' }); });
+    else {
+      var hv = corpHeavy(c, a), aC = acq('corp', hv), hc = holdL([{ a: a, r: 1, d: 1 }], '법인', 0).total, rentY = (+a.rent || 0) * 12 * 1e4, cf = c.fund != null && c.fund !== '' ? +c.fund * E8 : 0, cap = lnCap(), capR = isFinite(cap) ? Math.floor(cap / 1e6) * 1e6 : Infinity, b3 = base0();
+      var yr = function (bank) { var ic = (+a.loan || 0) * E8 * IR + bank * IR; return { ic: ic, ct: Math.max(0, rentY - hc - ic) * CT * 1.1 }; };
+      var shHold = function (gc, L) { (gc.rows || []).forEach(function (r, i) { var o = c.own[i]; if (!o || !(r.payable > 0)) return; var have = fundOf(o[0]).now, s0 = r.payable - have; if (s0 > 0.5) L.push([nameOf(o[0]), s0]); }); };
+      var cgGift = function (G, intY) { var g1 = IGTC.corpGift({ amount: G, holders: holders(c), date: D0 }), gx = g1.giftTaxTotal || 0, gr0 = g1; if (intY > 0) { gr0 = IGTC.corpGift({ amount: G + intY, national: Math.max(0, g1.national || 0), holders: holders(c), date: D0 }); gx = gr0.giftTaxTotal || 0; } return { ctx: g1.corpTaxWithLocal || 0, gx: gx, rows: gr0, sp: gr0.special }; };
+      /* 3) 법인 현금 증여 : 매입대금 증여 · 취득세·법인세 = 법인 자금(② 법인 칸), 주주 증여세 = 주주 자금출처 */
+      var q3 = cgGift(Np, 0), y3 = yr(0), s3 = []; if (aC + q3.ctx - cf > 0.5) s3.push([c.n, aC + q3.ctx - cf]); shHold(q3.rows, s3);
+      var PR3 = GY < 5 ? { amt: Np, base: Np, tax: 0, heir: 0, nhB: Np, nhT: 0 } : null;
+      W2.push(mk({ key: 'nbCG', lab: CGN, hv: hv, now: aC, gift: q3.gx, ctax: q3.ctx + y3.ct * GY, prop: b3.prop + hc * GY, inc: b3.inc, inh: inhOf(Np, PR3), short: s3, fl: '현금 증여 ' + W(Np) + ' · 법인세(자산수증이익) ' + W(q3.ctx) + ' · 주주 증여세 ' + W(q3.gx) + (q3.sp ? '' : '(특정법인 아님)') + ' · 취득세·법인세 = 법인 자금, 주주 증여세 = 주주 자금출처 · 법인세 연 ' + W(y3.ct) + '(월세 − 보유세 − 대출이자)' }));
+      /* 4) 법인 대여 : 대여 한도(주주 연 이익 1억 미만)까지 + 넘는 몫 은행대출 · 취득세도 빌린 돈으로 */
+      var nC = V + aC - DB, Lf = Math.max(0, Math.min(nC, capR)), bank = Math.max(0, nC - Lf), y4 = yr(bank), e4 = lnEng(Lf);
+      W2.push(mk({ key: 'nbC', lab: CL, hv: hv, now: aC, ctax: y4.ct * GY, prop: b3.prop + hc * GY, inc: b3.inc, inh: K.inh, fl: '매입 자금 ' + W(nC) + ' = ' + gnm() + ' 무이자 대여 ' + W(Lf) + '(주주 연 이익 최대 ' + W(e4 ? e4.maxBenefit : Lf * 0.046 * lnMx()) + ' / 한도 1억)' + (bank > 0.5 ? ' + 은행대출 ' + W(bank) + '(연 ' + Math.round(IR * 1000) / 10 + '% · 이자 연 ' + W(bank * IR) + ')' : '') + ' · 법인세 연 ' + W(y4.ct) + ' · ' + gnm() + ' 상속재산엔 대여금 원금' }));
+      /* 5) 일부 대여 + 나머지 증여 : 매입대금을 대여 한도까지 빌리고 나머지 증여 · 첫해 무이자 이익 + 증여 합쳐 주주마다 1억 판정(1회) · 취득세·법인세 = 법인 자금 */
+      var L5 = Math.max(0, Math.min(Np, capR)), G5 = Np - L5;
+      if (!(G5 > 0.5)) W2.push({ key: 'nbCM', lab: CMN, na: '매입대금이 대여 한도(' + W(capR) + ') 안 → 증여 몫 없음 · 「' + CL + '」과 같음' });
+      else { var q5 = cgGift(G5, Math.round(L5 * (IGTC.R && IGTC.R.sp45 && IGTC.R.sp45.loanRate || 0.046))), y5 = yr(0), s5 = []; if (aC + q5.ctx - cf > 0.5) s5.push([c.n, aC + q5.ctx - cf]); shHold(q5.rows, s5);
+        var PR5 = GY < 5 ? { amt: G5, base: G5, tax: 0, heir: 0, nhB: G5, nhT: 0 } : null;
+        W2.push(mk({ key: 'nbCM', lab: CMN, hv: hv, now: aC, gift: q5.gx, ctax: q5.ctx + y5.ct * GY, prop: b3.prop + hc * GY, inc: b3.inc, inh: inhOf(G5, PR5), short: s5, fl: '대여 ' + W(L5) + ' + 증여 ' + W(G5) + ' · 법인세(자산수증이익) ' + W(q5.ctx) + ' · 주주 증여세 ' + W(q5.gx) + '(증여 + 첫해 무이자 이익 합쳐 주주마다 1억 판정)' + ' · 취득세·법인세 = 법인 자금, 주주 증여세 = 주주 자금출처 · 법인세 연 ' + W(y5.ct) })); }
+    }
+    return { a: a, V: V, W: W2 };
   }
   function nbSec() {
-    var h = '<section class="gm-sec" id="nbSec"><div class="gm-h">신규 취득 비교' + (S.nb ? ' — ' + esc(S.nb.name || '새로 살 재산') : '') + ' <small class="pv-hs">새로 살 부동산 · ' + esc(gnm()) + ' 개인 매입 vs 자녀법인 매입 · 세금 합계 = 취득세 + ' + GY + '년 보유세·소득세·건보료·법인세 + ' + GY + '년 뒤 상속세</small></div>';
+    var h = '<section class="gm-sec" id="nbSec"><div class="gm-h">신규 취득 비교' + (S.nb ? ' — ' + esc(S.nb.name || '새로 살 재산') : '') + ' <small class="pv-hs">새로 살 부동산 · 누가 어떤 돈으로 사나 · 세금 합계 = 취득세 + 증여세 + ' + GY + '년 보유세·소득세·건보료·법인세 + ' + GY + '년 뒤 상속세</small></div>';
     if (!S.nb) return h + '<div class="gm-hint">① 현재 자산의 「＋ 새로 살 재산」으로 매입가 입력 시 비교</div></section>';
     if (!ENG) return h + '<div class="gm-hint">기존 계산기에서 계산 엔진 불러오는 중…</div></section>';
     if (!(+S.nb.val > 0)) return h + '<div class="gm-hint">매입가 입력 필요</div></section>';
     var R; try { R = nbWays(); } catch (e) { return h + '<div class="gm-hint">계산 중 문제 : ' + esc(e.message) + '</div></section>'; }
-    var P = R.P, C = R.C, rows = [P].concat(C.na ? [] : [C]), best = !C.na && C.total < P.total - 0.5 ? C : P, df = C.na ? 0 : C.total - P.total;
-    h += C.na ? '<div class="pv-hero"><span>자녀법인 매입</span><b>계산 못 함</b><em>' + esc(C.na) + '</em></div>'
-      : '<div class="pv-hero' + (best === P ? ' red' : '') + '"><span>' + (best === P ? '자녀법인 매입 실익 없음' : '최소 세부담 방법 · ' + esc(C.lab)) + '</span><b>' + W(Math.abs(df)) + (df < 0 ? ' 적음' : df > 0 ? ' 많음' : ' 같음') + '</b><em>' + esc(P.lab) + ' 대비 · 세금 합계 ' + W(C.total) + ' (' + esc(P.lab) + ' ' + W(P.total) + ')</em></div>';
-    var COL = [['취득세', 'now'], ['재산세·종부세<br><small>' + GY + '년</small>', 'prop'], ['소득세·건보료<br><small>' + GY + '년 · ' + esc(gnm()) + '</small>', 'inc'], ['법인세<br><small>' + GY + '년 · 임대수익</small>', 'ctax'], [GY + '년 뒤 상속세', 'inh']];
-    var tb = rows.map(function (w) { var d = w.total - P.total; return '<tr class="' + (w === best ? 'best' : '') + (w.base ? ' base' : '') + '"><th scope="row">' + esc(w.lab) + (w === best ? ' <i class="pv-rec">' + (w.base ? '유지' : '가장 적음') + '</i>' : '') + (w.hv ? ' <i class="pv-hv" title="대도시(과밀억제권역) 설립 5년 안 법인 부동산 취득 중과(지방세법 §13②)">중과</i>' : '') + '</th>' +
-      COL.map(function (c) { var v = w[c[1]] || 0, dd = v - (P[c[1]] || 0); return '<td>' + W(v) + (w.base || Math.abs(dd) < 0.5 ? '' : '<small>' + sgn(dd) + '</small>') + '</td>'; }).join('') + '<td class="tt">' + W(w.total) + '</td><td class="df">' + (w.base ? '기준' : sgn(d, '같음')) + '</td></tr>'; }).join('');
-    if (C.na) tb += '<tr class="na"><th scope="row">자녀법인 매입</th><td colspan="' + (COL.length + 2) + '">못 씀 · ' + esc(C.na) + '</td></tr>';
-    h += '<div class="pv-tw"><table class="pv-all pv-nb"><thead><tr><th scope="col">누가 사나</th>' + COL.map(function (c) { return '<th scope="col">' + c[0] + '</th>'; }).join('') + '<th scope="col">세금 합계</th><th scope="col">' + esc(P.lab) + ' 대비</th></tr></thead><tbody>' + tb + '</tbody></table></div>';
-    var fl = '<b>' + esc(P.lab) + '</b> 매입 자금 ' + W(P.need) + '(매입가 ' + W(R.V) + ' + 취득세 ' + W(P.now) + (debtOf(R.a) ? ' − 담보대출·보증금 ' + W(debtOf(R.a) * E8) : '') + ') 예금 등에서 · 월세 = 종합소득 합산(대출이자·보유세 뺌) · 보유세 = 기존 재산과 합산';
-    if (!C.na) fl += '<br><b>' + esc(C.lab) + '</b> 매입 자금 ' + W(C.need) + ' = ' + esc(gnm()) + ' 무이자 대여 ' + W(C.lf) + ' <span class="pv-ln' + (C.ben >= 1e8 ? ' ov' : '') + '" style="display:inline">주주 연 이익 최대 ' + W(C.ben) + ' / 한도 1억</span>' + (C.bank > 0.5 ? ' + 은행대출 ' + W(C.bank) + '(연 ' + Math.round(IR * 1000) / 10 + '% · 이자 연 ' + W(C.bank * IR) + ')' : '') + ' · 법인세 연 ' + W(C.ct) + '(월세 ' + W(C.rentY) + ' − 보유세 ' + W(C.hc) + ' − 대출이자 ' + W(C.ic) + ' · 19% + 지방소득세) · ' + esc(gnm()) + ' 상속재산엔 대여금 원금만';
-    h += '<div class="pv-nal">' + fl + '</div>';
-    if (!C.na) {
-      h += taxBars(rows.map(function (w) { return { lab: w.lab, now: w.now, inh: w.inh, total: w.total, base: !!w.base }; }), P.total, '누가 사나 · 세금 비교 그래프').replace(/현상유지/g, '개인 매입').replace(/소득세·보유세·건보료/g, '소득세·보유세·건보료·법인세');
-      try { h += perChart(periods(function () { var Q = nbWays(); return [{ key: 'nbP', lab: Q.P.lab, total: Q.P.total, base: true }, { key: 'nbC', lab: Q.C.lab, total: Q.C.na ? null : Q.C.total }]; }), '상속개시 시점별 · 누가 사나').replace(/현상유지/g, '개인 매입').replace(/이전 실익 없음/g, '자녀법인 매입 실익 없음').replace(/미이전/g, '개인 매입').replace(/이 플랜/g, '자녀법인 매입'); } catch (e) {}
+    var P = R.W[0], ok = R.W.filter(function (w) { return !w.na; }), best = ok.slice().sort(function (x, y) { return x.total - y.total; })[0], df = best.total - P.total;
+    h += best.base ? '<div class="pv-hero red"><span>' + esc(P.lab) + '이 가장 적음</span><b>다른 방법 실익 없음</b><em>세금 합계 ' + W(P.total) + '</em></div>'
+      : '<div class="pv-hero"><span>최소 세부담 방법 · ' + esc(best.lab) + '</span><b>' + W(-df) + ' 적음</b><em>' + esc(P.lab) + ' 대비 · 세금 합계 ' + W(best.total) + ' (' + esc(P.lab) + ' ' + W(P.total) + ')</em></div>';
+    var COL = [['취득세', 'now'], ['증여세<br><small>수증자·주주</small>', 'gift'], ['재산세·종부세<br><small>' + GY + '년</small>', 'prop'], ['소득세·건보료<br><small>' + GY + '년</small>', 'inc'], ['법인세<br><small>증여분 + ' + GY + '년 임대</small>', 'ctax'], [GY + '년 뒤 상속세', 'inh']];
+    var tb = R.W.map(function (w) {
+      if (w.na) return '<tr class="na"><th scope="row">' + esc(w.lab) + '</th><td colspan="' + (COL.length + 2) + '">못 씀 · ' + esc(w.na) + '</td></tr>';
+      var d = w.total - P.total, sh = w.short.length ? '<small class="pv-nbs"><b class="pv-bad">자금 부족</b> ' + w.short.map(function (x) { return esc(x[0]) + ' ' + W(x[1]); }).join(' · ') + '</small>' : '';
+      return '<tr class="' + (w === best ? 'best' : '') + (w.base ? ' base' : '') + '"><th scope="row">' + esc(w.lab) + (w === best ? ' <i class="pv-rec">' + (w.base ? '유지' : '가장 적음') + '</i>' : '') + (w.hv ? ' <i class="pv-hv" title="대도시(과밀억제권역) 설립 5년 안 법인 부동산 취득 중과(지방세법 §13②)">중과</i>' : '') + sh + '</th>' +
+        COL.map(function (c) { var v = w[c[1]] || 0, dd = v - (P[c[1]] || 0); return '<td>' + W(v) + (w.base || Math.abs(dd) < 0.5 ? '' : '<small>' + sgn(dd) + '</small>') + '</td>'; }).join('') + '<td class="tt">' + W(w.total) + '</td><td class="df">' + (w.base ? '기준' : sgn(d, '같음')) + '</td></tr>'; }).join('');
+    h += '<div class="pv-tw"><table class="pv-all pv-nb"><thead><tr><th scope="col">누가 · 어떤 돈으로</th>' + COL.map(function (c) { return '<th scope="col">' + c[0] + '</th>'; }).join('') + '<th scope="col">세금 합계</th><th scope="col">' + esc(P.lab) + ' 대비</th></tr></thead><tbody>' + tb + '</tbody></table></div>';
+    h += '<div class="pv-nal">' + ok.map(function (w) { return '<b>' + esc(w.lab) + '</b> ' + w.fl; }).join('<br>') + '<br>자금 부족 = 수증자·주주는 ② 자금출처 칸 지금 돈, 법인은 법인 칸 자금으로 세금을 내고 모자라는 몫(순위엔 그대로 넣음)</div>';
+    if (ok.length > 1) {
+      h += taxBars(ok.map(function (w) { return { lab: w.lab, now: w.now + w.gift, inh: w.inh, total: w.total, base: !!w.base }; }), P.total, '누가 · 어떤 돈으로 · 세금 비교 그래프').replace(/현상유지/g, '개인 매입').replace(/소득세·보유세·건보료/g, '소득세·보유세·건보료·법인세');
+      try { h += perChart(periods(function () { var Q = nbWays(); return Q.W.map(function (w) { return { key: w.key, lab: w.lab, total: w.na ? null : w.total, base: !!w.base }; }); }), '상속개시 시점별 · 누가 · 어떤 돈으로').replace(/현상유지/g, '개인 매입').replace(/이전 실익 없음/g, '개인 매입 유지가 가장 적음').replace(/미이전/g, '개인 매입').replace(/이 플랜/g, '이 방법'); } catch (e) {}
     }
-    h += '<details class="pv-more"><summary>신규 취득 계산 가정</summary><div class="gm-hint">매입일 ' + D0.replace(/-/g, '.') + ' · 상속개시 = ' + GY + '년 + 1일 뒤 · 시가 연 ' + Math.round(GR * 1000) / 10 + '% 상승 · 기준시가 빈칸 = 시가 × 69% · 개인 매입 자금은 예금 등에서 나간 것으로 봄(모자라도 그대로) · 법인 = 대도시(과밀억제권역) 설립 5년 안이면 취득세 중과 · 증여자 대여금은 상환 없음, 무이자 이익 주주별 연 1억 미만 한도까지만 빌리고 넘는 몫 은행대출 · 법인세 = 월세 − 보유세 − 대출이자에 19%(지방소득세 포함 20.9%) · 감가상각·간주임대료(법인)·대여 이자소득 감소 미반영 · 법인 이익을 배당·청산으로 꺼낼 때 자녀 세금은 숫자에 없음(별도 검토)</div></details>';
+    h += '<details class="pv-more"><summary>신규 취득 계산 가정</summary><div class="gm-hint">매입일 ' + D0.replace(/-/g, '.') + ' · 상속개시 = ' + GY + '년 + 1일 뒤 · 시가 연 ' + Math.round(GR * 1000) / 10 + '% 상승 · 기준시가 빈칸 = 시가 × 69% · 담보대출·보증금은 모든 방법에 같게 · 개인 매입 자금은 예금 등에서(모자라도 그대로) · 현금 증여 = 매입가 − 담보대출·보증금, 증여세·취득세는 받는 쪽 돈 · 사전증여 합산 = 상속인 10년·손자녀·법인 5년 안 · 법인 = 대도시(과밀억제권역) 설립 5년 안이면 취득세 중과 · 대여금 상환 없음, 무이자 이익 주주별 연 1억 미만 한도(백만원 내림) · 대여 후 매입은 넘는 몫 은행대출(연 ' + Math.round(IR * 1000) / 10 + '%) · 법인세 = 증여받은 해 자산수증이익 + 해마다 (월세 − 보유세 − 대출이자) × 19%(지방소득세 포함 20.9%) · 감가상각·간주임대료(법인)·대여 이자소득 감소 미반영 · 법인 이익을 배당·청산으로 꺼낼 때 자녀 세금은 숫자에 없음</div></details>';
     return h + '</section>';
   }
   function popNb() {
