@@ -1310,6 +1310,20 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
 #pkRoot .pv-bks{margin:8px 0 0!important;padding:10px 14px!important;border-radius:10px;background:#EEF3E8!important;border:1px solid #DCE1D3;font-size:15px!important;font-weight:700}
 #pkRoot .pv-bks.dn{color:#3F6A3A!important}#pkRoot .pv-bks.up{color:#9A5548!important;background:#F7EEEB!important;border-color:#EBD6D0}
 @media (max-width:600px){#pkRoot .pv-bk{min-width:640px}#pkRoot .pv-bk .dvc{min-width:120px}#pkRoot .pv-bk tbody th{white-space:normal;min-width:150px}}
+#pkRoot .pv-wf{margin:12px 0 6px;padding:12px 14px;border:1px solid #DCE1D3;border-radius:12px;background:#FFFFFF}
+#pkRoot .pv-wf-h{font-weight:800;font-size:15px;color:#2F3330;margin:0 0 8px}#pkRoot .pv-wf-h small{font-weight:400;font-size:12px;color:#707070;margin-left:6px}
+#pkRoot .pv-wf .dn{color:#4E7A48}#pkRoot .pv-wf .up{color:#B0695D}
+#pkRoot .pv-wf-r{display:grid;grid-template-columns:minmax(150px,280px) minmax(0,1fr) 120px;gap:10px;align-items:center;padding:5px 0;border-top:1px dashed #EEF1EA}
+#pkRoot .pv-wf-r:first-of-type{border-top:0}
+#pkRoot .pv-wf-r .lb{font-size:14px;font-weight:600;color:#2F3330;word-break:keep-all}
+#pkRoot .pv-wf-r .tr{position:relative;height:16px;background:#F5F6F2;border-radius:4px}
+#pkRoot .pv-wf-r .tr i{position:absolute;top:0;bottom:0;border-radius:4px}
+#pkRoot .pv-wf-r.dn .tr i{background:#8FA683}#pkRoot .pv-wf-r.up .tr i{background:#D9A89E}
+#pkRoot .pv-wf-r.tot .tr i{background:#C9D1BE}#pkRoot .pv-wf-r.fin .tr i{background:#2F3330}
+#pkRoot .pv-wf-r.tot .lb,#pkRoot .pv-wf-r.tot .v{font-weight:800}
+#pkRoot .pv-wf-r.fin{border-top:2px solid #2F3330;margin-top:4px;padding-top:8px}
+#pkRoot .pv-wf-r .v{text-align:right;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}#pkRoot .pv-wf-r .v small{display:block;font-size:12px}
+@media (max-width:600px){#pkRoot .pv-wf-r{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}#pkRoot .pv-wf-r .tr{grid-column:1/-1;grid-row:2}}
 #pkRoot .pv-nbadd{font:inherit;font-size:16px;font-weight:700;color:var(--s-acc,#2F3330);background:#FFFFFF;border:1.5px solid var(--s-acc,#2F3330);border-radius:999px;padding:11px 22px;margin-left:10px;cursor:pointer}
 #pkRoot .pv-nbrow{margin:10px 0 0;padding:10px 14px;border-radius:10px;background:var(--s-hl-soft,#EEF3E8);border:1px solid var(--s-line2,#D7D7D7);font-size:15px;color:var(--s-ink,#212121);word-break:keep-all}
 #pkRoot .pv-nbrow button{font:inherit;font-size:14px;font-weight:700;padding:3px 12px;border-radius:999px;border:1px solid var(--s-acc,#2F3330);background:#FFFFFF;color:var(--s-acc,#2F3330);cursor:pointer;margin-left:6px}
@@ -2045,12 +2059,24 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
     return '<div class="pv-perw"><div class="pv-bkh">' + esc(cap || '상속개시 시점별 비교') + ' <small>5·10·20·30년(+1일) 뒤마다 현상유지 대비</small></div><div class="pv-perh">' + esc(head) + '</div>' + tb + '<div class="pv-nal">막대 = 현상유지 대비(가운데 선) · 왼쪽 녹색 = 세금 적음, 오른쪽 빨강 = 많음 · 시점별 막대 길이 기준 상이 · 테두리 = 해당 시점 최소 세부담 방법' + (rows.some(function (r) { return r.ref; }) ? ' · (참고) = ' + REFT + '(최소 판정에서 뺌)' : '') + ' · 녹색 칸 = 지금 고른 상속개시 · 기간이 길수록 시가 상승(연 ' + GR * 100 + '%)과 연간 순저축액 증가 → 상속세 차이 확대</div></div>';
   }
   /* 한 방법의 세목 표 : 현상유지 | 이 방법 | 차이 */
-  function brk(w, b, lab) {
-    var g = gnm(), R = [
+  function bkR(w, b) { var g = gnm(); return [
       ['취득세', 0, w.X.acq], ['증여세 (수증자)', 0, w.X.gift], ['양도소득세 (' + g + ')', 0, w.X.cgt], ['법인세 (자산수증이익)', 0, w.X.ctax], ['주주 증여세 (특정법인)', 0, w.X.cgift],
       [GY + '년 뒤 상속세', b.inh, w.inh],
       [g + ' 종합소득세 ' + GY + '년', b.own.it, w.own.it], [g + ' 재산세 등 ' + GY + '년', b.own.prop, w.own.prop], [g + ' 종부세 등 ' + GY + '년', b.own.jbs, w.own.jbs], [g + ' 건강보험료 ' + GY + '년', b.own.hi, w.own.hi],
-      ['받는 쪽 재산세·종부세 ' + GY + '년 (늘어난 만큼)', 0, w.rcv.hold], ['받는 쪽 소득세·법인세·건보료 ' + GY + '년 (늘어난 만큼)', 0, w.rcv.inc]];
+      ['받는 쪽 재산세·종부세 ' + GY + '년 (늘어난 만큼)', 0, w.rcv.hold], ['받는 쪽 소득세·법인세·건보료 ' + GY + '년 (늘어난 만큼)', 0, w.rcv.inc]]; }
+  /* 가로 폭포 그래프(2026-12-20 아빠 「가로폭포 그래프는 어때」) : 맨 위 현상유지 합계 → 세목마다 늘고 준 만큼 떠 있는 막대(녹색 줄어듦 · 로즈 늘어남) → 맨 아래 이 플랜 합계 */
+  function wfall(w, b, lab, bl) {
+    bl = bl || '현상유지'; var R = bkR(w, b).map(function (r) { return [r[0].replace(' (' + gnm() + ')', ''), r[2] - r[1]]; }).filter(function (r) { return Math.abs(r[1]) >= 0.5; });
+    var run = b.total, pts = [run]; R.forEach(function (r) { run += r[1]; pts.push(run); }); var mx = Math.max.apply(null, pts.concat([w.total, 1])), pc = function (v) { return Math.max(0, v) / mx * 100; };
+    var row = function (lb, from, to, cls, val) { var lo = Math.min(from, to), hi = Math.max(from, to); return '<div class="pv-wf-r ' + cls + '"><div class="lb">' + esc(lb) + '</div><div class="tr"><i style="left:' + pc(lo) + '%;width:' + Math.max(0.4, pc(hi) - pc(lo)) + '%"></i></div><div class="v">' + val + '</div></div>'; };
+    var h = '<div class="pv-wf"><div class="pv-wf-h">' + esc(bl) + ' ' + W(b.total) + ' → ' + esc(lab || '이 플랜') + ' ' + W(w.total) + ' <small>세목마다 늘고 준 만큼 · <span class="dn">녹색 줄어듦</span> · <span class="up">로즈 늘어남</span></small></div>';
+    h += row(bl + ' 세금 합계', 0, b.total, 'tot base', W(b.total)); run = b.total;
+    R.forEach(function (r) { h += row(r[0], run, run + r[1], r[1] < 0 ? 'dn' : 'up', sgn(r[1])); run += r[1]; });
+    var D = w.total - b.total; h += row((lab || '이 플랜') + ' 세금 합계', 0, w.total, 'tot fin', W(w.total) + '<small>' + sgn(D, '같음') + '</small>');
+    return h + '</div>';
+  }
+  function brk(w, b, lab) {
+    var g = gnm(), R = bkR(w, b);
     var rows = '', up = [], dn = [], MXD = 1;
     R.forEach(function (r) {
       if (Math.abs(r[1]) < 0.5 && Math.abs(r[2]) < 0.5) return; var d = r[2] - r[1];
@@ -2283,7 +2309,7 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
       : '<div class="pv-hero"><span>' + (nGo ? '체크한 재산 ' + (nGo === nAll ? nAll + '건을 모두' : nAll + '건 중 ' + nGo + '건을') + ' 위 방법대로 이전 시 · 세금 합계 ' + W(P1.total) : '전부 「미이전」 → 현상유지와 동일') + '</span><b>' + (df === 0 ? '현상유지와 같음' : '현상유지보다 ' + W(Math.abs(df)) + (df < 0 ? ' 적음' : ' 많음')) + '</b><em>' + (P1ref ? REFT + '(가업상속공제 길을 골라서 참고 값 · 추천 조합에서는 뺌) · ' : '') + '현상유지 = 아무것도 안 이전하고 ' + GY + '년 뒤 상속 · 세금 합계 ' + W(base0) + '</em></div>';
     S._cur = P1.na ? null : snap(own.map(function (a) { var k = S.plan[a.id] || S._rec[a.id]; return [a.name, optName(k)]; }), P1, base0);
     if (!P1.na && items.length) h += '<div class="pv-bkh">이 플랜 세목별 · 어디서 줄고 어디서 늘었나</div>' + brk(P1, KW, '이 플랜');
-    if (!P1.na && items.length) h += rankList([{ lab: '현상유지', now: 0, inh: KW.inh, total: KW.total, base: true }, { lab: '이 플랜', now: P1.now, inh: P1.inh, total: P1.total }], base0, '현상유지');
+    if (!P1.na && items.length) h += wfall(P1, KW, '이 플랜');
     if (!P1.na && items.length) { try { h += perChart(periods(function () { var k0 = keepWay(), p1 = routeB(items); return [{ key: 'keep', lab: '현상유지', total: k0.total, base: true }, { key: 'plan', lab: '이 플랜', total: p1.na ? null : p1.total }]; }), '상속개시 시점별 비교 그래프'); } catch (e) {} }
     el.innerHTML = h + foot; bindCmp();
   }
