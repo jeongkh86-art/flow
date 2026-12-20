@@ -3311,7 +3311,7 @@ html body #pkRoot .pv-mx tr.pv-pr:hover th,html body #pkRoot .pv-mx tr.pv-pr:hov
   function rpWay(w, b0, KW) {
     var nd = (w.X && w.X.need || []).map(function (n) { return { n: n.n, gift: n.gift, acq: n.acq, cash: n.cash, debt: n.debt, need: n.need }; });
     return { key: w.key, name: w.base ? '현상유지' : w.key === 'plan' ? '이 플랜' : optName(w.key), base: !!w.base, ref: !!w.ref, side: w.base || w.key === 'plan' ? '' : (String(w.key).split('|')[1] || ''), total: w.total, now: w.now || 0, inh: w.inh, hold: hold10(w), diff: w.total - b0,
-      acq: w.X.acq || 0, gift: w.X.gift || 0, cgt: w.X.cgt || 0, stx: w.X.stx || 0, ctax: w.X.ctax || 0, cgift: w.X.cgift || 0, prior: w.X.prior || 0, pcred: w.X.pcred || 0, acqHv: !!w.X.acqHv,
+      acq: w.X.acq || 0, gift: w.X.gift || 0, cgt: w.X.cgt || 0, stx: w.X.stx || 0, ctax: w.X.ctax || 0, cgift: w.X.cgift || 0, prior: w.X.prior || 0, pcred: w.X.pcred || 0, acqHv: !!w.X.acqHv, mbuy: w.X.mbuy || 0,   /* 병행(증여 + 양도) 취득세 중 양도분(유상 취득) · 덱 실행 일정 세액 칸(2026-12-21 덱 고침 6차) */
       need: nd, rc: w.rc || { get: 0, cost: 0, unpaid: 0 }, split: w.X.split ? { n: w.X.split.n, rem: w.X.split.rem, skip: w.X.split.skip, death: w.X.split.death, det: w.X.split.det || [] } : null, once: w.onceTotal != null ? w.onceTotal : null, o1: w.onceX ? { acq: w.onceX.acq || 0, gift: w.onceX.gift || 0, ctax: w.onceX.ctax || 0, cgift: w.onceX.cgift || 0 } : null, fam: w.fam ? w.fam[w.fam.length - 1] : null,
       brk: KW ? brkList(w, KW).map(function (r) { return [r[0], r[1], r[2]]; }).filter(function (r) { return Math.abs(r[1]) >= 0.5 || Math.abs(r[2]) >= 0.5; }) : null,
       chk: (w.L || []).filter(function (x) { return /확인 필요/.test(x); }) };
