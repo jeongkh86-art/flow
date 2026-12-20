@@ -1087,6 +1087,13 @@ html body{background:#F7F7F7!important}
 #pkRoot .pv-mt thead input,#pkRoot .pv-mt thead button{border-radius:999px!important;border:1px solid #DBDBDB!important;background:#FFFFFF!important}
 #pkRoot .pv-mx thead tr.pv-tot td,#pkRoot .pv-mx thead tr.pv-tot th{background:#E5E5E5!important;border-bottom:0!important;color:#161616!important}
 #pkRoot .pv-mx thead .pv-oc{color:#000000!important}
+#pkRoot .pv-mx tbody td,#pkRoot .pv-mx tbody th,#pkRoot .pv-mx tfoot td,#pkRoot .pv-mx tfoot th,#pkRoot .pv-mx thead tr.pv-tot td,#pkRoot .pv-mx thead tr.pv-tot th{font-size:17px!important}
+#pkRoot .pv-mx thead tr:first-child th{font-size:15px!important}
+#pkRoot .pv-2l .pv-2a,#pkRoot .pv-2l .pv-2b{display:block;white-space:nowrap}
+#pkRoot .pv-2l .pv-2a{font-weight:600}
+#pkRoot .pv-2l .pv-2b{font-size:.82em;color:#727272;margin-top:2px}
+#pkRoot .pv-2l .pv-2b:empty{display:none}
+#pkRoot .pv-2h{line-height:1.35}
 #pkRoot .pv-mg th{background:#FCFCFC!important;color:#161616!important;font-size:14px!important;font-weight:700!important}
 #pkRoot .pv-mg th::before{content:'';color:#BDBDBD}
 #pkRoot .pv-mt tfoot .pv-tot td,#pkRoot .pv-mt tfoot .pv-tot th{border-top:0!important;background:#E5E5E5!important}
@@ -1644,7 +1651,7 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
     var h = '<div class="gm-h">① 현재 자산 <small class="pv-hs">「＋ 재산 입력」 · 줄 누르면 고치기 · 맨 앞 체크 = 이전 대상 재산 · 이름에 대면 명의·× 나옴</small></div>';
     h += '<div class="pv-addrow"><button type="button" class="pv-add" id="pvAdd">＋ 재산 입력</button><button type="button" class="pv-nbadd" id="pvNb">＋ 새로 살 재산</button></div>';
     if (S.nb) h += '<div class="pv-nbrow"><b>새로 살 재산</b> ' + esc(S.nb.name || '새로 살 재산') + ' · ' + (S.nb.t === 'land' ? '토지' : '상가·건물') + ' · 매입가 ' + eok(+S.nb.val || 0) + (+S.nb.rent ? ' · 월세 ' + (+S.nb.rent).toLocaleString('ko-KR') + '만' : '') + (+S.nb.loan || +S.nb.dep ? ' · 대출·보증금 ' + eok((+S.nb.loan || 0) + (+S.nb.dep || 0)) : '') + (S.nb.ovc ? ' · 과밀억제권역' : '') + ' <button type="button" id="pvNbE">고치기</button> <button type="button" class="pv-nbgo" id="pvNbGo">↓ 신규 취득 비교 보기</button></div>';
-    var rows = '', T = { mv: 0, pub: 0, loan: 0, dep: 0, rent: 0, n: 0, prop: 0, jbs: 0 }, PT = {}, ncol = 13 + OC.length;
+    var rows = '', T = { mv: 0, pub: 0, loan: 0, dep: 0, rent: 0, n: 0, prop: 0, jbs: 0 }, PT = {}, ncol = 10 + OC.length;
     OC.forEach(function (p) { PT[p.id] = 0; });
     GRP.forEach(function (g) {
       var L = S.assets.filter(function (a) { return g[1](a.t); }); if (!L.length) return;
@@ -1657,18 +1664,21 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
         var acq = na ? '—' : a.ap != null && a.ap !== '' ? eok(a.ap) : a.conv ? eok(a.conv) + '<i class="pv-t">환산</i>' : '<span class="pv-e">모름</span>';
         var tip = isStock(a.t) ? (+a.qty || 0).toLocaleString('ko-KR') + '주 × ' + (+a.price || 0).toLocaleString('ko-KR') + '원 · 회사 지분율 ' + (a.ratio || '—') + '%' : '';
         body += '<tr class="pv-mr' + (S.picks.indexOf(a.id) >= 0 ? ' on' : '') + '" data-mine="' + a.id + '"><td class="pv-pk"><input type="checkbox" data-pick="' + a.id + '"' + (S.picks.indexOf(a.id) >= 0 ? ' checked' : '') + ' aria-label="' + esc(a.name) + ' 이전 대상 재산으로"></td><td class="pv-k">' + esc(kindOf(a)) + '</td><th scope="row"' + (tip ? ' title="' + esc(tip) + '"' : '') + '><b>' + esc(a.name) + '</b><button type="button" class="pv-oadd pv-oh" data-own="' + a.id + '">명의</button><button type="button" class="pv-del" data-del="' + a.id + '" aria-label="' + esc(a.name) + ' 빼기">×</button></th>' + oc +
-          '<td>' + (na ? '—' : esc(a.ad || '모름')) + '</td><td>' + acq + '</td><td>' + eok(v) + (a.est ? '<i class="pv-t y">추정</i>' : '') + '</td><td>' + (isRE(a.t) ? eok(pubOf(a)) : '—') + '</td><td>' + (a.rent ? Math.round(a.rent).toLocaleString('ko-KR') + '만' : '—') + '</td>' +
-          '<td>' + (a.loan || a.dep ? (a.loan ? eok(a.loan) : '—') + ' / ' + (a.dep ? eok(a.dep) : '—') : '—') + '</td><td class="pv-base">' + (hm ? W(hm.prop) : isRE(a.t) ? '…' : '—') + '</td><td class="pv-base">' + (hm ? (hm.jbs ? W(hm.jbs) : '0원') : isRE(a.t) ? '…' : '—') + '</td></tr>';
+          (na ? c2('—', '') : c2(esc(a.ad || '모름'), acq)) + c2(eok(v) + (a.est ? '<i class="pv-t y">추정</i>' : ''), isRE(a.t) ? eok(pubOf(a)) : '—') + '<td>' + (a.rent ? Math.round(a.rent).toLocaleString('ko-KR') + '만' : '—') + '</td>' +
+          '<td>' + (a.loan || a.dep ? (a.loan ? eok(a.loan) : '—') + ' / ' + (a.dep ? eok(a.dep) : '—') : '—') + '</td>' + (hm ? c2(W(hm.prop), hm.jbs ? W(hm.jbs) : '0원', 'pv-base') : c2(isRE(a.t) ? '…' : '—', '', 'pv-base')) + '</tr>';
       });
       rows += '<tr class="pv-mg"><th colspan="' + ncol + '">' + g[0] + ' <span>' + L.length + '건 · 시가 ' + eok(sub) + '</span></th></tr>' + body;
     });
     var HT = { prop: 0, jbs: 0 }; if (ENG) OC.forEach(function (p) { var x = holdL(lst(p.id), '개인', ageOf(p.id)); HT.prop += x.prop; HT.jbs += x.jbs; });
-    var foot = T.n ? '<tr class="pv-tot pv-totop"><td></td><td></td><th scope="row">총계</th>' + OC.map(function (p) { return '<td class="pv-oc"><b>' + eok(PT[p.id]) + '</b></td>'; }).join('') + '<td></td><td></td><td><b>' + eok(T.mv) + '</b></td><td><b>' + eok(T.pub) + '</b></td><td><b>' + (T.rent ? Math.round(T.rent).toLocaleString('ko-KR') + '만' : '—') + '</b></td><td><b>' + eok(T.loan) + ' / ' + eok(T.dep) + '</b></td><td class="pv-base"><b>' + (ENG ? W(HT.prop) : '…') + '</b></td><td class="pv-base"><b>' + (ENG ? (HT.jbs ? W(HT.jbs) : '0원') : '…') + '</b></td></tr>' : '';
+    var foot = T.n ? '<tr class="pv-tot pv-totop"><td></td><td></td><th scope="row">총계</th>' + OC.map(function (p) { return '<td class="pv-oc"><b>' + eok(PT[p.id]) + '</b></td>'; }).join('') + '<td></td>' + c2('<b>' + eok(T.mv) + '</b>', '<b>' + eok(T.pub) + '</b>') + '<td><b>' + (T.rent ? Math.round(T.rent).toLocaleString('ko-KR') + '만' : '—') + '</b></td><td><b>' + eok(T.loan) + ' / ' + eok(T.dep) + '</b></td>' + c2('<b>' + (ENG ? W(HT.prop) : '…') + '</b>', '<b>' + (ENG ? (HT.jbs ? W(HT.jbs) : '0원') : '…') + '</b>', 'pv-base') + '</tr>' : '';
     h = h.replace('</button></div>', '</button><span class="pv-inl">순자산 <b>' + eok(T.mv - T.loan - T.dep) + '</b><i>│</i>연간 보유세 <b>' + (ENG ? W(HT.prop + HT.jbs) : '…') + '</b></span></div>');
-    h += '<div class="pv-tw"><table class="pv-mt pv-mx" style="--ocw:' + Math.floor(320 / Math.max(OC.length, 1)) + 'px"><thead><tr><th scope="col" class="pv-pk"><span title="체크한 재산을 이전 대상 재산으로">이전<br>자산</span></th><th scope="col">구분</th><th scope="col">재산</th>' + OC.map(function (p) { return '<th scope="col" class="pv-oc">' + esc(REL(p)) + '<input class="pv-nm" data-nm="' + p.id + '" value="' + esc((S.names || {})[p.id] || '') + '" placeholder="이름" aria-label="' + esc(REL(p)) + ' 이름"></th>'; }).join('') + '<th scope="col">취득일</th><th scope="col">취득가액</th><th scope="col">시가</th><th scope="col">공시가격<br>기준시가</th><th scope="col">월세</th><th scope="col">담보대출<br>임대보증금</th><th scope="col" class="pv-base">재산세 등</th><th scope="col" class="pv-base">종부세 등</th></tr>' + foot + '</thead><tbody>' + (rows || '<tr><td colspan="' + ncol + '" class="pv-e" style="text-align:center;padding:18px">「＋ 재산 입력」으로 재산 입력</td></tr>') + '</tbody></table></div>';
+    h += '<div class="pv-tw"><table class="pv-mt pv-mx" style="--ocw:' + Math.floor(320 / Math.max(OC.length, 1)) + 'px"><thead><tr><th scope="col" class="pv-pk"><span title="체크한 재산을 이전 대상 재산으로">이전<br>자산</span></th><th scope="col">구분</th><th scope="col">재산</th>' + OC.map(function (p) { return '<th scope="col" class="pv-oc">' + esc(REL(p)) + '<input class="pv-nm" data-nm="' + p.id + '" value="' + esc((S.names || {})[p.id] || '') + '" placeholder="이름" aria-label="' + esc(REL(p)) + ' 이름"></th>'; }).join('') + h2('취득일', '취득가액') + h2('시가', '공시가격') + '<th scope="col">월세</th><th scope="col">담보대출<br>임대보증금</th>' + h2('재산세 등', '종부세 등', 'pv-base') + '</tr>' + foot + '</thead><tbody>' + (rows || '<tr><td colspan="' + ncol + '" class="pv-e" style="text-align:center;padding:18px">「＋ 재산 입력」으로 재산 입력</td></tr>') + '</tbody></table></div>';
     h += drawPeople();
     $('pvAssets').innerHTML = h;
   }
+  /* 두 줄 칸(2026-12-20 아빠 「칸을 합쳐서 글씨를 키우면」 · PC·휴대폰 모두) : 윗줄 = 앞 항목 · 아랫줄 = 뒤 항목(회색) */
+  function c2(a, b, cls) { return '<td class="pv-2l' + (cls ? ' ' + cls : '') + '"><span class="pv-2a">' + a + '</span><span class="pv-2b">' + b + '</span></td>'; }
+  function h2(a, b, cls) { return '<th scope="col" class="pv-2h' + (cls ? ' ' + cls : '') + '" data-2h="' + a + '|' + b + '">' + a + '<br>' + b + '</th>'; }
   /* 사람별 보유·소득 현황 */
   function drawPeople() {
     if (!ENG) return '';
@@ -1679,11 +1689,11 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
       var x = PS(p.id); Tt.mv += x.mv; Tt.pub += x.pub; Tt.debt += x.debt; Tt.prop += x.H.prop; Tt.jbs += x.H.jbs; Tt.inc += x.inc + x.rb; Tt.it += x.T.total; Tt.hi += x.hi || 0; Tt.af += x.after;
       var inc = x.inc + x.rb, det = [];
       var I = S.inc[p.id] || {}; if (+I.wage) det.push('근로 ' + W(I.wage * 1e4)); if (+I.bus) det.push('사업 ' + W(I.bus * 1e4)); if (+I.pen) det.push('연금 ' + W(I.pen * 1e4)); if (+I.fin) det.push('이자·배당 ' + W(I.fin * 1e4)); if (+I.oth) det.push('기타 ' + W(I.oth * 1e4)); if (x.R.cash) det.push('임대 ' + W(x.R.cash) + (x.R.deem ? ' + 간주임대료 ' + W(x.R.deem) : ''));
-      return '<tr' + (p.id === GV() ? ' class="gv"' : '') + '><td class="pv-pk"><input type="radio" name="pvGiver" data-giver="' + p.id + '"' + (p.id === GV() ? ' checked' : '') + ' aria-label="' + esc(p.n) + ' 증여자으로"></td><th scope="row"><b>' + esc(p.n) + '</b></th><td><b>' + W(x.mv - x.debt) + '</b></td><td>' + W(x.H.prop) + '</td><td>' + (x.H.jbs ? W(x.H.jbs) : '0원') + '</td><td title="' + esc(det.join(' · ')) + '">' + (x.inc || x.R.cash ? W(x.inc + x.R.cash) : '—') + '</td><td>' + (x.T.total ? W(x.T.total) : '—') + '</td><td>' + (x.hi == null ? '—' : W(x.hi) + '<i class="pv-t">' + (+(S.inc[p.id] || {}).wage ? '직장' : '지역') + '</i>') + '</td><td><b>' + (x.gross ? W(x.after) : '—') + '</b></td></tr>';
+      return '<tr' + (p.id === GV() ? ' class="gv"' : '') + '><td class="pv-pk"><input type="radio" name="pvGiver" data-giver="' + p.id + '"' + (p.id === GV() ? ' checked' : '') + ' aria-label="' + esc(p.n) + ' 증여자으로"></td><th scope="row"><b>' + esc(p.n) + '</b></th><td><b>' + W(x.mv - x.debt) + '</b></td>' + c2(W(x.H.prop), x.H.jbs ? W(x.H.jbs) : '0원') + c2(x.inc || x.R.cash ? W(x.inc + x.R.cash) : '—', '<b>' + (x.gross ? W(x.after) : '—') + '</b>').replace('<td class="pv-2l">', '<td class="pv-2l" title="' + esc(det.join(' · ')) + '">') + c2(x.T.total ? W(x.T.total) : '—', x.hi == null ? '—' : W(x.hi) + '<i class="pv-t">' + (+(S.inc[p.id] || {}).wage ? '직장' : '지역') + '</i>') + '</tr>';
     }).join('');
     var me = PS(GV()), sv = saveY(me);
     var h = '<div class="gm-h" style="margin-top:22px">사람별 소득·세금 <small class="pv-hs">맨 앞 동그라미 = 증여자(피상속인) · 소득은 가계도 사람 상자에서 입력</small></div>';
-    h += '<div class="pv-tw"><table class="pv-mt pv-pp pv-mx"><thead><tr><th scope="col" class="pv-pk"><span>증여자</span></th><th scope="col">사람</th><th scope="col">순자산</th><th scope="col">재산세 등</th><th scope="col">종부세 등</th><th scope="col">연 소득<br>임대 포함</th><th scope="col">종합소득세<br>지방세 포함</th><th scope="col">건강보험료<br>연</th><th scope="col">세후 소득<br>이자 뺀 뒤</th></tr></thead><tbody>' + rows + '</tbody><tfoot><tr class="pv-tot"><td></td><th scope="row">합계</th><td><b>' + W(Tt.mv - Tt.debt) + '</b></td><td><b>' + W(Tt.prop) + '</b></td><td><b>' + W(Tt.jbs) + '</b></td><td></td><td><b>' + W(Tt.it) + '</b></td><td><b>' + W(Tt.hi) + '</b></td><td><b>' + W(Tt.af) + '</b></td></tr></tfoot></table></div>';
+    h += '<div class="pv-tw"><table class="pv-mt pv-pp pv-mx"><thead><tr><th scope="col" class="pv-pk"><span>증여자</span></th><th scope="col">사람</th><th scope="col">순자산</th>' + h2('재산세 등', '종부세 등') + h2('연 소득', '세후 소득') + h2('종합소득세', '건강보험료') + '</tr></thead><tbody>' + rows + '</tbody><tfoot><tr class="pv-tot"><td></td><th scope="row">합계</th><td><b>' + W(Tt.mv - Tt.debt) + '</b></td>' + c2('<b>' + W(Tt.prop) + '</b>', '<b>' + W(Tt.jbs) + '</b>') + c2('', '<b>' + W(Tt.af) + '</b>') + c2('<b>' + W(Tt.it) + '</b>', '<b>' + W(Tt.hi) + '</b>') + '</tr></tfoot></table></div>';
     h += '<div class="pv-flow"><b>' + esc(gnm()) + ' 한 해 돈 흐름</b> 세후 소득 ' + W(me.after) + ' − 생활비·지출 ' + W(spendOf(me.after)) + ' <button type="button" class="pv-lowb" id="pvSpend">' + esc(spendTxt()) + '</button>' + (spendEst() ? '<i class="pv-mk">추정</i>' : '') + ' = 연간 순저축액 <b>연 ' + W(sv) + '</b> → ' + GY + '년이면 ' + W(sv * GY) + ' 상속재산에 더해짐</div>';
     return h;
   }
@@ -2701,9 +2711,9 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
   }
   function rTbl(t, o) {
     o = o || {}; if (!t) return null; var head = [], rows = [];
-    var hr = t.querySelector('thead tr'); if (hr) head = [].map.call(hr.children, function (c) { return rTxt(c); });
+    var hr = t.querySelector('thead tr'); if (hr) [].forEach.call(hr.children, function (c) { var d = c.getAttribute('data-2h'); if (d) d.split('|').forEach(function (x) { head.push(x); }); else head.push(rTxt(c)); }); /* 두 줄 칸은 보고서에서 두 칸으로 */
     [].forEach.call(t.querySelectorAll('tbody tr'), function (tr) {
-      var cs = [], g = false, sp0 = 0; [].forEach.call(tr.children, function (c) { var sp = +c.getAttribute('colspan') || 1; if (sp >= 3 && cs.length) sp0 = cs.length; cs.push(rTxt(c, o.ks)); for (var k = 1; k < sp; k++) cs.push(''); });
+      var cs = [], g = false, sp0 = 0; [].forEach.call(tr.children, function (c) { var sp = +c.getAttribute('colspan') || 1; if (sp >= 3 && cs.length) sp0 = cs.length; if (c.classList.contains('pv-2l')) { cs.push(rTxt(c.querySelector('.pv-2a'), o.ks), rTxt(c.querySelector('.pv-2b'), o.ks)); return; } cs.push(rTxt(c, o.ks)); for (var k = 1; k < sp; k++) cs.push(''); });
       var n = head.length || cs.length; while (cs.length < n) cs.push('');
       if (tr.children.length === 1 && (+tr.children[0].getAttribute('colspan') || 1) >= 3) g = true;
       rows.push({ c: cs, g: g, sp: sp0, b: /best/.test(tr.className) || /^세금 합계|^총계|^합계/.test(cs[0] || cs[1] || ''), bl: /base/.test(tr.className) });
