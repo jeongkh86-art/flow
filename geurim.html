@@ -1320,7 +1320,7 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
 </style></head><body><div class="wrap gm-wide" id="pkRoot">
   <h1>자산 흐름 — 그림으로 넣기 <small style="font-size:16px;font-weight:400;color:#777777">시안 · 예시 값 · 세액은 기존 계산기 엔진으로 계산</small></h1>
   <div id="gmMain">
-  <div class="gm-bar"><button type="button" id="pvReset">처음부터</button><button type="button" id="pvRand">🎲 랜덤</button></div>
+  <div class="gm-bar"><button type="button" id="pvReset">처음부터</button><button type="button" id="pvRand">🎲 랜덤</button><button type="button" id="pvRptPdf" class="pv-rptb">보고서 PDF</button><button type="button" id="pvRptPpt" class="pv-rptb">보고서 PPT</button></div>
   <div class="gm-gd"><details><summary>입력 순서 : ① 현재 자산 → ② 가족 · 수증자 → ③ 이전 플랜 비교</summary><ol>
     <li><button type="button"><b>① 현재 자산</b> <span>「＋ 재산 입력」 · 「명의」로 공동명의 · 「이전」로 이전 대상 재산 고르기</span></button></li>
     <li><button type="button"><b>② 가족 · 수증자</b> <span>사람 눌러 가족·소득 추가 · 수증자 체크</span></button></li>
@@ -2687,6 +2687,181 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
     s.onerror = function () { box.innerHTML = '<small>저장 기능 불러오기 실패(인터넷 확인)</small>'; };
     document.head.appendChild(s);
   })();
+  /* ---------- 보고서 PDF · PPT (2026-12-20 아빠 「pdf ppt 목차 짜서 크레탑보고서 형태로 출력」) : 표지 → 핵심 요약 → 현황 → 상속세 → 이전 플랜 비교 → 신규 취득 비교(입력했을 때만) → 부록 · 숫자 = 지금 화면 그대로 ---------- */
+  var RC = { ink: '2F3330', sage: '5E7655', sage2: 'E3EBDD', sage3: 'F2F4EE', line: 'D7DCCF', sub: '707070', dn: '4E7A48', up: 'B0695D', best: 'EEF0EA' };
+  var RFOOT = '예시 계산 · 세법 개정과 사실관계(시가·소득·가족 상황)에 따라 결과가 달라질 수 있음 · 실행 전 세무 검토 필요';
+  function rTxt(el, ks) {
+    if (!el) return ''; var c = el.cloneNode(true);
+    [].forEach.call(c.querySelectorAll('.pv-rec'), function (x) { x.replaceWith(document.createTextNode(' (' + x.textContent.trim() + ')')); });
+    [].forEach.call(c.querySelectorAll('select'), function (s) { var o = s.options[s.selectedIndex]; s.replaceWith(document.createTextNode(o ? o.text.replace(/\s*\(추천\)/, '') : '')); });
+    [].forEach.call(c.querySelectorAll('button'), function (b) { var t = b.textContent.trim(); if (t === '명의' || t === '×' || t === '고치기' || /빼기$/.test(b.getAttribute('aria-label') || '')) b.remove(); else b.replaceWith(document.createTextNode(' ' + t + ' ')); });
+    [].forEach.call(c.querySelectorAll('input,svg,.pv-hv,.pv-cb,.pv-dbar,.pv-bkbar,.pv-ln' + (ks ? '' : ',small')), function (x) { x.remove(); });
+    [].forEach.call(c.querySelectorAll('span,i,b,em,br,div,p'), function (x) { x.insertAdjacentText('beforebegin', ' '); });
+    return c.textContent.replace(/\s+/g, ' ').replace(/^▸\s*/, '').replace(/▸/g, '').trim();
+  }
+  function rTbl(t, o) {
+    o = o || {}; if (!t) return null; var head = [], rows = [];
+    var hr = t.querySelector('thead tr'); if (hr) head = [].map.call(hr.children, function (c) { return rTxt(c); });
+    [].forEach.call(t.querySelectorAll('tbody tr'), function (tr) {
+      var cs = [], g = false, sp0 = 0; [].forEach.call(tr.children, function (c) { var sp = +c.getAttribute('colspan') || 1; if (sp >= 3 && cs.length) sp0 = cs.length; cs.push(rTxt(c, o.ks)); for (var k = 1; k < sp; k++) cs.push(''); });
+      var n = head.length || cs.length; while (cs.length < n) cs.push('');
+      if (tr.children.length === 1 && (+tr.children[0].getAttribute('colspan') || 1) >= 3) g = true;
+      rows.push({ c: cs, g: g, sp: sp0, b: /best/.test(tr.className) || /^세금 합계|^총계|^합계/.test(cs[0] || cs[1] || ''), bl: /base/.test(tr.className) });
+    });
+    var N = Math.max(head.length, rows.reduce(function (m, r) { return Math.max(m, r.c.length); }, 0)), keep = [];
+    for (var i = 0; i < N; i++) { var any = rows.some(function (r) { return !r.g && (r.c[i] || '') !== ''; }); if (any || !rows.length) keep.push(i); }
+    var pick = function (a) { return keep.map(function (i) { return a[i] || ''; }); };
+    return { k: 'tbl', head: head.length ? pick(head) : null, rows: rows.map(function (r) { return r.g ? { c: [r.c.filter(Boolean).join(' ')], g: true } : { c: pick(r.c), b: r.b, bl: r.bl, sp: r.sp ? keep.indexOf(r.sp) : 0 }; }) };
+  }
+  function rModel() {
+    var out = $('pvOut'), nb = $('nbSec'), top = out ? [].filter.call(out.querySelectorAll(':scope > .gm-sec'), function (s) { return s.id !== 'nbSec'; })[0] : null, SL = [];
+    var add = function (title, blocks, sub) { blocks = blocks.filter(Boolean); if (blocks.length) SL.push({ title: title, sub: sub || '', blocks: blocks }); };
+    var hero = function (el) { if (!el) return null; var p = [].map.call(el.children, function (x) { return rTxt(x); }).filter(Boolean); return p.length ? { k: 'hero', t: p[0], b: p[1] || '', e: p.slice(2).join(' · '), red: el.classList.contains('red') } : null; };
+    var note = function (t) { t = (t || '').replace(/\s+/g, ' ').trim(); return t ? { k: 'note', t: t } : null; };
+    var g0 = GY, today = new Date(), dstr = today.getFullYear() + '.' + String(today.getMonth() + 1).padStart(2, '0') + '.' + String(today.getDate()).padStart(2, '0');
+    var topH = top ? rTxt(top.querySelector('.gm-h')) : '';
+    SL.push({ cover: true, title: '자산 이전 · 상속세 검토', sub: gnm() + ' 기준 · 작성일 ' + dstr, line: (topH ? topH.replace(/^③\s*/, '') : '') + (S.nb ? ' · 신규 취득 ' + (S.nb.name || '새로 살 재산') + ' ' + eok(+S.nb.val || 0) : '') });
+    /* 핵심 요약 */
+    var kp = rTbl($('pvKpi') && $('pvKpi').querySelector('table')), kv = [];
+    if (kp) kp.rows.forEach(function (r) { if (!r.g && r.c.length >= 2 && !/기준 ·/.test(r.c[0])) kv.push([r.c[0], r.c[1], r.c[2] || '']); });
+    var th = hero(top && top.querySelector('.pv-hero')); if (th) kv.push([th.red ? '이전 플랜' : '이전 플랜 최소 세부담 방법', th.red ? th.t + ' · ' + th.b : th.t.replace(/^최소 세부담 방법 · /, '') + ' · ' + th.b, th.e]);
+    var nh = S.nb ? hero(nb && nb.querySelector('.pv-hero')) : null; if (nh) kv.push(['신규 취득 1위 방법', nh.red ? nh.t + ' · ' + nh.b : nh.t.replace(/^최소 세부담 방법 · /, '') + ' · ' + nh.b, nh.e]);
+    add('핵심 요약', [{ k: 'tbl', head: ['항목', '금액 · 결과', '내용'], rows: kv.map(function (r) { return { c: r }; }), kv: true }], gnm() + ' 기준 · 상속개시 ' + GY + '년 + 1일 뒤 · 시가 연 ' + Math.round(GR * 1000) / 10 + '% 상승');
+    /* 현황 */
+    var as = $('pvAssets'), tbs = as ? as.querySelectorAll('table') : [];
+    add('현황 · 현재 자산', [rTbl(tbs[0])], '명의별 지분 시가 · 공시가격 · 담보대출 · 임대보증금 · 보유세');
+    var who = $('pvTree') ? [].map.call($('pvTree').querySelectorAll('.gm-who .gm-hint'), rTxt).join(' · ') : '';
+    var flow = as && as.querySelector('.pv-flow') ? as.querySelector('.pv-flow').textContent.replace(/\s+/g, ' ').replace(/^💰\s*/, '').trim() : '';
+    add('현황 · 가족 · 소득 · 세금', [note(who), rTbl(tbs[1]), note(flow)], '사람별 순자산 · 연 소득 · 종합소득세 · 건강보험료');
+    /* 상속세 */
+    try {
+      var B0 = estate(null, false), cols = ['지금'], rE = ['상속재산(시가)'], rD = ['채무'], rT = ['예상 상속세'];
+      rE.push(W(B0.est)); rD.push(W(B0.debt)); rT.push(W(inhTax(B0, null, 0)));
+      PNS.forEach(function (n) { setGY(n); var B = base10(); cols.push(n + '년 뒤'); rE.push(W(B.est)); rD.push(W(B.debt)); rT.push(W(inhTax(B))); });
+      setGY(g0);
+      add('상속세 · 상속개시 시점별', [{ k: 'tbl', head: ['구분'].concat(cols), rows: [{ c: rE }, { c: rD }, { c: rT, b: true }] }, note('시가 연 ' + Math.round(GR * 1000) / 10 + '% 상승 · 해마다 연간 순저축액(세후 소득 − 생활비·지출)을 상속재산에 더함 · 현금·예금은 상승 없음 · 이전하지 않고 그대로 둔 경우(현상유지)')], '아무것도 이전하지 않고 그대로 상속 시');
+    } finally { setGY(g0); }
+    /* 이전 플랜 비교 */
+    if (top) {
+      var ttl = topH.replace(/^③\s*/, '').replace(/\s*증여자.*$/, ''), plan = top.querySelector('table.pv-plan');
+      var main = top.querySelector('.pv-all:not(.pv-nb):not(.pv-fund)'), bk = top.querySelector('table.pv-bk'), per = top.querySelector('table.pv-per'), fund = top.querySelector('.pv-fundbox');
+      if (plan) add(ttl + ' · 재산별 이전 방법', [hero(top.querySelector('.pv-hero')), rTbl(plan)]);
+      if (plan && bk) add(ttl + ' · 세목별 증감', [rTbl(bk), note(rTxt(top.querySelector('.pv-bks')))], '현상유지 대비 · 어디서 줄고 어디서 늘었나');
+      if (!plan && main) add(ttl, [hero(top.querySelector('.pv-hero')), rTbl(main)], '세금 합계 = 지금 내는 세금 + ' + GY + '년 보유 중 세금 + ' + GY + '년 뒤 상속세');
+      if (per) add(ttl + ' · 상속개시 시점별', [note(rTxt(top.querySelector('.pv-perh'))), rTbl(per)], '5·10·20·30년(+1일) 뒤마다 현상유지 대비 증감');
+      if (fund) add(ttl + ' · 자금출처 · 분할 이전 계획', [rTbl(fund.querySelector('table'), { ks: true }), note([].map.call(fund.querySelectorAll('.pv-fnote,.pv-nal'), rTxt).join(' · '))], '수증자마다 자기 자금출처로 낼 수 있는 만큼 이전');
+    }
+    /* 신규 취득 비교 — 새로 살 재산 입력했을 때만 */
+    if (S.nb && nb && nb.querySelector('table.pv-nb')) {
+      var nt = '신규 취득 비교 · ' + (S.nb.name || '새로 살 재산');
+      add(nt, [hero(nb.querySelector('.pv-hero')), rTbl(nb.querySelector('table.pv-nb'))], '매입가 ' + eok(+S.nb.val || 0) + ' · 세금 합계 = 취득세 + 증여세 + ' + GY + '년 보유세·소득세·건보료·법인세 + ' + GY + '년 뒤 상속세');
+      if (nb.querySelector('table.pv-per')) add(nt + ' · 상속개시 시점별', [note(rTxt(nb.querySelector('.pv-perh'))), rTbl(nb.querySelector('table.pv-per'))], '5·10·20·30년(+1일) 뒤마다 개인 매입 대비 증감');
+      var fl = nb.querySelector('table.pv-nb').closest('.pv-tw'); fl = fl && fl.nextElementSibling && fl.nextElementSibling.classList.contains('pv-nal') ? fl.nextElementSibling : null; if (fl) { var ls = fl.innerHTML.split(/<br\s*\/?>/i).map(function (x) { var d = document.createElement('div'); d.innerHTML = x; return rTxt(d); }).filter(Boolean); add(nt + ' · 방법별 자금 흐름', ls.map(function (x) { return note(x); })); }
+    }
+    /* 부록 */
+    var hints = []; [].forEach.call(document.querySelectorAll('#pvOut details.pv-more'), function (d) { var s = d.querySelector('summary'); if (s && /계산 가정/.test(s.textContent)) { var h = d.querySelector('.gm-hint'); if (h) hints.push((/신규/.test(s.textContent) ? '신규 취득 · ' : '이전 플랜 · ') + rTxt(h)); } });
+    add('부록 · 계산 가정', hints.map(note));
+    add('부록 · 근거 법령', [{ k: 'tbl', head: ['법령', '내용'], rows: [
+      ['상속세및증여세법 §13', '상속재산에 더하는 사전증여 : 상속인 10년 · 그 밖의 사람 5년'], ['상속세및증여세법 §35', '저가양수 · 고가양도에 따른 이익의 증여'], ['상속세및증여세법 §41의4', '금전 무상대출 등에 따른 이익의 증여 · 적정이자율 4.6% · 연 1억 기준'],
+      ['상속세및증여세법 §45의5', '특정법인과의 거래를 통한 이익의 증여 의제'], ['상속세및증여세법 §47', '부담부증여 · 수증자가 인수한 채무는 증여세 과세가액에서 뺌(증여자는 그 몫 양도소득세)'],
+      ['소득세법 §101', '특수관계인 저가양도 부당행위계산 부인'], ['지방세법 §13', '과밀억제권역 안 설립 5년 안 법인의 부동산 취득세 중과']].map(function (r) { return { c: r }; }) }]);
+    return SL;
+  }
+  /* 표가 길면 여러 장으로 */
+  function rPages(SL) {
+    var P = [], MAX = 12; SL.forEach(function (s) {
+      if (s.cover) { P.push(s); return; }
+      var cur = { title: s.title, sub: s.sub, blocks: [] }, used = 0, part = 1, push = function () { if (cur.blocks.length) P.push(cur); part++; cur = { title: s.title + ' (계속)', sub: s.sub, blocks: [] }; used = 0; };
+      s.blocks.forEach(function (b) {
+        var cost = b.k === 'tbl' ? (b.rows.length + 1) : b.k === 'hero' ? 2 : Math.ceil(b.t.length / 95);
+        if (b.k === 'tbl' && b.rows.length + 1 > MAX - used) {
+          var rows = b.rows.slice(); if (used > MAX - 5) push();
+          while (rows.length) { var room = MAX - used - 1, take = rows.splice(0, Math.max(3, room)); cur.blocks.push({ k: 'tbl', head: b.head, rows: take, kv: b.kv }); used += take.length + 1; if (rows.length) push(); }
+          return;
+        }
+        if (used + cost > MAX && cur.blocks.length) push();
+        cur.blocks.push(b); used += cost;
+      });
+      if (cur.blocks.length) P.push(cur);
+    });
+    return P;
+  }
+  function rName(ext) { var d = new Date(); return '자산이전검토_' + gnm().replace(/[\\/:*?"<>|\s]/g, '') + '_' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '.' + ext; }
+  var RLIB = {};
+  function rLib(url, g) { if (window[g]) return Promise.resolve(window[g]); if (RLIB[url]) return RLIB[url]; RLIB[url] = new Promise(function (ok, no) { var s = document.createElement('script'); s.src = url; s.onload = function () { window[g] ? ok(window[g]) : no(new Error('불러오기 실패')); }; s.onerror = function () { delete RLIB[url]; no(new Error('인터넷 연결 확인')); }; document.head.appendChild(s); }); return RLIB[url]; }
+  function rNum(t) { return /^[−+\-]?\s?[\d,.]+\s*(억|만|원|%|년)?(\s|$)/.test(t) || /^중과/.test(t) || t === '—' || t === '0' || t === '기준'; }
+  function rColW(b, W0) { var n = (b.head || b.rows[0].c).length, L = []; for (var i = 0; i < n; i++) { var m = 2; [b.head || []].concat(b.rows.filter(function (r) { return !r.g && !(r.sp > 0); }).map(function (r) { return r.c; })).forEach(function (c) { var t = c[i] || ''; m = Math.max(m, Math.min(i === 0 ? 30 : 22, t.length)); }); L.push(m); } var s = L.reduce(function (a, x) { return a + x; }, 0); return L.map(function (x) { return W0 * x / s; }); }
+  /* PPT : 글자 그대로 고칠 수 있게 PptxGenJS 표·글상자 */
+  function rPpt(btn) {
+    var P = rPages(rModel()); return rLib('https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js', 'PptxGenJS').then(function (PG) {
+      var px = new PG(); px.layout = 'LAYOUT_WIDE'; var F = 'Malgun Gothic', N = P.length;
+      P.forEach(function (p, pi) {
+        var s = px.addSlide();
+        if (p.cover) { s.background = { color: RC.ink }; s.addShape(px.ShapeType.rect, { x: 0.8, y: 2.55, w: 1.2, h: 0.06, fill: { color: 'A4B08D' }, line: { color: 'A4B08D' } });
+          s.addText(p.title, { x: 0.8, y: 2.75, w: 11.5, h: 0.9, fontFace: F, fontSize: 36, bold: true, color: 'FFFFFF' });
+          s.addText(p.line || '', { x: 0.8, y: 3.7, w: 11.5, h: 0.5, fontFace: F, fontSize: 16, color: 'D9DED3' });
+          s.addText(p.sub, { x: 0.8, y: 6.4, w: 11.5, h: 0.4, fontFace: F, fontSize: 13, color: 'B9BFB4' }); return; }
+        s.background = { color: 'FFFFFF' };
+        s.addText(p.title, { x: 0.5, y: 0.28, w: 12.3, h: 0.55, fontFace: F, fontSize: 22, bold: true, color: RC.ink });
+        s.addShape(px.ShapeType.rect, { x: 0.5, y: 0.86, w: 12.33, h: 0.04, fill: { color: 'A4B08D' }, line: { color: 'A4B08D' } });
+        if (p.sub) s.addText(p.sub, { x: 0.5, y: 0.92, w: 12.3, h: 0.32, fontFace: F, fontSize: 11, color: RC.sub });
+        s.addText(RFOOT, { x: 0.5, y: 7.05, w: 10.8, h: 0.3, fontFace: F, fontSize: 8.5, color: '9A9A9A' });
+        s.addText((pi + 1) + ' / ' + N, { x: 11.3, y: 7.05, w: 1.53, h: 0.3, fontFace: F, fontSize: 9, color: '9A9A9A', align: 'right' });
+        var y = 1.35;
+        p.blocks.forEach(function (b) {
+          if (b.k === 'hero') { var fill = b.red ? 'F5E4E0' : RC.ink, fc = b.red ? '9A5548' : 'FFFFFF';
+            s.addShape(px.ShapeType.roundRect, { x: 0.5, y: y, w: 12.33, h: 0.72, fill: { color: fill }, line: { color: fill }, rectRadius: 0.08 });
+            s.addText([{ text: b.t + '   ', options: { fontSize: 13, color: fc } }, { text: b.b, options: { fontSize: 20, bold: true, color: fc } }, { text: b.e ? '   ' + b.e : '', options: { fontSize: 11, color: b.red ? '9A5548' : 'D9DED3' } }], { x: 0.7, y: y, w: 12, h: 0.72, fontFace: F, valign: 'middle' }); y += 0.88; return; }
+          if (b.k === 'note') { var lines = Math.max(1, Math.ceil(b.t.length / 105)), h = 0.24 * lines + 0.1; s.addText(b.t, { x: 0.5, y: y, w: 12.33, h: h, fontFace: F, fontSize: 11, color: '4A4A4A', valign: 'top' }); y += h + 0.08; return; }
+          var n = (b.head || b.rows[0].c).length, fs = n > 9 ? 9 : n > 6 ? 10 : 11, cw = rColW(b, 12.33), rh = 0.34;
+          var rows = []; if (b.head) rows.push(b.head.map(function (t) { return { text: t, options: { bold: true, fill: { color: RC.sage2 }, color: RC.ink, align: 'center' } }; }));
+          b.rows.forEach(function (r) { if (r.g) { rows.push([{ text: r.c[0], options: { colspan: n, bold: true, fill: { color: RC.sage3 }, color: RC.ink } }]); return; }
+            var cc = r.sp > 0 ? r.c.slice(0, r.sp).concat([r.c.slice(r.sp).filter(Boolean).join(' ')]) : r.c;
+            rows.push(cc.map(function (t, i) { var o = { color: /^[−-]\s?[\d,.]/.test(t) ? RC.dn : /^\+\s?[\d,.]/.test(t) ? RC.up : '2F2F2F', align: i > 0 && rNum(t) ? 'right' : 'left', bold: !!r.b || (b.kv && i === 1) }; if (r.sp > 0 && i === r.sp) { o.colspan = n - r.sp; o.color = RC.sub; } if (r.b) o.fill = { color: RC.best }; return { text: t, options: o }; })); });
+          s.addTable(rows, { x: 0.5, y: y, w: 12.33, colW: cw, fontFace: F, fontSize: fs, rowH: rh, border: { type: 'solid', pt: 0.5, color: RC.line }, valign: 'middle', margin: 0.05, autoPage: false });
+          y += rh * rows.length + 0.22;
+        });
+      });
+      return px.writeFile({ fileName: rName('pptx') });
+    });
+  }
+  /* PDF : 같은 장을 화면 글꼴로 그려 그림으로 담음(한글 깨짐 없음) */
+  function rHtml(p, pi, N) {
+    var e = function (t) { return esc(t == null ? '' : String(t)); };
+    if (p.cover) return '<div class="rp rp-cv"><i></i><h1>' + e(p.title) + '</h1><p>' + e(p.line) + '</p><span>' + e(p.sub) + '</span></div>';
+    var h = '<div class="rp"><h2>' + e(p.title) + '</h2>' + (p.sub ? '<p class="rs">' + e(p.sub) + '</p>' : '') + '<div class="rb">';
+    p.blocks.forEach(function (b) {
+      if (b.k === 'hero') { h += '<div class="rh' + (b.red ? ' red' : '') + '"><span>' + e(b.t) + '</span><b>' + e(b.b) + '</b><em>' + e(b.e) + '</em></div>'; return; }
+      if (b.k === 'note') { h += '<p class="rn">' + e(b.t) + '</p>'; return; }
+      var n = (b.head || b.rows[0].c).length, cw = rColW(b, 100);
+      h += '<table class="rt' + (n > 9 ? ' s9' : n > 6 ? ' s10' : '') + (b.kv ? ' kv' : '') + '"><colgroup>' + cw.map(function (w) { return '<col style="width:' + w.toFixed(2) + '%">'; }).join('') + '</colgroup>' + (b.head ? '<thead><tr>' + b.head.map(function (t) { return '<th>' + e(t) + '</th>'; }).join('') + '</tr></thead>' : '') + '<tbody>' +
+        b.rows.map(function (r) { if (r.g) return '<tr class="g"><td colspan="' + n + '">' + e(r.c[0]) + '</td></tr>'; var cc = r.sp > 0 ? r.c.slice(0, r.sp).concat([r.c.slice(r.sp).filter(Boolean).join(' ')]) : r.c; return '<tr' + (r.b ? ' class="bb"' : '') + '>' + cc.map(function (t, i) { return '<td' + (r.sp > 0 && i === r.sp ? ' colspan="' + (n - r.sp) + '" style="color:#707070"' : '') + ' class="' + (/^[−-]\s?[\d,.]/.test(t) ? 'dn ' : /^\+\s?[\d,.]/.test(t) ? 'up ' : '') + (i > 0 && rNum(t) ? 'r' : 'l') + '">' + e(t) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+    });
+    return h + '</div><div class="rf"><span>' + e(RFOOT) + '</span><span>' + (pi + 1) + ' / ' + N + '</span></div></div>';
+  }
+  var RCSS = '.rpw{position:fixed;left:-20000px;top:0;width:1280px;font-family:Freesentation,"Pretendard","Malgun Gothic",sans-serif;color:#2F3330}' +
+    '.rpw .rp{position:relative;width:1280px;height:720px;box-sizing:border-box;padding:34px 48px 0;background:#FFFFFF;overflow:hidden}' +
+    '.rpw h2{margin:0;font-size:30px;font-weight:800;padding-bottom:10px;border-bottom:4px solid #A4B08D}.rpw .rs{margin:8px 0 0;font-size:15px;color:#707070}.rpw .rb{margin-top:16px}' +
+    '.rpw .rh{display:flex;align-items:baseline;gap:16px;background:#2F3330;color:#FFFFFF;border-radius:10px;padding:14px 20px;margin:0 0 14px}.rpw .rh span{font-size:17px}.rpw .rh b{font-size:28px;font-weight:800}.rpw .rh em{font-style:normal;font-size:14px;color:#D9DED3}.rpw .rh.red{background:#F5E4E0;color:#9A5548}.rpw .rh.red em{color:#9A5548}' +
+    '.rpw .rn{margin:0 0 10px;font-size:15px;line-height:1.5;color:#4A4A4A;word-break:keep-all}' +
+    '.rpw .rt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;margin:0 0 14px;font-variant-numeric:tabular-nums}.rpw .rt.s10{font-size:13.5px}.rpw .rt.s9{font-size:12.5px}' +
+    '.rpw .rt th{background:#E3EBDD;font-weight:700;padding:7px 6px;border:1px solid #D7DCCF;word-break:keep-all}.rpw .rt td{padding:6px 7px;border:1px solid #D7DCCF;word-break:keep-all}.rpw .rt td.r{text-align:right}.rpw .rt td.l{text-align:left}' +
+    '.rpw .rt.kv td:nth-child(2){font-weight:700}.rpw .rt.kv td:nth-child(3){text-align:left;color:#555555}.rpw .rt tr.g td{background:#F2F4EE;font-weight:700;text-align:left}.rpw .rt tr.bb td{background:#EEF0EA;font-weight:700}.rpw .rt td.dn{color:#4E7A48}.rpw .rt td.up{color:#B0695D}' +
+    '.rpw .rf{position:absolute;left:48px;right:48px;bottom:16px;display:flex;justify-content:space-between;font-size:12px;color:#9A9A9A}' +
+    '.rpw .rp-cv{background:#2F3330;color:#FFFFFF;padding:250px 90px 0}.rpw .rp-cv i{display:block;width:110px;height:6px;background:#A4B08D;margin-bottom:22px}.rpw .rp-cv h1{margin:0;font-size:52px;font-weight:800}.rpw .rp-cv p{margin:14px 0 0;font-size:22px;color:#D9DED3}.rpw .rp-cv span{position:absolute;left:90px;bottom:60px;font-size:18px;color:#B9BFB4}';
+  function rPdf(btn) {
+    var P = rPages(rModel()), N = P.length;
+    return Promise.all([rLib('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js', 'html2canvas'), rLib('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js', 'jspdf')]).then(function (L) {
+      var h2c = L[0], JP = window.jspdf.jsPDF, w = document.createElement('div'); w.className = 'rpw'; w.innerHTML = '<style>' + RCSS + '</style>' + P.map(function (p, i) { return rHtml(p, i, N); }).join(''); document.body.appendChild(w);
+      var doc = new JP({ orientation: 'landscape', unit: 'pt', format: [960, 540] }), pages = w.querySelectorAll('.rp'), i = 0;
+      var next = function () { if (i >= pages.length) { w.remove(); doc.save(rName('pdf')); return; } if (btn) btn.textContent = 'PDF 만드는 중 ' + (i + 1) + '/' + pages.length;
+        return h2c(pages[i], { scale: 2, backgroundColor: '#FFFFFF', useCORS: true, logging: false }).then(function (cv) { if (i) doc.addPage([960, 540], 'landscape'); doc.addImage(cv.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, 960, 540); i++; return next(); }); };
+      return (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(next).catch(function (e) { w.remove(); throw e; });
+    });
+  }
+  function rRun(btn, fn, lab) { if (btn.disabled) return; if (!ENG) { alert('계산 엔진을 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요.'); return; } if (!S.assets.length) { alert('① 현재 자산에 재산을 먼저 입력해 주세요.'); return; } btn.disabled = true; btn.textContent = lab + ' 만드는 중…'; Promise.resolve().then(function () { return fn(btn); }).catch(function (e) { alert(lab + ' 만들기 실패 : ' + (e && e.message || e)); }).then(function () { btn.disabled = false; btn.textContent = '보고서 ' + lab; }); }
+  function bindRpt() { var a = $('pvRptPdf'), b = $('pvRptPpt'); if (a) a.onclick = function () { rRun(a, rPdf, 'PDF'); }; if (b) b.onclick = function () { rRun(b, rPpt, 'PPT'); }; }
+  bindRpt();
   /* 시험 손잡이(화면에는 안 보임) */
   window.__GM = { S: function () { return S; }, draw: draw, route: route, routeB: routeB, allWays: allWays, fundPlan: fundPlan, inhTax: inhTax, base10: base10, setGiver: setGiver, heirKids: heirKids, keepWay: keepWay, grownB: grownB, PS: PS, inhR: inhR, spArg: spArg, bizOf: bizOf, relOf: relOf, naOf: naOf, optName: optName, D0: D0, GY: function () { return GY; }, GF: function () { return GF; } };
   window.__startFlow = function () { ENG = window.__engineNote || { ok: true }; try { draw(); } catch (e) { $('pvOut').innerHTML = '<section class="gm-sec"><div class="gm-hint">계산 중 문제 : ' + esc(e.message) + '</div></section>'; } };
