@@ -72,9 +72,8 @@
   function won(v) { return Math.round(v).toLocaleString('ko-KR') + '원'; }
   /* ══ 그리기 부품 — 크레탑분석자료_v2.html 양식2(골드) 수치 그대로 : RdK, rdTable, rdNote, rdKpi, rdConcl, rdVFlow, rdExChap, rdChrome, rdFoot, rdCover, rdDivider, rdClosing ══ */
   var W = 10.833, H = 7.5, TOP = 1.02, BOT = 6.95, X0 = 0.42, CW = 10.0, BAND = 0.88;
-  var RDC = { ink: '49342E', ink2: '49342E' /* 2026-12-14 보고서검사 ⑪색가짓수 — 종전 5A3E33(ink 와 비슷한 갈색) 합침 */, gold: '9B2226', mid: 'B0413E', hi: 'F0E8D8', line: 'D9C3A5', panel: 'F7F4EE', body: '404040', sub: '6B635A', bar2: '9C8577', w: 'FFFFFF', red: 'B0413E', lt: 'F0E8D8', foot: '8F8577', em: '9B2226', muted: '8F8577', redBg: 'F7EDEB', ded: 'DE9A90', dedT: 'BB544D' };
-  /* 2026-12-21 아빠 「빼는건 빨간색으로 그리고 전반적으로 강조를 붉은색으로 바꿔줘 금색말고」(기준표 E10) : 강조 = 진한 붉은 9B2226(gold, em · 종전 금색 8E753E, 9C7F3F) · 보조 강조 띠·화살표 = B0413E(mid · 종전 B09250) · 차감 막대 = 옅은 붉은 DE9A90(ded · 색표 「연한 빨강」) · 차감 글자 = 옅은 붉은 BB544D(dedT · 강조 9B2226 과 밝기 차이) · 머리띠 짙은 갈색, 표 강조 바탕 베이지는 그대로 */
-  function fovR(list) { var M = { B09250: RDC.mid, D9C3A5: RDC.mid }; return (list || []).map(function (o) { return M[o.c] ? { c: M[o.c], p: o.p } : o; }); }   /* 공용 장식(fovimg.js · 크레탑 양식도 씀)은 그대로 두고 그림판 덱에서만 표지·머리 금색 줄 → 강조 붉은 줄(B0413E) */
+  var RDC = { ink: '49342E', ink2: '49342E' /* 2026-12-14 보고서검사 ⑪색가짓수 — 종전 5A3E33(ink 와 비슷한 갈색) 합침 */, gold: '8E753E', mid: 'B09250', hi: 'F0E8D8', line: 'D9C3A5', panel: 'F7F4EE', body: '404040', sub: '6B635A', bar2: '9C8577', w: 'FFFFFF', red: 'B0413E', lt: 'F0E8D8', foot: '8F8577', em: '8E753E' /* 4차 : 종전 9C7F3F(gold 와 비슷한 금색) 합침 — 붉은 9B2226 더해 색 가짓수 16 안으로 */, muted: '8F8577', redBg: 'F7EDEB', hot: '9B2226' };
+  /* 2026-12-21 아빠 「Pdf원래대로돌리고 강조할 곳만 한정적으로 붉은색을 쓰라고」(기준표 E5 · 4차) : 색은 2차 전 판(금색 장식, 짙은 글자)으로 되돌림 · 붉은색 hot(9B2226) 하나만 = ① 결론 줄 「 / 」 뒤 결론 글자 ② 최종 납부할 세액(폭포 마지막 막대, 그 금액 글자, 범례 「납부세액」) ③ 시점별 비교표 열마다 최선 칸 — 그 밖(차감 막대·글자, △, 띠, 무늬, 화살표, 간지)은 원래 색 */
   var FB = '프리젠테이션 7 Bold', FR = '프리젠테이션 4 Regular';
   function K_(doc, IN, setF) { this.doc = doc; this.IN = IN; this.setF = setF; }
   K_.prototype.w = function (t, fs, b) { this.setF(!!b, fs, '000000'); return this.doc.getTextWidth(String(t == null ? '' : t)) / this.IN; };
@@ -127,7 +126,7 @@
     var rows = (sp.head ? [sp.head] : []).concat(sp.rows).map(function (r, ri) {
       var head = !!sp.head && ri === 0, bi = sp.head ? ri - 1 : ri, mx = 1, sum = !head && sp.sum && sp.sum[bi];
       var cells = r.map(function (cl, c2) { var o = cl && typeof cl === 'object' ? cl : { t: cl }; var b = head || o.b || cb[c2] || !!sum || !!(sp.hi && sp.hi[bi]); var L = K.wrap(rp(o.t), fs, b, cw[c2] - 2 * px);   /* 표 칸도 바꿈 표 */ mx = Math.max(mx, L.length); return { L: L, b: b, col: o.col, fill: o.fill }; });
-      return { cells: cells, head: head, hi: !head && sp.hi && sp.hi[bi], sum: sum, red: !head && sp.red && sp.red[bi], ded: !head && /^\s*−\s/.test(cells[0] ? cells[0].L.join('') : ''), h: mx * lh + 2 * py + (head ? 0.02 : 0) };
+      return { cells: cells, head: head, hi: !head && sp.hi && sp.hi[bi], sum: sum, red: !head && sp.red && sp.red[bi], h: mx * lh + 2 * py + (head ? 0.02 : 0) };
     });
     var Ht = rows.reduce(function (a, r) { return a + r.h; }, 0);
     /* merge = 첫 칸(구분) 같은 글이 이어지면 한 칸으로 병합(2026-12-14 아빠 「검토재산은 단어가 너무 많으니 병합」) */
@@ -140,7 +139,7 @@
         var xx = x;
         r.cells.forEach(function (cl, c3) {
           var a = r.head ? (al[c3] === 'right' ? 'right' : (al[c3] === 'center' ? 'center' : 'left')) : al[c3];
-          var col = cl.col || (r.head ? RDC.w : (r.red && c3 > 0 ? RDC.em : (r.hi && c3 > 0 ? RDC.gold : (c3 > 0 && (r.ded || /^\s*[△−]\s*[\d,.]/.test(cl.L.join(''))) ? RDC.dedT : (cl.b ? RDC.ink : RDC.body)))));   /* 빼는 줄(첫 칸 「−」) 금액, △·− 금액 = 차감 붉은 글자(2026-12-21 기준표 E5) */
+          var col = cl.col || (r.head ? RDC.w : (r.red && c3 > 0 ? RDC.em : (r.hi && c3 > 0 ? RDC.gold : (cl.b ? RDC.ink : RDC.body))));
           var tx0 = a === 'right' ? xx + cw[c3] - px : (a === 'center' ? xx + cw[c3] / 2 : xx + px);
           if (cl.fill && !r.head) K.rect(xx + 0.02, yy + 0.02, cw[c3] - 0.04, r.h - 0.04, cl.fill);   /* 칸 하나 칠하기(2026-12-21 아빠 「시점별 가장 유리한 전략 색칠」 · 기준표 E5) */
           if (sp.merge && !r.head && c3 === 0) { if (gS[ri] === ri) K.tl(cl.L, tx0, yy + (gH[ri] - cl.L.length * lh) / 2, fs, cl.b, col, a, lh); xx += cw[c3]; return; }
@@ -258,7 +257,7 @@
         var bx = x + lw, la = bw * Math.max(0, r.a.v) / mx, lb = r.b ? bw * Math.max(0, r.b.v) / mx : 0;
         if (la > 0.001) K.rect(bx, cy - bh / 2, la, bh, r.best ? RDC.gold : RDC.ink);
         if (lb > 0.001) K.rect(bx + la, cy - bh / 2, lb, bh, r.best ? 'BBA593' : RDC.line);
-        if (r.sum) sumT(K, r.sum, bx + la + lb + 0.08, cy - 12 * 0.62 / 72, r.best ? RDC.em : RDC.ink);
+        if (r.sum) K.t(r.sum, bx + la + lb + 0.08, cy - 12 * 0.62 / 72, 12, true, r.best ? RDC.em : RDC.ink);
         var lab = sp.seg[0] + ' ' + r.a.t + (r.b ? ', ' + sp.seg[1] + ' ' + r.b.t : '');
         K.t(lab, bx, cy + bh / 2 + 0.03, 12, false, RDC.sub);
         yy += rh[i] + gap;
@@ -276,12 +275,12 @@
       var yy = y, run2 = 0, bx0 = x + lw;
       items.forEach(function (it, i) {
         var a, b, col;
-        if (it.kind === 'start' || it.kind === 'end') { a = 0; b = it.v; col = it.kind === 'end' ? RDC.gold : RDC.ink; run2 = it.v; }
-        else { a = run2; b = run2 + it.v; col = it.v < 0 ? RDC.ded : RDC.bar2; run2 = b; }
+        if (it.kind === 'start' || it.kind === 'end') { a = 0; b = it.v; col = it.kind === 'end' ? RDC.hot : RDC.ink; run2 = it.v; }
+        else { a = run2; b = run2 + it.v; col = it.v < 0 ? RDC.mid : RDC.bar2; run2 = b; }
         var xa = bx0 + (Math.min(a, b) - lo) * sc, len = Math.max(0.02, Math.abs(b - a) * sc);
         K.t(rp(it.l), x, yy + 0.06, 12.5, it.kind !== 'd', RDC.ink);
         K.rect(xa, yy + 0.05, len, rh - 0.10, col);
-        K.t(it.t, x + w, yy + 0.06, 12.5, true, it.kind === 'd' ? (it.v < 0 ? RDC.dedT : RDC.ink) : (it.kind === 'end' ? RDC.em : RDC.ink), 'right');
+        K.t(it.t, x + w, yy + 0.06, 12.5, true, it.kind === 'd' ? (it.v < 0 ? RDC.em : RDC.ink) : (it.kind === 'end' ? RDC.hot : RDC.ink), 'right');
         if (i < items.length - 1) K.line(bx0 + (b - lo) * sc, yy + rh - 0.05, bx0 + (b - lo) * sc, yy + rh + gap + 0.05, RDC.bar2, 0.6);
         yy += rh + gap;
       });
@@ -310,7 +309,7 @@
   /* 결론 띠(크레탑 rdConcl) : runs = 글 또는 [{t, b, col}] · 「 / 」 뒤 = 붉은 글 */
   function concl(K, text) {
     var runs = [{ t: '결론 :  ', b: true, col: RDC.gold }];
-    if (typeof text === 'string') { var t = rp(text), k = t.indexOf(' / '); if (k > 0) runs.push({ t: t.slice(0, k), b: true, col: RDC.ink }, { t: t.slice(k), b: true, col: RDC.em }); else runs.push({ t: t, b: true, col: RDC.ink }); }
+    if (typeof text === 'string') { var t = rp(text), k = t.indexOf(' / '); if (k > 0) runs.push({ t: t.slice(0, k), b: true, col: RDC.ink }, { t: t.slice(k), b: true, col: RDC.hot }); else runs.push({ t: t, b: true, col: RDC.ink }); }
     else text.forEach(function (r) { runs.push({ t: rp(r.t), b: r.b !== false, col: r.col || RDC.ink }); });
     var fs = 15, aw = CW - 0.36; while (fs > 13 && K.runsW(runs, fs) > aw) fs -= 1;   /* 15 → 14 → 13 (가짓수 줄임) */
     var two = K.runsW(runs, fs) > aw;
@@ -324,7 +323,7 @@
     lines.forEach(function (L, i) { K.runs(L, X0 + 0.18, TOP + 0.08 + i * c.fs * 1.3 / 72, c.fs); });
   }
   /* 쪽 머리(크레탑 rdChrome) : 진한 띠 0.88in + 왼쪽 위 머리 장식 벡터 1.5in + 흰 제목 x 0.95in 22pt */
-  function chrome(K, title) { K.rect(0, 0, W, H, RDC.w); K.rect(0, 0, W, BAND, RDC.ink); var F = root.__RPFOV; if (F) F.FOV.pdf(K.doc, fovR(F.FOV.corner(1.5, BAND, false)), K.IN);
+  function chrome(K, title) { K.rect(0, 0, W, H, RDC.w); K.rect(0, 0, W, BAND, RDC.ink); var F = root.__RPFOV; if (F) F.FOV.pdf(K.doc, F.FOV.corner(1.5, BAND, false), K.IN);
     var t = rp(title), fs = K.fit(t, W - 1.35, 22, true); K.t(t, 0.95, 0.22 + (22 - fs) * 0.5 / 72, fs, true, RDC.w); }
   function foot(K, no, total) {
     K.rect(0, 7.00, W, H - 7.00, RDC.w);
@@ -539,7 +538,7 @@
         var bx = x + lw, la = bw * Math.max(0, r.a.v) / mx, lb = r.b ? bw * Math.max(0, r.b.v) / mx : 0;
         if (la > 0.001) K.rect(bx, cy - bh / 2, la, bh, r.c || (r.best ? RDC.gold : RDC.ink));
         if (lb > 0.001) K.rect(bx + la, cy - bh / 2, lb, bh, r.best ? 'BBA593' : RDC.line);
-        if (r.sum) sumT(K, r.sum, bx + la + lb + 0.08, cy - 12 * 0.62 / 72, r.best ? RDC.em : RDC.ink);
+        if (r.sum) K.t(r.sum, bx + la + lb + 0.08, cy - 12 * 0.62 / 72, 12, true, r.best ? RDC.em : RDC.ink);
         yy += rh[i] + gap; });
       if (!leg) return; yy += 0.06; var lx = x + lw; if (sp.seg.length > 1) sp.seg.forEach(function (s, j) { K.rect(lx, yy + 0.05, 0.16, 0.16, j ? RDC.line : RDC.ink); K.t(s, lx + 0.22, yy, 12, false, RDC.sub); lx += 0.22 + K.w(s, 12) + 0.3; });
       if (sp.note) K.t(rp(sp.note), lx, yy, 12, false, RDC.sub); } };
@@ -548,8 +547,6 @@
   function tones(n) { var T = ['D9C3A5', 'BBA593', '9C8577', '6B635A', RDC.ink]; if (n >= T.length) return T.slice(); var o = []; for (var i = 0; i < n; i++) o.push(T[n === 1 ? T.length - 1 : Math.round(i * (T.length - 1) / (n - 1))]); return o; }
   function darkT(c) { return c === RDC.ink || c === '6B635A' || c === '9C8577'; }
   /* 100% 쌓은 막대 하나(2026-12-20 아빠 「막대 3개 → 하나의 100% 쌓은 막대(총자산 + 항목별 비율 %)」) : items = [{l, v}] 큰 것부터 · 진함 → 옅음 */
-  /* 막대 끝 금액 「10.1억원(△1.9억원)」 = 괄호 속 감소(△)만 차감 붉은 글자(2026-12-21 기준표 E5) */
-  function sumT(K, t, x, y, col) { var m = /\(△[^)]*\)/.exec(t); if (!m) { K.t(t, x, y, 12, true, col); return; } K.runs([{ t: t.slice(0, m.index), b: true, col: col }, { t: m[0], b: true, col: RDC.dedT }, { t: t.slice(m.index + m[0].length), b: true, col: col }], x, y, 12); }
   function stack100(K, w, items, totT) {
     var tot = items.reduce(function (a, it) { return a + Math.max(0, it.v); }, 0) || 1, col = tones(items.length).reverse(), bh = 0.46;
     var leg = items.map(function (it, i) { return { c: col[i], t: rp(it.l) + ' ' + ek(it.v) + '(' + pc(it.v / tot) + ')' }; });
@@ -567,14 +564,14 @@
     var sc = bw / hi, Hh = items.length * (rh + gap) - gap + 0.32;
     return { h: Hh, draw: function (x, y) { var yy = y, r2 = 0, bx0 = x + lw;
       items.forEach(function (it, i) { var a, b, col;
-        if (it.kind === 'd') { a = r2; b = r2 + it.v; col = it.v < 0 ? RDC.ded : RDC.bar2; r2 = b; } else { a = 0; b = it.v; r2 = it.v; col = it.kind === 'start' ? RDC.ink : it.kind === 'end' ? RDC.gold : '9C8577'; }
+        if (it.kind === 'd') { a = r2; b = r2 + it.v; col = RDC.line; r2 = b; } else { a = 0; b = it.v; r2 = it.v; col = it.kind === 'start' ? RDC.ink : it.kind === 'end' ? RDC.hot : '9C8577'; }
         var xa = bx0 + Math.min(a, b) * sc, len = Math.max(0.02, Math.abs(b - a) * sc), L = K.wrap(it.l, 12, it.kind !== 'd', lw - 0.08);
         K.t(L.length > 1 ? L[0].replace(/\s*$/, '') + '…' : L[0], x, yy + (rh - 12 / 72) / 2 - 0.01, 12, it.kind !== 'd', RDC.ink);
         K.rect(xa, yy + 0.04, len, rh - 0.08, col);
-        K.t(ek(Math.abs(it.v)), x + w, yy + (rh - 12 / 72) / 2 - 0.01, 12, true, it.kind === 'end' ? RDC.em : (it.kind === 'd' && it.v < 0 ? RDC.dedT : RDC.ink), 'right');
+        K.t(ek(Math.abs(it.v)), x + w, yy + (rh - 12 / 72) / 2 - 0.01, 12, true, it.kind === 'end' ? RDC.hot : RDC.ink, 'right');
         if (i < items.length - 1) K.line(bx0 + b * sc, yy + rh - 0.04, bx0 + b * sc, yy + rh + gap + 0.04, RDC.bar2, 0.6);
         yy += rh + gap; });
-      var lx = x; [[RDC.ink, '상속재산'], [RDC.ded, '차감'], ['9C8577', '중간 합계'], [RDC.gold, '납부세액']].forEach(function (g) { K.rect(lx, yy + 0.08, 0.18, 0.14, g[0]); K.t(g[1], lx + 0.24, yy + 0.03, 12, false, RDC.sub); lx += 0.24 + K.w(g[1], 12) + 0.22; }); } };
+      var lx = x; [[RDC.ink, '상속재산'], [RDC.line, '차감'], ['9C8577', '중간 합계'], [RDC.hot, '납부세액']].forEach(function (g) { K.rect(lx, yy + 0.08, 0.18, 0.14, g[0]); K.t(g[1], lx + 0.24, yy + 0.03, 12, false, RDC.sub); lx += 0.24 + K.w(g[1], 12) + 0.22; }); } };
   }
   /* 분할 이전 계획 구조도(2026-12-20 아빠 「17쪽은 구조도나 타임테이블로 한눈에」) : 위 = 회차 날짜 축(이전 지분, 세액) · 아래 = 수증자별 줄(회차마다 이전 지분, 소요 자금, 보유 자금) */
   /* 자금출처 결론 : 사람마다 「낼 돈 vs 가진 돈 → 되나/모자라나」(2026-12-21 아빠 「16페이지 … 한눈이 안들어와」) · 소요 > 보유인데 이전 = 증여세 연부연납(상증법 §71)으로 신고 때 보유자금 안에서 냄 */
@@ -617,15 +614,15 @@
         var my = yy + ln.h / 2; K.t(rp(ln.n), x, my - 12.5 / 72 / 2 - 0.01, 12.5, true, RDC.ink);
         ln.cells.forEach(function (c, i) {
           var bx2 = cx(i) - (cw2 - 0.12) / 2, bw2 = cw2 - 0.12, mid = function (t) { return t + (bh - fs / 72) / 2 - 0.01; };
-          K.rect(bx2, yy, bw2, ln.h, c.on ? (c.bad ? RDC.redBg : RDC.panel) : RDC.w, c.bad ? RDC.mid : RDC.line, c.bad ? 1.2 : 0.75);
+          K.rect(bx2, yy, bw2, ln.h, c.on ? (c.bad ? RDC.hi : RDC.panel) : RDC.w, c.bad ? RDC.mid : RDC.line, c.bad ? 1.2 : 0.75);
           var ty = yy + 0.10; K.t(c.L1, bx2 + 0.12, ty, fs, true, c.on ? RDC.ink : RDC.sub); ty += lh + 0.04;
           if (c.on) {
             var q = c.q, nar = cw2 < 3.5, lab = nar ? 0.5 : 0.95, tw = Math.max(K.w(ek(q.need), fs, true), K.w(ek(q.have), fs, true)) + 0.14, bmax = Math.max(0.3, bw2 - 0.24 - lab - tw), sc = function (v) { return Math.max(0.02, bmax * Math.max(0, v) / mx); }, b0 = bx2 + 0.12 + lab, hv = Math.min(q.need, q.have);
-            K.t(nar ? '소요' : '납부 소요', bx2 + 0.12, mid(ty), fs, false, RDC.body); K.rect(b0, ty, sc(hv), bh, RDC.ink); if (c.sh >= 0.5) K.rect(b0 + sc(hv), ty, sc(c.sh), bh, RDC.em);
+            K.t(nar ? '소요' : '납부 소요', bx2 + 0.12, mid(ty), fs, false, RDC.body); K.rect(b0, ty, sc(hv), bh, RDC.ink); if (c.sh >= 0.5) K.rect(b0 + sc(hv), ty, sc(c.sh), bh, RDC.mid);
             K.t(ek(q.need), b0 + sc(hv) + (c.sh >= 0.5 ? sc(c.sh) : 0) + 0.08, mid(ty), fs, true, RDC.ink); ty += bh + 0.10;
             K.t(nar ? '보유' : '보유자금', bx2 + 0.12, mid(ty), fs, false, RDC.body); K.rect(b0, ty, sc(q.have), bh, RDC.bar2); K.t(ek(q.have), b0 + sc(q.have) + 0.08, mid(ty), fs, true, RDC.ink); ty += bh + 0.10 + 0.04;
           }
-          if (c.L3.length) K.tl(c.L3, bx2 + 0.12, ty, fs, true, c.bad ? RDC.em : RDC.ink, 'left', lh);
+          if (c.L3.length) K.tl(c.L3, bx2 + 0.12, ty, fs, true, RDC.ink, 'left', lh);
         });
         yy += ln.h + 0.14;
       });
@@ -675,11 +672,11 @@
     var sc = bw / Math.max(1, hi - lo), Hh = items.length * (rh + gap);
     return { h: Hh, draw: function (x, y) { var yy = y, run2 = 0, bx0 = x + lw;
       items.forEach(function (it, i) { var a, b, col;
-        if (it.kind === 'start' || it.kind === 'end') { a = 0; b = it.v; col = it.kind === 'end' ? RDC.gold : RDC.ink; run2 = it.v; } else { a = run2; b = run2 + it.v; col = it.v < 0 ? RDC.ded : RDC.bar2; run2 = b; }
+        if (it.kind === 'start' || it.kind === 'end') { a = 0; b = it.v; col = it.kind === 'end' ? RDC.hot : RDC.ink; run2 = it.v; } else { a = run2; b = run2 + it.v; col = it.v < 0 ? RDC.mid : RDC.bar2; run2 = b; }
         var xa = bx0 + (Math.min(a, b) - lo) * sc, len = Math.max(0.02, Math.abs(b - a) * sc), L = K.wrap(rp(it.l), 12.5, it.kind !== 'd', lw - 0.1);
         K.t(L.length > 1 ? L[0].replace(/\s*$/, '') + '…' : L[0], x, yy + (rh - 12.5 / 72) / 2 - 0.01, 12.5, it.kind !== 'd', RDC.ink);
         K.rect(xa, yy + 0.04, len, rh - 0.08, col);
-        K.t(it.t, x + w, yy + (rh - 12.5 / 72) / 2 - 0.01, 12.5, true, it.kind === 'd' ? (it.v < 0 ? RDC.dedT : RDC.ink) : (it.kind === 'end' ? RDC.em : RDC.ink), 'right');
+        K.t(it.t, x + w, yy + (rh - 12.5 / 72) / 2 - 0.01, 12.5, true, it.kind === 'd' ? (it.v < 0 ? RDC.em : RDC.ink) : (it.kind === 'end' ? RDC.hot : RDC.ink), 'right');
         if (i < items.length - 1) K.line(bx0 + (b - lo) * sc, yy + rh - 0.04, bx0 + (b - lo) * sc, yy + rh + gap + 0.04, RDC.bar2, 0.6);
         yy += rh + gap; }); } };
   }
@@ -795,7 +792,7 @@
       { title: '상속개시 시점별 예상 상속세', concl: '현재 상속개시 시 ' + ek(KP.t0) + ' → ' + gy + '년 후 ' + ek(KP.t1) + ' / 시가 상승, 순저축 누적 → 상속세 증가', blocks: [barsS(K, CW, { rows: (function () { var tc = tones(at.length); return at.map(function (a, i) { return { label: a.lab, a: { v: a.tax, t: ek(a.tax) }, sum: ek(a.tax), c: tc[i] }; }); })(), seg: ['상속세'] }), table(K, CW, { head: ['상속개시', '가정일', '상속재산가액', '채무', '상속공제', '과세표준', '납부세액'], rows: ir, fs: 12, py: 0.045 }),   /* 2026-12-20 아빠 「시점이 갈수록 진하게, 10년 후 강조 없앰」(기준표 E5, E9) */ note(K, CW, ['가정 : 상속개시일 = 첫 이전일 ' + dot(M.d0) + ' + N년 + 1일, 부동산, 주식 시가 연 ' + Math.round(M.gr * 1000) / 10 + '% 상승, 연간 순저축 ' + ek(KP.sv) + ' 누적, 배우자 법정상속분 상속'])] },
       { title: gy + '년 후 상속세 산출 구조', concl: '상속재산 ' + ek(inhN.gross) + ' → 과세표준 ' + ek(inhN.base) + ' → 납부세액 ' + ek(inhN.tax), blocks: [(function () {
         var tw = 4.55, sum = {}, red = {}; lines.forEach(function (r, i) { if (r[3] === 'em') red[i] = 1; if (r[3] === 'sum' || r[3] === 'em') sum[i] = 1; });
-        var tb = table(K, tw, { head: ['단계', '금액'], rows: lines.map(function (r) { return [r[0], r[1]]; }), fs: 12, py: 0.035, red: red, sum: sum, cols: [{ f: 2.9 }, { f: 1.5, al: 'right', b: true }] });
+        var tb = table(K, tw, { head: ['단계', '금액'], rows: lines.map(function (r) { return [r[0], r[3] === 'em' ? { t: r[1], col: RDC.hot } : r[1]]; }), fs: 12, py: 0.035, red: red,   /* 「= 납부할 세액」 금액 = 붉은색(최종 세액 · 2026-12-21 4차) */ sum: sum, cols: [{ f: 2.9 }, { f: 1.5, al: 'right', b: true }] });
         var it = [], past = false; (inhN.lines || []).filter(function (l) { return l.k && !/^\s*⚠/.test(l.k) && !l.rate; }).forEach(function (l, i) { var k = tx(l.k), op = k.charAt(0), nm = k.replace(/^[=+−\-×]\s*/, '').replace(/\(.*\)$/, '').trim();
           if (past && !/산출세액|납부할 세액/.test(k)) return;
           if (i === 0 && !/^[=+−\-×]/.test(k)) it.push({ l: nm, v: l.v, kind: 'start' });
@@ -824,13 +821,13 @@
         /* 시점(열)마다 세액 가장 적은 방법 = 진한 붉은 바탕 + 흰 굵은 글(2026-12-21 아빠 「상속개시시점별 가장 유리한 전략을 강조해서 … 색칠」 · 기준표 E5 「열마다 최선 칸」 = 특정 시점 하나만 강조와 다름) · 현상유지보다 나은 방법이 없는 열 = 현상유지 칸 */
         var PN = [5, 10, 20, 30], bI = PN.map(function (n) { var mn = 0, b = -1; pk.forEach(function (r, i) { if (!r.ref && r.d[n] != null && r.d[n] < mn - 0.5) { mn = r.d[n]; b = i; } }); return b; });
         var bL = bI.map(function (i) { return i < 0 ? '현행 유지' : tx(pk[i].lab); }), grp = []; bL.forEach(function (l, i) { var g = grp[grp.length - 1]; if (g && g.l === l) g.b = PN[i]; else grp.push({ l: l, a: PN[i], b: PN[i] }); });
-        var EMC = function (t) { return { t: t, b: true, fill: RDC.em, col: RDC.w }; };
-        pg4.push({ title: '상속개시 시점별 현상유지 대비 세액', concl: grp.length === 1 ? '상속개시 시점 무관 최소 세부담 = ' + grp[0].l : '최소 세부담 = ' + grp.map(function (g) { return (g.a === g.b ? g.a + '년 ' : g.b === 30 ? g.a + '년 이후 ' : g.a + '~' + g.b + '년 ') + g.l; }).join(' / '),
+        var EMC = function (t) { return { t: t, b: true, fill: RDC.hot, col: RDC.w }; };
+        pg4.push({ title: '상속개시 시점별 현상유지 대비 세액', concl: grp.length === 1 ? '상속개시 시점 무관 최소 세부담 / ' + grp[0].l : '시점별 최소 세부담 / ' + grp.map(function (g) { return (g.a === g.b ? g.a + '년' : g.b === 30 ? g.a + '년 이후' : g.a + '~' + g.b + '년') + ' = ' + g.l; }).join(', '),   /* 「 / 」 뒤 = 결론 핵심(붉은 글자 · 2026-12-21 4차) — 시점 묶음 사이는 쉼표 */
           blocks: [table(K, CW, { head: ['방법(현상유지 대비)', '5년 후', '10년 후', '20년 후', '30년 후'], rows: [[{ t: '현상유지 세액 합계', b: true }].concat(PN.map(function (n, c) { var t = N('04 시점 현상유지 ' + n, kb.t[n]); return bI[c] < 0 ? EMC(t) : { t: t, b: true }; }))].concat(pk.map(function (r, ri) { return [tx(r.lab) + (r.ref && !/참고/.test(r.lab) ? '(참고)' : '')].concat(PN.map(function (n, c) { var t = r.d[n] == null ? '—' : Nd('04 시점 ' + r.lab + ' ' + n, r.d[n]); return bI[c] === ri ? EMC(t) : t; })); })), sum: { 0: 1 }, fs: 12, py: 0.04 }),
-            legend(K, CW, [[RDC.em, '붉은 칸 = 그 상속개시 시점에 세액 가장 적은 방법']])] }); }
+            legend(K, CW, [[RDC.hot, '붉은 칸 = 그 상속개시 시점에 세액 가장 적은 방법']])] }); }
       if (P.fund) { var F = P.fund;
         pg4.push({ title: '자금출처 검토 및 분할 이전 계획 — ' + tx(F.lab), concl: fundConcl(F),
-          blocks: [fundFig(K, CW, F, F.rows.map(function (r) { return N('04 자금출처 ' + (r.t + 1) + '차 세액', r.tax); })), legend(K, CW, [[RDC.ink, '납부 소요액'], [RDC.em, '보유자금 초과분'], [RDC.bar2, '보유자금']]),
+          blocks: [fundFig(K, CW, F, F.rows.map(function (r) { return N('04 자금출처 ' + (r.t + 1) + '차 세액', r.tax); })), legend(K, CW, [[RDC.ink, '납부 소요액'], [RDC.mid, '보유자금 초과분'], [RDC.bar2, '보유자금']]),
             note(K, CW, ['납부 소요액 = 증여세 + 취득세 + 저가양수 대가 + 인수 채무', '보유자금 = 1차 현재 보유, 2차부터 직전 이전일 + 10년 + 1일까지 축적(연 ' + F.people.map(function (p) { return p.n + ' ' + ek(p.yr) + (p.est ? ' 추정' : ''); }).join(', ') + ')'].concat(F.rows.some(function (r) { return r.per.some(function (q) { return q.f > 0 && q.yrs > 0; }); }) ? ['연부연납 = 증여세 2천만원 초과, 납세담보 제공, 일반 5년(과세특례 15년), 가산금 부담(상증법 §71)'] : []).concat([(best.split ? '세액 비교표 = 분할 이전 반영(회차별 세액 = 다음 쪽)' : '세액 비교표 = 일시 이전 기준')]).concat(F.rem > 0.0005 ? ['미이전 지분 잔존 → 연 축적액 또는 수증 지분율 조정 필요'] : []), {})] }); }
       var SPW = best && !best.base && best.split ? best : null;
       if (SPW) { var SD = SPW.split.det, sdt = { gift: 0, acq: 0, cgt: 0 }; SD.forEach(function (r) { sdt.gift += r.gift; sdt.acq += r.acq; sdt.cgt += r.cgt; });
@@ -899,7 +896,7 @@
   /* 표지(크레탑 rdCover 골드) — 고객명, 기준일 */
   function cover(K, M) {
     var F = root.__RPFOV; K.rect(0, 0, W, H, RDC.w);
-    if (F) { F.FOV.pdf(K.doc, fovR(F.FOV.cover(W, H, false)), K.IN); if (RP_BRAND) { try { if (typeof K.doc.fovLogo === 'function') K.doc.fovLogo(0.41, 0.79, 2.403, 0.189); else F.logo.pdf(K.doc, 0.41 * K.IN, 0.79 * K.IN, 2.403 * K.IN, 0.189 * K.IN); } catch (e) {} } }
+    if (F) { F.FOV.pdf(K.doc, F.FOV.cover(W, H, false), K.IN); if (RP_BRAND) { try { if (typeof K.doc.fovLogo === 'function') K.doc.fovLogo(0.41, 0.79, 2.403, 0.189); else F.logo.pdf(K.doc, 0.41 * K.IN, 0.79 * K.IN, 2.403 * K.IN, 0.189 * K.IN); } catch (e) {} } }
     var ti = M.name, fs = K.fit(ti, W - 4.1, 42, true), cx = Math.max(W / 2, 3.75 + K.w(ti, fs, true) / 2);
     K.t((M.client ? M.client + ' ' : '') + '고객님을 위한', cx, 2.73, 14, false, '404040', 'center');
     K.t(ti, cx, 3.17, fs, true, '404040', 'center');
