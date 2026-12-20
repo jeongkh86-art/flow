@@ -1322,6 +1322,14 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
 #pkRoot .pv-wf-r.tot .tr i{background:#C9D1BE}#pkRoot .pv-wf-r.fin .tr i{background:#2F3330}
 #pkRoot .pv-wf-r.tot .lb,#pkRoot .pv-wf-r.tot .v{font-weight:800}
 #pkRoot .pv-wf-r.fin{border-top:2px solid #2F3330;margin-top:4px;padding-top:8px}
+#pkRoot .pv-wf-r .tr b.bl{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px dashed #2F3330;opacity:.55;z-index:2}
+#pkRoot .pv-wf-r .tr em.gp{position:absolute;top:0;bottom:0;border-radius:4px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:800;overflow:hidden;white-space:nowrap}
+#pkRoot .pv-wf-r .tr em.gp.dn{background:repeating-linear-gradient(135deg,#E3EBDD 0 6px,#CFDCC6 6px 12px);color:#3F6A3A;border:1px solid #8FA683}
+#pkRoot .pv-wf-r .tr em.gp.up{background:repeating-linear-gradient(135deg,#F5E4E0 0 6px,#ECCFC8 6px 12px);color:#9A5548;border:1px solid #D9A89E}
+#pkRoot .pv-wf-r.fin .tr{height:22px}
+#pkRoot .pv-wf-r.axis{border-top:0;padding:0}#pkRoot .pv-wf-r.axis .tr{background:none;height:18px}
+#pkRoot .pv-wf-r .blt{position:absolute;top:0;transform:translateX(-1px);font-size:12px;font-weight:700;color:#2F3330;white-space:nowrap}
+#pkRoot .pv-wf-r .blt.rt{transform:translateX(calc(-100% + 1px))}
 #pkRoot .pv-wf-r .v{text-align:right;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}#pkRoot .pv-wf-r .v small{display:block;font-size:12px}
 @media (max-width:600px){#pkRoot .pv-wf-r{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}#pkRoot .pv-wf-r .tr{grid-column:1/-1;grid-row:2}}
 #pkRoot .pv-nbadd{font:inherit;font-size:16px;font-weight:700;color:var(--s-acc,#2F3330);background:#FFFFFF;border:1.5px solid var(--s-acc,#2F3330);border-radius:999px;padding:11px 22px;margin-left:10px;cursor:pointer}
@@ -2068,11 +2076,14 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
   function wfall(w, b, lab, bl) {
     bl = bl || '현상유지'; var R = bkR(w, b).map(function (r) { return [r[0].replace(' (' + gnm() + ')', ''), r[2] - r[1]]; }).filter(function (r) { return Math.abs(r[1]) >= 0.5; });
     var run = b.total, pts = [run]; R.forEach(function (r) { run += r[1]; pts.push(run); }); var mx = Math.max.apply(null, pts.concat([w.total, 1])), pc = function (v) { return Math.max(0, v) / mx * 100; };
-    var row = function (lb, from, to, cls, val) { var lo = Math.min(from, to), hi = Math.max(from, to); return '<div class="pv-wf-r ' + cls + '"><div class="lb">' + esc(lb) + '</div><div class="tr"><i style="left:' + pc(lo) + '%;width:' + Math.max(0.4, pc(hi) - pc(lo)) + '%"></i></div><div class="v">' + val + '</div></div>'; };
+    var BX = pc(b.total), line = '<b class="bl" style="left:' + BX + '%"></b>'; /* 현상유지 합계 기준선(2026-12-20 아빠 「기존 세금 선을 아래에 기입」) — 모든 줄을 세로로 지나감 */
+    var row = function (lb, from, to, cls, val, ex) { var lo = Math.min(from, to), hi = Math.max(from, to); return '<div class="pv-wf-r ' + cls + '"><div class="lb">' + esc(lb) + '</div><div class="tr"><i style="left:' + pc(lo) + '%;width:' + Math.max(0.4, pc(hi) - pc(lo)) + '%"></i>' + (ex || '') + line + '</div><div class="v">' + val + '</div></div>'; };
     var h = '<div class="pv-wf"><div class="pv-wf-h">' + esc(bl) + ' ' + W(b.total) + ' → ' + esc(lab || '이 플랜') + ' ' + W(w.total) + ' <small>세목마다 늘고 준 만큼 · <span class="dn">녹색 줄어듦</span> · <span class="up">로즈 늘어남</span></small></div>';
     h += row(bl + ' 세금 합계', 0, b.total, 'tot base', W(b.total)); run = b.total;
     R.forEach(function (r) { h += row(r[0], run, run + r[1], r[1] < 0 ? 'dn' : 'up', sgn(r[1])); run += r[1]; });
-    var D = w.total - b.total; h += row((lab || '이 플랜') + ' 세금 합계', 0, w.total, 'tot fin', W(w.total) + '<small>' + sgn(D, '같음') + '</small>');
+    var D = w.total - b.total, gp = Math.abs(D) >= 0.5 ? '<em class="gp ' + (D < 0 ? 'dn' : 'up') + '" style="left:' + pc(Math.min(w.total, b.total)) + '%;width:' + (pc(Math.max(w.total, b.total)) - pc(Math.min(w.total, b.total))) + '%"><span>' + (D < 0 ? W(-D) + ' 적음' : W(D) + ' 많음') + '</span></em>' : '';
+    h += row((lab || '이 플랜') + ' 세금 합계', 0, w.total, 'tot fin', W(w.total) + '<small>' + sgn(D, '같음') + '</small>', gp);
+    h += '<div class="pv-wf-r axis"><div class="lb"></div><div class="tr">' + (BX > 60 ? '<span class="blt rt" style="left:' + BX + '%">' + esc(bl) + ' ' + W(b.total) + ' ┆</span>' : '<span class="blt" style="left:' + BX + '%">┆ ' + esc(bl) + ' ' + W(b.total) + '</span>') + '</div><div class="v"></div></div>';
     return h + '</div>';
   }
   function brk(w, b, lab) {
