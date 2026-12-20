@@ -1738,10 +1738,11 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
   }
 
   function lnAmt(w) { var X = w && w.X || {}; return (X.cacq || 0) + (X.ctax || 0) + (X.cprice || 0) + (X.unpaid || 0); }
+  function lnEng(L) { var c = corpTo(); return c && typeof IGTC !== 'undefined' && IGTC.corpLoan ? IGTC.corpLoan({ amount: L, holders: holders(c) }) : null; } /* 무이자 대여 이익·1억 판정은 상증세 엔진(공개 계산기 sangjeung.html IGTC.corpLoan) 값 — 엔진이 옛 판이면 같은 식으로 */
   function lnMx() { var c = corpTo(); return c ? Math.max.apply(null, c.own.map(function (o) { return +o[1] || 0; }).concat([0])) / 100 : 0; }
-  function lnCap() { var m = lnMx(); return m > 0 ? (1e8 - 1) / (0.046 * m) : Infinity; }
+  function lnCap() { var e = lnEng(0); if (e) return e.cap; var m = lnMx(); return m > 0 ? (1e8 - 1) / (0.046 * m) : Infinity; }
   function lnOver(w) { return lnAmt(w) >= lnCap(); }
-  function lnTag(w) { if (!w || w.base || w.refT || !w.X || !/\|corp$/.test(w.key || '')) return ''; var L = lnAmt(w); if (!(L > 0.5)) return ''; var b = L * 0.046 * lnMx(), ov = b >= 1e8; return '<small class="pv-ln' + (ov ? ' ov' : '') + '">법인 차입 ' + W(L) + ' · 주주 연 이익 최대 ' + W(b) + (ov ? ' <b class="pv-bad">대여 한도 초과</b>' : ' / 한도 1억') + '</small>'; }
+  function lnTag(w) { if (!w || w.base || w.refT || !w.X || !/\|corp$/.test(w.key || '')) return ''; var L = lnAmt(w); if (!(L > 0.5)) return ''; var e = lnEng(L), b = e ? e.maxBenefit : L * 0.046 * lnMx(), ov = e ? e.over : b >= 1e8; return '<small class="pv-ln' + (ov ? ' ov' : '') + '">법인 차입 ' + W(L) + ' · 주주 연 이익 최대 ' + W(b) + (ov ? ' <b class="pv-bad">대여 한도 초과</b>' : ' / 한도 1억') + '</small>'; }
   function corpTo() { var c = rcvList().filter(function (p) { return p.corp; })[0] || P().filter(function (p) { return p.corp; })[0]; return c ? S.fam.corps.filter(function (x) { return x.id === c.id; })[0] : null; }
   function holders(c) { return c.own.map(function (o) { var t = relTo(o[0]); return { ratio: o[1] / 100, rel: shRel(o[0]), usedDed: usedOf(o[0], t) }; }); }
 
@@ -1850,7 +1851,7 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
     if (NO) return { X: X };
     if (CG.list.length) {
       var ctx = 0, gx = 0, sp = true;
-      var intY = Math.round(X.unpaid * 0.046);
+      var intY = Math.round(typeof IGTC !== 'undefined' && IGTC.corpLoan ? IGTC.corpLoan({ amount: X.unpaid }).benefit : X.unpaid * 0.046);
       if (CG.amt > 0 || intY > 0) { var g1 = CG.amt > 0 ? IGTC.corpGift({ amount: CG.amt, holders: holders(c), date: D0 }) : { corpTaxWithLocal: 0, giftTaxTotal: 0, national: 0, special: true }; ctx += g1.corpTaxWithLocal || 0; sp = g1.special;
         if (intY > 0) { var g1b = IGTC.corpGift({ amount: CG.amt + intY, national: Math.max(0, g1.national || 0), holders: holders(c), date: D0 }); gx += g1b.giftTaxTotal || 0; sp = g1b.special; X.intY = intY; } else gx += g1.giftTaxTotal || 0; }
       if (CG.low) { var g2 = IGTC.corpGift({ lowBuy: { fmv: CG.fmv, price: CG.price }, holders: holders(c), date: D0 }); gx += g2.giftTaxTotal || 0; sp = sp && g2.special; }
