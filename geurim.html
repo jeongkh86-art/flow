@@ -1168,7 +1168,110 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 #0B7A12!i
 #pvT .gm-b.pv-gv small{color:#4B4B4B!important}
 </style><style id="spGap">/* 배우자 상자 따로 띄움 · 2026-12-20 */
 #pvT .pv-u>.pv-sp>.gm-b{border:1.5px solid #E5E5E5!important;border-radius:18px!important}
-</style><style>.fl-sw{display:flex;gap:8px;margin:0 0 14px;font-family:inherit}.fl-sw a{flex:1;display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:14px;border:2px solid #D7D7D7;background:#FFFFFF;color:#555555;text-decoration:none}.fl-sw a b{font-size:17px;font-weight:700}.fl-sw a small{font-size:13px}.fl-sw a[aria-current=page]{border-color:#0B7A12;background:#0B7A12;color:#FFFFFF}</style></head><body><div class="wrap gm-wide" id="pkRoot">
+</style><style>.fl-sw{display:flex;gap:8px;margin:0 0 14px;font-family:inherit}.fl-sw a{flex:1;display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:14px;border:2px solid #D7D7D7;background:#FFFFFF;color:#555555;text-decoration:none}.fl-sw a b{font-size:17px;font-weight:700}.fl-sw a small{font-size:13px}.fl-sw a[aria-current=page]{border-color:#0B7A12;background:#0B7A12;color:#FFFFFF}</style><style id="wideSage">/* 넓은 화면 + 세이지·차콜 색(2026-12-20 아빠 「1-C 세이지+차콜」) · 좌우 여백 최소 · 시점별 막대 둥글고 옅게 · 1등안 차콜 */
+html body{--s-bg:#F5F6F2;--s-card:#FFFFFF;--s-card2:#F8F9F5;--s-ink:#1F2A22;--s-sub:#6B7468;--s-line:#E1E5DA;--s-line2:#CDD3C4;--s-head:#EDF0E8;--s-headink:#3A4636;--s-tot:#E4E9DC;--s-totink:#1F2A22;--s-acc:#2F3330;--s-accink:#FFFFFF;--s-dot:#A4B08D;--s-dot-ring:#E9EFE2;--s-grp:#F7F9F3;--s-hl:#8FA683;--s-hl-soft:#EEF3E8;--s-pt:#5E7655;--s-pt-soft:#E9EFE2;--s-hero1:#4A4F4B;--s-hero2:#2F3330;--s-heroink:#E8ECE1;--s-heronum:#FFFFFF;--s-c1:#8FA683;--s-c2:#C9D3B8;--s-c3:#E6E9E0;--s-good:#4E7A48}
+/* ===== 넓은 레이아웃 (공통) ===== */
+html body .wrap#pkRoot.gm-wide{max-width:none!important;margin:0!important;padding:14px clamp(10px,2.2vw,32px) 60px!important}
+html body #pkRoot .pv-bars,html body #pkRoot .pv-perw{max-width:none!important}
+@media (max-width:599px){html body .wrap#pkRoot.gm-wide{padding:10px 8px 48px!important}html body #pkRoot .gm-sec{padding:14px 10px!important;border-radius:18px!important}}
+/* ===== 색 (변수) ===== */
+html body{background:var(--s-bg)!important;color:var(--s-ink)}
+#pkRoot{--g-ac:var(--s-ink)!important;--g-gold:var(--s-acc)!important;--g-line:var(--s-line)!important;--g-line2:var(--s-line2)!important;--g-field:var(--s-card2)!important}
+#pkRoot.gm-wide>h1{color:var(--s-ink)!important}
+#pkRoot.gm-wide>h1 small,#pkRoot .gm-h small,#pkRoot .pv-hs,#pkRoot .gm-hint,#pkRoot .pv-zm span,#pkRoot .pv-nal{color:var(--s-sub)!important}
+#pkRoot .pv-acc,#pkRoot .gm-bar,#pkRoot .pv-zm,#pkRoot .gm-sec{background:var(--s-card)!important}
+#pkRoot .gm-gd{background:var(--s-card2)!important}
+#pkRoot .gm-bar a,#pkRoot .gm-bar button,#pkRoot .gm-gd summary,#pkRoot .pv-cap{color:var(--s-ink)!important}
+#pkRoot .gm-h{color:var(--s-ink)!important}
+#pkRoot .gm-h::before{background:var(--s-dot)!important;box-shadow:0 0 0 5px var(--s-dot-ring)!important}
+#pkRoot .pv-add,#pkRoot .pv-zm button[aria-pressed="true"],#pkRoot .pv-iyb button[aria-pressed=true],#pkRoot .pv-fb button[aria-pressed=true],#pkRoot .gm-ck.on span,#pkRoot .pv-per thead th.on,#pkRoot .pv-lk button[aria-pressed="true"]{background:var(--s-acc)!important;border-color:var(--s-acc)!important;color:var(--s-accink)!important}
+#pkRoot .pv-add *,#pkRoot .pv-zm button[aria-pressed="true"] *{color:var(--s-accink)!important}
+#pkRoot .gm-ck span{border-color:var(--s-acc)!important}
+#pkRoot .pv-inl{background:var(--s-card2)!important;color:var(--s-sub)!important}
+#pkRoot .pv-inl b{color:var(--s-ink)!important}
+#pkRoot .pv-tw{background:var(--s-card)!important;box-shadow:inset 0 0 0 1.5px var(--s-line)!important}
+#pkRoot .pv-mt th,#pkRoot .pv-mt td{border-bottom-color:var(--s-line)!important;font-variant-numeric:tabular-nums}
+#pkRoot .pv-mt thead th,#pkRoot .pv-mt thead th:first-child,#pkRoot .pv-all thead th,#pkRoot .pv-per thead th{background:var(--s-head)!important;color:var(--s-headink)!important}
+#pkRoot .pv-mx thead .pv-oc{color:var(--s-headink)!important}
+#pkRoot .pv-mt thead input,#pkRoot .pv-mt thead button{border-color:var(--s-line2)!important;background:var(--s-card)!important;color:var(--s-ink)!important}
+#pkRoot .pv-mx thead tr.pv-tot td,#pkRoot .pv-mx thead tr.pv-tot th,#pkRoot .pv-mt tfoot .pv-tot td,#pkRoot .pv-mt tfoot .pv-tot th{background:var(--s-tot)!important;color:var(--s-totink)!important;font-weight:800!important}
+#pkRoot .pv-mx thead tr.pv-tot td,#pkRoot .pv-mx thead tr.pv-tot th{border-bottom:2px solid var(--s-acc)!important}
+#pkRoot .pv-mt th[scope=row],#pkRoot .pv-mg th{background:var(--s-card)!important;color:var(--s-ink)!important}
+#pkRoot .pv-mg th{background:var(--s-card2)!important}
+#pkRoot td.pv-base,#pkRoot th.pv-base{background:var(--s-card2)!important}
+/* 명의(지분) 열 묶음 구분 */
+#pkRoot .pv-mx tbody td.pv-oc{background:var(--s-grp)!important}
+#pkRoot .pv-mx thead th.pv-oc{box-shadow:inset 0 -3px 0 var(--s-dot)}
+/* 이전 대상(체크) 강조 */
+html body #pkRoot .pv-mx tr.pv-mr.on th,html body #pkRoot .pv-mx tr.pv-mr.on td{background:var(--s-hl-soft)!important}
+html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-hl)!important}
+#pkRoot .pv-mx td.pv-oc.gv{background:var(--s-hl-soft)!important;box-shadow:inset 0 0 0 2px var(--s-hl)!important}
+#pkRoot input[type=checkbox],#pkRoot input[type=radio],#pkRoot input{accent-color:var(--s-hl)!important}
+#pkRoot input:focus,#pkRoot select:focus{outline-color:var(--s-hl)!important}
+#pkRoot .pv-mk,#pkRoot .pv-rec,#pkRoot .pv-t,#pkRoot .pv-mk.ok{background:var(--s-pt-soft)!important;color:var(--s-pt)!important}
+#pkRoot .pv-sh b,#pkRoot .pv-osum.ok,#pkRoot .pv-iyn.ok{color:var(--s-pt)!important}
+#pkRoot .pv-flow,#pkRoot .pv-ban,#pkRoot .pv-perh,#pkRoot .pv-gr{background:var(--s-card2)!important;color:var(--s-ink)!important}
+#pkRoot .pv-lowb,#pkRoot .pv-fb button,#pkRoot .pv-accb{border-color:var(--s-line2)!important;color:var(--s-ink)!important}
+#pkRoot .pv-accb{background:var(--s-card2)!important}
+#pkRoot .pv-kf thead th,#pkRoot .pv-fbh,#pkRoot .gm-tag{background:var(--s-head)!important;color:var(--s-headink)!important}
+#pkRoot .pv-kf tbody th,#pkRoot .pv-kf td{background:var(--s-card)!important;border-bottom-color:var(--s-line)!important}
+#pkRoot .pv-kf td.n,#pkRoot .pv-kf tbody tr:first-child td.n{color:var(--s-ink)!important}
+#pkRoot .pv-kf tfoot td{background:var(--s-card2)!important;color:var(--s-sub)!important}
+#pkRoot .pv-all tr.best,#pkRoot .pv-all tr.best th{background:var(--s-hl-soft)!important}
+#pkRoot .pv-all td,#pkRoot .pv-all tbody th{border-top-color:var(--s-line)!important}
+#pkRoot .pv-all,#pkRoot .pv-fundbox{box-shadow:inset 0 0 0 1.5px var(--s-line)!important}
+#pkRoot .pv-fundbox{background:var(--s-card)!important;border-color:var(--s-line)!important}
+#pkRoot .pv-hero{background:linear-gradient(135deg,var(--s-hero1) 0%,var(--s-hero2) 60%)!important}
+#pkRoot .pv-hero,#pkRoot .pv-hero span,#pkRoot .pv-hero em{color:var(--s-heroink)!important}
+#pkRoot .pv-hero b,#pkRoot .pv-hero strong{color:var(--s-heronum)!important}
+#pkRoot .pv-br .tr{background:var(--s-card2)!important}
+#pkRoot .pv-blg i.c1,#pkRoot .pv-br .sg.c1{background:var(--s-c1)!important}
+#pkRoot .pv-blg i.c2,#pkRoot .pv-br .sg.c2{background:var(--s-c2)!important}
+#pkRoot .pv-blg i.c3,#pkRoot .pv-br .sg.c3{background:var(--s-c3)!important}
+#pkRoot .pv-per td.on{background:var(--s-hl-soft)!important}
+#pkRoot .pv-bkh{color:var(--s-ink)!important}
+#pvT .gm-b,#pkRoot .pv-cw>.gm-b.corp{border-color:var(--s-line)!important;background:var(--s-card)!important;color:var(--s-ink)!important}
+#pvT .pv-u>.pv-sp>.gm-b{border-color:var(--s-line)!important;background:var(--s-card)!important}
+#pvT .gm-b.pv-gv,#pkRoot .pv-gvc,#pkRoot .pv-gvc.on{background:var(--s-hl-soft)!important;border:2px solid var(--s-hl)!important;color:var(--s-ink)!important}
+#pvT .gm-b.pv-gv *,#pvT .pv-gvt{color:var(--s-ink)!important}
+#pvT .gm-b.pv-gv small{color:var(--s-sub)!important}
+#pkRoot .gm-svg path.fl,#pvT svg path{stroke:var(--s-line2)!important}
+#pkRoot .pv-co{border-left-color:var(--s-line)!important}
+#pkRoot .pv-iyb{background:var(--s-card2)!important}
+/* 남은 녹색 → 시안 색 */
+#pkRoot .pv-co .pv-cap,#pkRoot .pv-cw small.pv-sp30,#pvT .pv-gvt,#pkRoot .isv-bc i{color:var(--s-pt)!important}
+#pkRoot .pv-kd .hd,#pkRoot .pv-ke .hd{border-bottom-color:var(--s-dot)!important}
+#pkRoot .pv-ban{border-left-color:var(--s-dot)!important}
+#pkRoot .pv-pk input[type=radio]{accent-color:var(--s-hl)!important}
+/* 줄어듦(절세) = 좋은 색, 늘어남 = 빨강 그대로 */
+#pkRoot .dn,#pkRoot .pv-dn,#pkRoot .pv-ways .d.dn,#pkRoot .pv-cmpab .dn,#pkRoot .pv-bks.dn{color:var(--s-good)!important}
+#pkRoot .pv-pb i.n{background:var(--s-good)!important}
+
+/* 시점별 비교 막대 — 위 그래프처럼 둥글고 옅게 */
+#pkRoot .pv-per .pv-pb{height:12px!important;margin:2px 0 5px!important;border-radius:999px!important;background:linear-gradient(var(--s-line2),var(--s-line2)) center/1.5px 100% no-repeat,#EEF0EA!important;overflow:hidden}
+#pkRoot .pv-per .pv-pb i{top:0!important;bottom:0!important;border-radius:999px!important}
+#pkRoot .pv-per .pv-pb i.n{background:#A9BB9C!important}
+#pkRoot .pv-per .pv-pb i.p{background:#D9A89E!important}
+#pkRoot .pv-per .dn{color:#5E7655!important}
+#pkRoot .pv-per .up{color:#B0695D!important}
+#pkRoot .pv-per td.bst{box-shadow:inset 0 0 0 2px #A4B08D!important;border-radius:10px}
+#pkRoot .pv-per .on{background:#F3F5EF!important}
+#pkRoot .pv-per thead th.on{background:var(--s-acc)!important;color:#fff!important}
+/* 1등안 = 차콜 (2026-12-20 「1등안들은 차콜로」) */
+#pkRoot .pv-br.best .sg.c1{background:#2F3330!important}
+#pkRoot .pv-br.best .sg.c2{background:#5F655F!important}
+#pkRoot .pv-br.best .sg.c3{background:#A3A9A0!important}
+#pkRoot .pv-br.best .l,#pkRoot .pv-br.best .v b{color:#1F2320!important;font-weight:800!important}
+#pkRoot .pv-per td.bst .pv-pb i.n{background:#2F3330!important}
+#pkRoot .pv-per td.bst{box-shadow:inset 0 0 0 2px #2F3330!important}
+#pkRoot .pv-per td.bst .dn{color:#1F2320!important;font-weight:800}
+#pkRoot .pv-all tr.best th,#pkRoot .pv-all tr.best td{background:#EEF0EA!important}
+#pkRoot .pv-all tr.best th{box-shadow:inset 4px 0 0 #2F3330}
+#pkRoot .pv-all tr.best td.tt,#pkRoot .pv-all tr.best td.df .dn{color:#1F2320!important;font-weight:800}
+/* 화면 구분 띠(① 그림판 ② 계산기) — 1-C 색 */
+.fl-sw a{border-color:var(--s-line2)!important;background:#FFFFFF!important}
+.fl-sw a[aria-current=page]{border-color:var(--s-acc)!important;background:var(--s-acc)!important;color:#FFFFFF!important}
+</style></head><body><div class="wrap gm-wide" id="pkRoot">
   <nav class="fl-sw" aria-label="자산 흐름 두 화면"><a href="./geurim.html" aria-current="page"><b>① 그림판</b><small>가족 자산 이전 플랜 · 여러 재산 · 상속까지</small></a><a href="./gyesan.html"><b>② 계산기</b><small>자산 한 건 · 취득 → 보유 → 처분 세금</small></a></nav>
   <h1>자산 흐름 — 그림으로 넣기 <small style="font-size:16px;font-weight:400;color:#777777">시안 · 예시 값 · 세액은 기존 계산기 엔진으로 계산</small></h1>
   <div id="gmMain">
@@ -1798,7 +1901,9 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 #0B7A12!i
     for (var t = 0; t < 4 && left() > 0.0005; t++) {
       var date = addYD(D0, 10 * t, t), gm = Math.pow(1 + GR, 10 * t), kf = {};
       if (t > 0) ids.forEach(function (id) { av[id] += ys[id].v * 10; });
-      ids.forEach(function (id) {
+      var FB = S.fundBase && ids.indexOf(S.fundBase) >= 0 ? S.fundBase : null;
+      if (FB) { var all = function (v) { var o = {}; ids.forEach(function (j) { o[j] = Math.min(v, rm[j]); }); return o; }, nbF = function (v) { var q = needAt(all(v), gm, date); return q && q.by[FB] ? q.by[FB].need : 0; }, fF = rm[FB]; if (fF > 0.0005 && nbF(fF) > av[FB] + 0.5) { var lo0 = 0, hi0 = fF; for (var i0 = 0; i0 < 22; i0++) { var md0 = (lo0 + hi0) / 2; if (nbF(md0) <= av[FB]) lo0 = md0; else hi0 = md0; } fF = Math.floor(lo0 * 1000) / 1000; } kf = all(fF); }
+      else ids.forEach(function (id) {
         var r0 = rm[id], f = r0; if (!(r0 > 0.0005)) { kf[id] = 0; return; }
         if (one(id, r0, gm, date) > av[id] + 0.5) { var lo = 0, hi = r0; for (var i = 0; i < 22; i++) { var md = (lo + hi) / 2; if (one(id, md, gm, date) <= av[id]) lo = md; else hi = md; } f = Math.floor(lo * 1000) / 1000; }
         kf[id] = f;
@@ -1813,15 +1918,16 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 #0B7A12!i
     }
     return { rows: rows, rem: left(), ys: ys, ids: ids, sh: sh, rm: rm };
   }
+  function fbChips(ids) { var c = S.fundBase && ids.indexOf(S.fundBase) >= 0 ? S.fundBase : ''; var L = [['', '사람별 따로 (각자 자금출처)']].concat(ids.map(function (id) { return [id, nameOf(id) + ' 기준']; })); return '<div class="pv-fb"><span>지분 산정 기준</span>' + L.map(function (x) { return '<button type="button" data-fb="' + x[0] + '" aria-pressed="' + (c === x[0]) + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>'; }
   function fundCard(items, lab) {
     var fp; try { fp = fundPlan(items); } catch (e) { return '<div class="gm-hint">자금출처 계산 중 문제 : ' + esc(e.message) + '</div>'; } if (!fp || !fp.rows.length) return '';
     var pc = function (v) { return Math.round(v * 1000) / 10 + '%'; };
     var head = '<tr><th scope="col">회차 · 이전일</th><th scope="col">이전 지분 합계<br><small>증여자 몫 기준</small></th><th scope="col">증여세 + 취득세</th>' + fp.ids.map(function (id) { var y = fp.ys[id]; return '<th scope="col">' + esc(nameOf(id)) + ' <small>(' + pc(fp.sh[id]) + ')</small><br><small>연 ' + W(y.v) + (y.est ? ' 추정' : '') + ' 축적</small></th>'; }).join('') + '</tr>';
-    var body = fp.rows.map(function (r) { return '<tr><th scope="row">' + (r.t + 1) + '차 · ' + r.date.replace(/-/g, '.') + (r.t ? '<br><small>앞 회차 + 10년 + 1일</small>' : '') + '</th><td>' + (r.f > 0 ? pc(r.f) : '<span class="z">0</span>') + '</td><td>' + W(r.gift + r.acq) + '</td>' + r.per.map(function (q) { return '<td>' + (q.f > 0 ? '<b>이전 ' + pc(q.f) + '</b> <small>· 누적 ' + pc(q.done) + '</small>' : (q.done >= 0.9995 ? '<small>이전 끝</small>' : '<b class="pv-bad">이번 이전 0</b>')) + '<br><small>납부 소요액 ' + W(q.need) + ' / 보유자금 ' + W(q.have) + '</small></td>'; }).join('') + '</tr>'; }).join('');
+    var body = fp.rows.map(function (r) { return '<tr><th scope="row">' + (r.t + 1) + '차 · ' + r.date.replace(/-/g, '.') + (r.t ? '<br><small>앞 회차 + 10년 + 1일</small>' : '') + '</th><td>' + (r.f > 0 ? pc(r.f) : '<span class="z">0</span>') + '</td><td>' + W(r.gift + r.acq) + '</td>' + r.per.map(function (q) { return '<td>' + (q.f > 0 ? '<b>이전 ' + pc(q.f) + '</b> <small>· 누적 ' + pc(q.done) + '</small>' : (q.done >= 0.9995 ? '<small>이전 끝</small>' : '<b class="pv-bad">이번 이전 0</b>')) + (q.short > 0.5 ? ' <b class="pv-bad">부족 ' + W(q.short) + '</b>' : '') + '<br><small>납부 소요액 ' + W(q.need) + ' / 보유자금 ' + W(q.have) + '</small></td>'; }).join('') + '</tr>'; }).join('');
     var lf = fp.ids.filter(function (id) { return fp.rm[id] > 0.0005; });
     var tail = lf.length ? '<tr class="na"><th scope="row">미이전 지분</th><td colspan="' + (2 + fp.ids.length) + '">' + lf.map(function (id) { return esc(nameOf(id)) + ' 몫의 ' + pc(fp.rm[id]); }).join(' · ') + ' · 30년 축적자금으로도 부족 · 연간 축적가능액 입력 또는 수증 지분율 조정 필요</td></tr>' : '';
     var nR = fp.rows.filter(function (r) { return r.f > 0; }).length;
-    return '<div class="pv-fundbox"><div class="pv-fbh">자금출처 검토 · 분할 이전 계획 — ' + esc(lab) + '<small>납부 소요액 = 증여세 + 취득세 + 저가양수 대가 + 인수 채무 · 수증자마다 자기 자금출처로 낼 수 있는 만큼 따로 이전 · 1차 = 현재 보유자금, 2차부터 = 직전 이전일 + 10년 + 1일까지 축적자금 · 사람 칸 % = 그 사람 몫 중 이전 비율</small></div><div class="pv-tw"><table class="pv-all pv-fund"><thead>' + head + '</thead><tbody>' + body + tail + '</tbody></table></div><div class="pv-nal">' + (nR <= 1 && !lf.length && fp.rows[0].f >= 0.9995 ? '1차 일시 이전 가능' : '일시 이전 시 자금출처 부족 → 사람별 ' + fp.rows.length + '회 분할 이전') + ' · 아래 비교표 세금 합계 = 일시 이전 기준</div></div>';
+    return '<div class="pv-fundbox"><div class="pv-fbh">자금출처 검토 · 분할 이전 계획 — ' + esc(lab) + '<small>납부 소요액 = 증여세 + 취득세 + 저가양수 대가 + 인수 채무 · 수증자마다 자기 자금출처로 낼 수 있는 만큼 따로 이전 · 1차 = 현재 보유자금, 2차부터 = 직전 이전일 + 10년 + 1일까지 축적자금 · 사람 칸 % = 그 사람 몫 중 이전 비율</small></div>' + fbChips(fp.ids) + '<div class="pv-tw"><table class="pv-all pv-fund"><thead>' + head + '</thead><tbody>' + body + tail + '</tbody></table></div><div class="pv-nal">' + (nR <= 1 && !lf.length && fp.rows[0].f >= 0.9995 ? '1차 일시 이전 가능' : '일시 이전 시 자금출처 부족 → 사람별 ' + fp.rows.length + '회 분할 이전') + ' · 아래 비교표 세금 합계 = 일시 이전 기준</div></div>';
   }
 
   /* 증여자 ${GY}년 소득세·보유세·건보료 (세금 합계에 들어감 · 받는 쪽은 늘어나는 만큼만) */
@@ -2290,6 +2396,7 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 #0B7A12!i
   function applyGR() { var g = (S.gr != null ? +S.gr : 3) / 100; if (g !== GR) { GR = g; GF = Math.pow(1 + GR, GY); MEMO = {}; } }
   function draw() { applyGR(); D0 = /^\d{4}-\d{2}-\d{2}$/.test(S.d0 || '') ? S.d0 : '2027-03-02'; var iy = +S.iy || 10; if (iy !== GY) setGY(iy); syncCorp(); drawKpi(); drawTree(); drawAssets(); drawCmp(); bind(); }
   function bind() {
+    [].forEach.call(document.querySelectorAll('[data-fb]'), function (b) { b.onclick = function () { var v = b.getAttribute('data-fb'); S.fundBase = v || null; var y = window.scrollY; draw(); window.scrollTo(0, y); }; });
     [].forEach.call(document.querySelectorAll('[data-fb]'), function (b) { b.onclick = function () { var v = b.getAttribute('data-fb'); S.fundBase = v || null; var y = window.scrollY; draw(); window.scrollTo(0, y); }; });
     [].forEach.call(document.querySelectorAll('[data-nm]'), function (e) { e.onclick = function (ev) { ev.stopPropagation(); }; e.onchange = function () { S.names = S.names || {}; var v = e.value.trim(); if (v) S.names[e.getAttribute('data-nm')] = v; else delete S.names[e.getAttribute('data-nm')]; draw(); }; });
     if ($('pvGr')) { $('pvGr').oninput = function () { $('pvGrV').textContent = '연 ' + this.value + '%'; }; $('pvGr').onchange = function () { S.gr = +this.value; var y = window.scrollY; draw(); window.scrollTo(0, y); if ($('pvGr')) $('pvGr').focus({ preventScroll: true }); }; }
