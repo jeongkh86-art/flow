@@ -706,7 +706,7 @@
 
   /* ── 장 만들기 ── */
   function wayCols(M, ways) {
-    var C = [['취득세', 'acq'], ['증여세', 'gift'], ['양도소득세', 'cgt'], ['증권거래세', 'stx'], ['법인세', 'ctax'], ['주주 증여세', 'cgift'], [M.gy + '년 후 상속세', 'inh'], ['소득세, 보유세, 건보료 ' + M.gy + '년', 'hold']];
+    var C = [['취득세', 'acq'], ['증여세', 'giftT'], ['양도소득세', 'cgt'], ['증권거래세', 'stx'], ['법인세', 'ctax'], [M.gy + '년 후 상속세', 'inh'], ['소득세, 보유세, 건보료 ' + M.gy + '년', 'hold']];
     return C.filter(function (c) { return ways.some(function (w) { return Math.abs(w[c[1]] || 0) >= 0.5; }); });
   }
   function ranked(P) { return P.ways.filter(function (w) { return !w.base && !w.ref; }).slice().sort(function (a, b) { return a.total - b.total; }); }
@@ -824,7 +824,7 @@
       var ordW = rk.concat(allW.filter(function (w) { return rk.indexOf(w) < 0; }));
       var trows = ordW.map(function (w) { var i = R.indexOf(w); return [(w.base ? '' : w.ref ? '(참고) ' : (i + 1) + '. ') + w.name].concat(cols.map(function (c) { return N('04 세목 ' + w.name + ' ' + c[0], w[c[1]] || 0, { way: w.name, col: c[0] }); })).concat([N('04 세액 합계 ' + w.name, w.total, { way: w.name, col: 'tt' })]); });
       var naR = (P.na || []).map(function (x) { return x[0] + ' = 적용 불가(' + x[1] + ')'; });
-      pg4.push({ title: '방법별 세목 비교', concl: '세목별 세액 = 이전 시 세액 + ' + gy + '년 후 상속세 + ' + gy + '년 보유 및 소득 세액 합계', blocks: [table(K, CW, { head: ['방법(순위)'].concat(cols.map(function (c) { return c[0]; })).concat(['세액 합계']), rows: trows, hi: (function () { var o = {}; ordW.forEach(function (w, i) { if (w.key === best.key && !w.base) o[i] = 1; }); return o; })(), fs: 12, py: 0.04, px: 0.05, cols: [{ f: 2.4, al: 'left' }].concat(cols.map(function () { return { f: 1.1, al: 'right' }; })).concat([{ f: 1.2, al: 'right', b: true }]) })]
+      pg4.push({ title: '방법별 세목 비교', concl: '세목별 세액 = 이전 시 세액 + ' + gy + '년 후 상속세 + ' + gy + '년 보유 및 소득 세액 합계 · 증여세 = 수증자·주주 증여세 + 연부연납 가산금', blocks: [table(K, CW, { head: ['방법(순위)'].concat(cols.map(function (c) { return c[0]; })).concat(['세액 합계']), rows: trows, hi: (function () { var o = {}; ordW.forEach(function (w, i) { if (w.key === best.key && !w.base) o[i] = 1; }); return o; })(), fs: 12, py: 0.04, px: 0.05, cols: [{ f: 2.4, al: 'left' }].concat(cols.map(function () { return { f: 1.1, al: 'right' }; })).concat([{ f: 1.2, al: 'right', b: true }]) })]
         .concat(!best.base ? [note(K, CW, (function () { var rs = P.mode === 'one' ? riskOf(String(best.key).split('|')[0].replace(/^mix@\d+/, 'mix'), best.side, best) : [].concat.apply([], (P.items || []).map(function (it) { return riskOf(String(it.k).replace(/^mix@?\d*/, 'mix'), it.side); })).filter(function (x, i, a) { return a.indexOf(x) === i; }); return ['1순위 ' + best.name + ' 실행 리스크'].concat(rs.concat((best.chk || []).map(tx)).slice(0, 3)); })(), { red: 1 })] : []) });
       /* (옛 「추천 방법 세목별 증감」 폭포 쪽 = 2026-12-20 아빠 「15쪽 빼기」 · 세목 비교 표와 겹침 · 실행 리스크 글은 세목 비교 쪽 아래로) */
       if (P.per) { var pk = P.per.filter(function (r) { return !r.base; }), kb = P.per.filter(function (r) { return r.base; })[0];
