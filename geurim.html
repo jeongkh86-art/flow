@@ -1311,9 +1311,10 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
 #pkRoot .pv-bks.dn{color:#3F6A3A!important}#pkRoot .pv-bks.up{color:#9A5548!important;background:#F7EEEB!important;border-color:#EBD6D0}
 @media (max-width:600px){#pkRoot .pv-bk{min-width:640px}#pkRoot .pv-bk .dvc{min-width:120px}#pkRoot .pv-bk tbody th{white-space:normal;min-width:150px}}
 #pkRoot .pv-nbadd{font:inherit;font-size:16px;font-weight:700;color:var(--s-acc,#2F3330);background:#FFFFFF;border:1.5px solid var(--s-acc,#2F3330);border-radius:999px;padding:11px 22px;margin-left:10px;cursor:pointer}
-#pkRoot .pv-nbrow{margin:10px 0 0;padding:10px 14px;border-radius:10px;background:var(--s-hl-soft,#EEF3E8);border:1px solid var(--s-line2,#D7D7D7);font-size:15px;color:var(--s-ink,#212121);word-break:keep-all}
+#pkRoot .pv-nbrow{margin:10px 0 16px;padding:10px 14px;border-radius:10px;background:var(--s-hl-soft,#EEF3E8);border:1px solid var(--s-line2,#D7D7D7);font-size:15px;color:var(--s-ink,#212121);word-break:keep-all}
 #pkRoot .pv-nbrow button{font:inherit;font-size:14px;font-weight:700;padding:3px 12px;border-radius:999px;border:1px solid var(--s-acc,#2F3330);background:#FFFFFF;color:var(--s-acc,#2F3330);cursor:pointer;margin-left:6px}
 #pkRoot .pv-nb th small.pv-nbs{display:block;font-size:12px;font-weight:400;margin-top:2px;color:var(--s-sub,#707070)}
+#pkRoot .pv-nbrow .pv-nbgo{background:var(--s-acc,#2F3330);color:#FFFFFF;margin-left:10px;box-shadow:0 1px 3px rgba(0,0,0,.18)}#pkRoot .pv-nbrow .pv-nbgo:hover{background:#4A4F4B}#pkRoot #nbSec{scroll-margin-top:12px}
 #pkRoot .pv-nbrow small{color:var(--s-sub,#707070);margin-left:4px}
 #pkRoot .pv-ln{display:block;font-size:12px;font-weight:400;color:var(--s-sub,#707070);margin-top:2px}#pkRoot .pv-ln.ov{color:#B0695D}
 </style></head><body><div class="wrap gm-wide" id="pkRoot">
@@ -1642,7 +1643,7 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
     var OC = ownerCols(), GRP = [['부동산', isRE], ['주식', isStock], ['현금·예금', function (t) { return t === 'cash'; }], ['기타자산', function (t) { return t === 'etc'; }]];
     var h = '<div class="gm-h">① 현재 자산 <small class="pv-hs">「＋ 재산 입력」 · 줄 누르면 고치기 · 맨 앞 체크 = 이전 대상 재산 · 이름에 대면 명의·× 나옴</small></div>';
     h += '<div class="pv-addrow"><button type="button" class="pv-add" id="pvAdd">＋ 재산 입력</button><button type="button" class="pv-nbadd" id="pvNb">＋ 새로 살 재산</button></div>';
-    if (S.nb) h += '<div class="pv-nbrow"><b>새로 살 재산</b> ' + esc(S.nb.name || '새로 살 재산') + ' · ' + (S.nb.t === 'land' ? '토지' : '상가·건물') + ' · 매입가 ' + eok(+S.nb.val || 0) + (+S.nb.rent ? ' · 월세 ' + (+S.nb.rent).toLocaleString('ko-KR') + '만' : '') + (+S.nb.loan || +S.nb.dep ? ' · 대출·보증금 ' + eok((+S.nb.loan || 0) + (+S.nb.dep || 0)) : '') + (S.nb.ovc ? ' · 과밀억제권역' : '') + ' <button type="button" id="pvNbE">고치기</button> <small>→ 아래 「신규 취득 비교」</small></div>';
+    if (S.nb) h += '<div class="pv-nbrow"><b>새로 살 재산</b> ' + esc(S.nb.name || '새로 살 재산') + ' · ' + (S.nb.t === 'land' ? '토지' : '상가·건물') + ' · 매입가 ' + eok(+S.nb.val || 0) + (+S.nb.rent ? ' · 월세 ' + (+S.nb.rent).toLocaleString('ko-KR') + '만' : '') + (+S.nb.loan || +S.nb.dep ? ' · 대출·보증금 ' + eok((+S.nb.loan || 0) + (+S.nb.dep || 0)) : '') + (S.nb.ovc ? ' · 과밀억제권역' : '') + ' <button type="button" id="pvNbE">고치기</button> <button type="button" class="pv-nbgo" id="pvNbGo">↓ 신규 취득 비교 보기</button></div>';
     var rows = '', T = { mv: 0, pub: 0, loan: 0, dep: 0, rent: 0, n: 0, prop: 0, jbs: 0 }, PT = {}, ncol = 13 + OC.length;
     OC.forEach(function (p) { PT[p.id] = 0; });
     GRP.forEach(function (g) {
@@ -2175,6 +2176,7 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
     if (!ENG) return h + '<div class="gm-hint">기존 계산기에서 계산 엔진 불러오는 중…</div></section>';
     if (!(+S.nb.val > 0)) return h + '<div class="gm-hint">매입가 입력 필요</div></section>';
     var R; try { R = nbWays(); } catch (e) { return h + '<div class="gm-hint">계산 중 문제 : ' + esc(e.message) + '</div></section>'; }
+    h += '<div class="pv-who3">상속개시 <span class="pv-iyb">' + [5, 10, 20, 30].map(function (n) { return '<button type="button" data-iy="' + n + '" aria-pressed="' + (GY === n) + '">' + n + '년</button>'; }).join('') + '</span> 뒤(+1일) <small>위 ③ 상속개시와 같이 바뀜 · 보유세·소득세·법인세 = 그 기간만큼, 상속세 = 그 시점</small></div>'; /* 2026-12-20 아빠 「취득세도 상속세 처럼 5년 10년 20년 30년 선택」 */
     var P = R.W[0], ok = R.W.filter(function (w) { return !w.na; }), best = ok.slice().sort(function (x, y) { return x.total - y.total; })[0], df = best.total - P.total;
     h += best.base ? '<div class="pv-hero red"><span>' + esc(P.lab) + '이 가장 적음</span><b>다른 방법 실익 없음</b><em>세금 합계 ' + W(P.total) + '</em></div>'
       : '<div class="pv-hero"><span>최소 세부담 방법 · ' + esc(best.lab) + '</span><b>' + W(-df) + ' 적음</b><em>' + esc(P.lab) + ' 대비 · 세금 합계 ' + W(best.total) + ' (' + esc(P.lab) + ' ' + W(P.total) + ')</em></div>';
@@ -2191,6 +2193,7 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
       h += rankList(R.W.map(function (w) { return w.na ? { lab: w.lab, na: w.na } : { lab: w.lab, now: w.now + w.gift, inh: w.inh, total: w.total, base: !!w.base, sh: w.short.length ? '<b class="pv-bad">자금 부족</b> ' + w.short.map(function (x) { return esc(x[0]) + ' ' + W(x[1]); }).join(' · ') : '' }; }), P.total, '개인 매입') + tbd('nb', TBN);
       try { h += perChart(periods(function () { var Q = nbWays(); return Q.W.map(function (w) { return { key: w.key, lab: w.lab, total: w.na ? null : w.total, base: !!w.base }; }); }), '상속개시 시점별 · 누가 · 어떤 돈으로').replace(/현상유지/g, '개인 매입').replace(/이전 실익 없음/g, '개인 매입 유지가 가장 적음').replace(/미이전/g, '개인 매입').replace(/이 플랜/g, '이 방법'); } catch (e) {}
     }
+    h += grSlider('Nb');
     h += '<details class="pv-more"><summary>신규 취득 계산 가정</summary><div class="gm-hint">매입일 ' + D0.replace(/-/g, '.') + ' · 상속개시 = ' + GY + '년 + 1일 뒤 · 시가 연 ' + Math.round(GR * 1000) / 10 + '% 상승 · 기준시가 빈칸 = 시가 × 69% · 담보대출·보증금은 모든 방법에 같게 · 개인 매입 자금은 예금 등에서(모자라도 그대로) · 현금 증여 = 매입가 − 담보대출·보증금, 증여세·취득세는 받는 쪽 돈 · 사전증여 합산 = 상속인 10년·손자녀·법인 5년 안 · 법인 = 대도시(과밀억제권역) 설립 5년 안이면 취득세 중과 · 대여금 상환 없음, 무이자 이익 주주별 연 1억 미만 한도(백만원 내림) · 대여 후 매입은 넘는 몫 은행대출(연 ' + Math.round(IR * 1000) / 10 + '%) · 법인세 = 증여받은 해 자산수증이익 + 해마다 (월세 − 보유세 − 대출이자) × 19%(지방소득세 포함 20.9%) · 감가상각·간주임대료(법인)·대여 이자소득 감소 미반영 · 법인 이익을 배당·청산으로 꺼낼 때 자녀 세금은 숫자에 없음</div></details>';
     return h + '</section>';
   }
@@ -2208,7 +2211,7 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
         S.nb = { name: g('nN') || '새로 살 재산', t: t ? t.value : 'bldg', val: v('nV') || 0, pub: v('nPub'), loan: v('nLoan') || 0, dep: v('nDep') || 0, rent: v('nRent') || 0, ovc: !!($('nOvc') && $('nOvc').checked) }; close(); };
     });
   }
-  function drawCmp() { drawCmp0(); var el = $('pvOut'); if (!el) return; el.insertAdjacentHTML('beforeend', nbSec()); [].forEach.call(el.querySelectorAll('[data-tbd]'), function (d) { d.ontoggle = function () { S.tbd = S.tbd || {}; S.tbd[d.getAttribute('data-tbd')] = d.open; }; }); }
+  function drawCmp() { drawCmp0(); var el = $('pvOut'); if (!el) return; el.insertAdjacentHTML('beforeend', nbSec()); [].forEach.call(el.querySelectorAll('#nbSec [data-iy]'), function (b) { b.onclick = function () { S.iy = +b.getAttribute('data-iy'); draw(); }; }); bindGr(); [].forEach.call(el.querySelectorAll('[data-tbd]'), function (d) { d.ontoggle = function () { S.tbd = S.tbd || {}; S.tbd[d.getAttribute('data-tbd')] = d.open; }; }); }
   /* ---------- ③ 이전 플랜 ---------- */
   function drawCmp0() {
     var el = $('pvOut'); if (!el) return;
@@ -2530,14 +2533,15 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
     clearTimeout(TT); TT = setTimeout(function () { S.undo = null; t.hidden = true; }, 7000);
   }
   /* 물가(시가) 상승률 — 기본 3%, 끌면 시가·상속세·보유세가 그 비율로 다시 계산 (2026-12-19 아빠) */
-  function grSlider() { var v = S.gr != null ? S.gr : 3; return '<div class="pv-gr"><label for="pvGr"><b>물가(시가) 상승률</b> <span id="pvGrV">연 ' + v + '%</span></label><input id="pvGr" type="range" min="0" max="10" step="0.5" value="' + v + '"><small>0%  ←  조정 시 세액·순자산 재계산  →  10%</small></div>'; }
+  function grSlider(sx) { sx = sx || ''; var v = S.gr != null ? S.gr : 3; return '<div class="pv-gr"><label for="pvGr' + sx + '"><b>물가(시가) 상승률</b> <span class="pv-grv" id="pvGrV' + sx + '">연 ' + v + '%</span></label><input id="pvGr' + sx + '" data-gr type="range" min="0" max="10" step="0.5" value="' + v + '"><small>0%  ←  조정 시 세액·순자산 재계산  →  10%</small></div>'; }
+  function bindGr() { [].forEach.call(document.querySelectorAll('[data-gr]'), function (e) { e.oninput = function () { var t = this.value; [].forEach.call(document.querySelectorAll('[data-gr]'), function (o) { if (o !== e) o.value = t; }); [].forEach.call(document.querySelectorAll('.pv-grv'), function (o) { o.textContent = '연 ' + t + '%'; }); }; e.onchange = function () { var id = e.id; S.gr = +this.value; var y = window.scrollY; draw(); window.scrollTo(0, y); if ($(id)) $(id).focus({ preventScroll: true }); }; }); /* 위 · 신규 취득 상승률 같이 움직임(2026-12-20 아빠 「누가 어떤돈으로 밑에도 똑같이 … 위와 연동되게」) */ }
   function applyGR() { var g = (S.gr != null ? +S.gr : 3) / 100; if (g !== GR) { GR = g; GF = Math.pow(1 + GR, GY); MEMO = {}; } }
   function draw() { applyGR(); D0 = /^\d{4}-\d{2}-\d{2}$/.test(S.d0 || '') ? S.d0 : '2027-03-02'; var iy = +S.iy || 10; if (iy !== GY) setGY(iy); syncCorp(); drawKpi(); drawTree(); drawAssets(); drawCmp(); bind(); }
   function bind() {
     [].forEach.call(document.querySelectorAll('[data-fb]'), function (b) { b.onclick = function () { var v = b.getAttribute('data-fb'); S.fundBase = v || null; var y = window.scrollY; draw(); window.scrollTo(0, y); }; });
     [].forEach.call(document.querySelectorAll('[data-fb]'), function (b) { b.onclick = function () { var v = b.getAttribute('data-fb'); S.fundBase = v || null; var y = window.scrollY; draw(); window.scrollTo(0, y); }; });
     [].forEach.call(document.querySelectorAll('[data-nm]'), function (e) { e.onclick = function (ev) { ev.stopPropagation(); }; e.onchange = function () { S.names = S.names || {}; var v = e.value.trim(); if (v) S.names[e.getAttribute('data-nm')] = v; else delete S.names[e.getAttribute('data-nm')]; draw(); }; });
-    if ($('pvGr')) { $('pvGr').oninput = function () { $('pvGrV').textContent = '연 ' + this.value + '%'; }; $('pvGr').onchange = function () { S.gr = +this.value; var y = window.scrollY; draw(); window.scrollTo(0, y); if ($('pvGr')) $('pvGr').focus({ preventScroll: true }); }; }
+    bindGr();
     [].forEach.call(document.querySelectorAll('[data-ck]'), function (b) { var f = function () { var k = b.getAttribute('data-ck'); if (S.recv[k] != null) delete S.recv[k]; else S.recv[k] = isCorpId(k) ? 100 : 0; if (!isCorpId(k)) rebal(); draw(); }; b.onclick = f; b.onkeydown = function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); f(); } }; });
     [].forEach.call(document.querySelectorAll('[data-pl]'), function (b) { b.onclick = function () { popPerson(P().filter(function (p) { return p.id === b.getAttribute('data-pl'); })[0]); }; });
     [].forEach.call(document.querySelectorAll('[data-who]'), function (b) { b.onclick = function () { S.who = b.getAttribute('data-who'); draw(); }; });
@@ -2547,7 +2551,7 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
     [].forEach.call(document.querySelectorAll('.pv-pk'), function (t) { if (t.tagName === 'TD') t.onclick = function (e) { if (e.target.tagName === 'INPUT') return; e.stopPropagation(); var i = t.querySelector('input'); if (i) i.click(); }; });
     [].forEach.call(document.querySelectorAll('[data-cmp]'), function (b) { b.onclick = function () { S.sel = b.getAttribute('data-cmp'); var aa = S.assets.filter(function (x) { return x.id === S.sel; })[0]; if (aa && !myR(aa)) { var oo = ownOf(aa), bk = Object.keys(oo).sort(function (x, y) { return oo[y] - oo[x]; })[0]; if (bk) setGiver(bk); } draw(); var o = $('pvTree'); if (o.scrollIntoView) o.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; });
     if ($('pvAdd')) $('pvAdd').onclick = popType;
-    if ($('pvNb')) $('pvNb').onclick = popNb; if ($('pvNbE')) $('pvNbE').onclick = popNb;
+    if ($('pvNb')) $('pvNb').onclick = popNb; if ($('pvNbE')) $('pvNbE').onclick = popNb; if ($('pvNbGo')) $('pvNbGo').onclick = function () { var t = $('nbSec'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     [].forEach.call(document.querySelectorAll('[data-gv]'), function (b) { b.onclick = function () { setGiver(b.getAttribute('data-gv')); draw(); }; });
     [].forEach.call(document.querySelectorAll('[data-gva]'), function (c) { c.onclick = function (e) { e.stopPropagation(); var id = c.getAttribute('data-gva'); picks(); if (S.picks.indexOf(id) < 0) S.picks.push(id); picks(); setGiver(c.getAttribute('data-gvp')); draw(); }; });
     [].forEach.call(document.querySelectorAll('[data-del]'), function (b) { b.onclick = function (e) { e.stopPropagation(); var id = b.getAttribute('data-del'), i = -1; S.assets.forEach(function (x, k) { if (x.id === id) i = k; }); if (i < 0) return; S.undo = { a: S.assets[i], i: i, picks: (S.picks || []).slice() }; S.assets.splice(i, 1); if (S.sel === id) S.sel = null; draw(); toast(); }; });
