@@ -1291,6 +1291,25 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
 #pkRoot .pv-rk-r .why{grid-column:3/5;font-size:13px;color:var(--s-sub,#707070)}
 #pkRoot .pv-tbd>summary{font-weight:700}
 @media (max-width:600px){#pkRoot .pv-rk-r{grid-template-columns:28px minmax(0,1fr) auto;gap:6px 10px}#pkRoot .pv-rk-r .bar{grid-column:1/-1;grid-row:2}#pkRoot .pv-rk-r .why{grid-column:2/-1}#pkRoot .pv-rk-r .v{white-space:nowrap;font-size:16px}#pkRoot .pv-rk .lg .nt{margin-left:0}}
+#pkRoot .pv-bkw{margin:6px 0 10px;max-width:none!important;overflow-x:auto;-webkit-overflow-scrolling:touch}
+#pkRoot .pv-bk tbody th,#pkRoot .pv-bk tbody td{background:#FFFFFF!important}
+#pkRoot .pv-bk{width:100%!important;border-collapse:separate!important;border-spacing:0;border:1px solid #DCE1D3!important;border-radius:12px;overflow:hidden;background:#FFFFFF!important;font-size:15px!important}
+#pkRoot .pv-bk thead th{background:#EDF0E8!important;color:#3A4636!important;border-bottom:1px solid #DCE1D3!important;padding:9px 12px!important;font-size:13px!important;font-weight:700}
+#pkRoot .pv-bk td,#pkRoot .pv-bk th{padding:8px 12px!important;border-top:1px solid #EEF1EA!important;font-variant-numeric:tabular-nums}
+#pkRoot .pv-bk tbody tr:first-child th,#pkRoot .pv-bk tbody tr:first-child td{border-top:0!important}
+#pkRoot .pv-bk tbody th{color:#2F3330!important;font-weight:700}
+#pkRoot .pv-bk tr.sub th{padding-left:26px!important;font-weight:400;color:#707070!important;font-size:13px}#pkRoot .pv-bk tr.sub td{color:#707070!important;font-size:13px}
+#pkRoot .pv-bk tfoot th,#pkRoot .pv-bk tfoot td{background:#E4E9DC!important;border-top:2px solid #2F3330!important;font-weight:800;color:#1F2320}
+#pkRoot .pv-bk .dn{color:#4E7A48!important}#pkRoot .pv-bk .up{color:#B0695D!important}
+#pkRoot .pv-bk .dvc{width:30%;min-width:140px}
+#pkRoot .pv-bk .dv{position:relative;display:block;height:12px;border-radius:99px;background:#F2F3EF}
+#pkRoot .pv-bk .dv::after{content:'';position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:#2F3330;border-radius:1px}
+#pkRoot .pv-bk .dv i{position:absolute;top:0;bottom:0;border-radius:99px}
+#pkRoot .pv-bk .dv i.dn{right:50%;background:#8FA683}#pkRoot .pv-bk .dv i.up{left:50%;background:#D9A89E}
+#pkRoot .pv-bk .dvh{display:flex;justify-content:space-between;font-size:12px;font-weight:700}#pkRoot .pv-bk .dvh span:first-child{color:#4E7A48}#pkRoot .pv-bk .dvh span:last-child{color:#B0695D}
+#pkRoot .pv-bks{margin:8px 0 0!important;padding:10px 14px!important;border-radius:10px;background:#EEF3E8!important;border:1px solid #DCE1D3;font-size:15px!important;font-weight:700}
+#pkRoot .pv-bks.dn{color:#3F6A3A!important}#pkRoot .pv-bks.up{color:#9A5548!important;background:#F7EEEB!important;border-color:#EBD6D0}
+@media (max-width:600px){#pkRoot .pv-bk{min-width:640px}#pkRoot .pv-bk .dvc{min-width:120px}#pkRoot .pv-bk tbody th{white-space:normal;min-width:150px}}
 #pkRoot .pv-nbadd{font:inherit;font-size:16px;font-weight:700;color:var(--s-acc,#2F3330);background:#FFFFFF;border:1.5px solid var(--s-acc,#2F3330);border-radius:999px;padding:11px 22px;margin-left:10px;cursor:pointer}
 #pkRoot .pv-nbrow{margin:10px 0 0;padding:10px 14px;border-radius:10px;background:var(--s-hl-soft,#EEF3E8);border:1px solid var(--s-line2,#D7D7D7);font-size:15px;color:var(--s-ink,#212121);word-break:keep-all}
 #pkRoot .pv-nbrow button{font:inherit;font-size:14px;font-weight:700;padding:3px 12px;border-radius:999px;border:1px solid var(--s-acc,#2F3330);background:#FFFFFF;color:var(--s-acc,#2F3330);cursor:pointer;margin-left:6px}
@@ -2032,19 +2051,20 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
       [GY + '년 뒤 상속세', b.inh, w.inh],
       [g + ' 종합소득세 ' + GY + '년', b.own.it, w.own.it], [g + ' 재산세 등 ' + GY + '년', b.own.prop, w.own.prop], [g + ' 종부세 등 ' + GY + '년', b.own.jbs, w.own.jbs], [g + ' 건강보험료 ' + GY + '년', b.own.hi, w.own.hi],
       ['받는 쪽 재산세·종부세 ' + GY + '년 (늘어난 만큼)', 0, w.rcv.hold], ['받는 쪽 소득세·법인세·건보료 ' + GY + '년 (늘어난 만큼)', 0, w.rcv.inc]];
-    var rows = '', up = [], dn = [];
+    var rows = '', up = [], dn = [], MXD = 1;
     R.forEach(function (r) {
       if (Math.abs(r[1]) < 0.5 && Math.abs(r[2]) < 0.5) return; var d = r[2] - r[1];
-      rows += '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + W(r[1]) + '</td><td>' + W(r[2]) + '</td><td>' + sgn(d) + '</td></tr>';
-      if (r === R[5] && w.X.prior) rows += '<tr class="sub"><th scope="row">사전증여 다시 더함 ' + W(w.X.prior) + '</th><td></td><td>증여세 공제 ' + W(w.X.pcred) + '</td><td></td></tr>';
-      if (r === R[2] && w.X.cgsum) rows += '<tr class="sub"><th scope="row">같은 해 양도 합산으로 증가분</th><td></td><td>' + W(w.X.cgsum) + '</td><td></td></tr>';
-      if (r === R[1] && w.X.gby.length > 1) w.X.gby.forEach(function (x) { rows += '<tr class="sub"><th scope="row">' + esc(x[0]) + '</th><td></td><td>' + W(x[1]) + '</td><td></td></tr>'; });
+      rows += '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + W(r[1]) + '</td><td>' + W(r[2]) + '</td><td>' + sgn(d) + '</td><td class="dvc">%%B' + d + '%%</td></tr>'; MXD = Math.max(MXD, Math.abs(d));
+      if (r === R[5] && w.X.prior) rows += '<tr class="sub"><th scope="row">사전증여 다시 더함 ' + W(w.X.prior) + '</th><td></td><td>증여세 공제 ' + W(w.X.pcred) + '</td><td></td><td></td></tr>';
+      if (r === R[2] && w.X.cgsum) rows += '<tr class="sub"><th scope="row">같은 해 양도 합산으로 증가분</th><td></td><td>' + W(w.X.cgsum) + '</td><td></td><td></td></tr>';
+      if (r === R[1] && w.X.gby.length > 1) w.X.gby.forEach(function (x) { rows += '<tr class="sub"><th scope="row">' + esc(x[0]) + '</th><td></td><td>' + W(x[1]) + '</td><td></td><td></td></tr>'; });
       var nm = r[0].replace(/ \(.*\)$/, '').replace(g + ' ', '').replace(' ' + GY + '년', '').replace(GY + '년 뒤 ', ''); if (d >= 0.5) up.push([nm, d]); else if (d <= -0.5) dn.push([nm, -d]);
     });
-    if (w.X && w.X.unpaid) rows += '<tr class="sub"><th scope="row">받지 않은 양도대금 · 상속재산에 채권으로 남음</th><td></td><td>' + W(w.X.unpaid) + '</td><td></td></tr>';
+    if (w.X && w.X.unpaid) rows += '<tr class="sub"><th scope="row">받지 않은 양도대금 · 상속재산에 채권으로 남음</th><td></td><td>' + W(w.X.unpaid) + '</td><td></td><td></td></tr>';
     var D = w.total - b.total, top = function (L) { return L.sort(function (x, y) { return y[1] - x[1]; }).slice(0, 2).map(function (x) { return x[0] + ' ' + W(x[1]); }).join(' · '); };
     var sum = !up.length && !dn.length ? '현상유지와 동일' : (up.length ? top(up) + ' 늘고' : '') + (up.length && dn.length ? ' ' : '') + (dn.length ? top(dn) + ' 줄어' : '') + ' → 합계 ' + (Math.abs(D) < 0.5 ? '같음' : W(Math.abs(D)) + (D < 0 ? ' 적음' : ' 많음'));
-    return '<div class="pv-bkw"><table class="pv-bk"><thead><tr><th scope="col">세목</th><th scope="col">현상유지</th><th scope="col">' + esc(lab || '이 방법') + '</th><th scope="col">차이</th></tr></thead><tbody>' + rows + '</tbody><tfoot><tr><th scope="row">세금 합계</th><td>' + W(b.total) + '</td><td>' + W(w.total) + '</td><td>' + sgn(D) + '</td></tr></tfoot></table><div class="pv-bks ' + (D < 0 ? 'dn' : D > 0 ? 'up' : '') + '">' + esc(sum) + '</div></div>';
+    rows = rows.replace(/%%B(-?[0-9.e+]+)%%/g, function (m0, v) { var d = +v, pc = Math.min(50, Math.abs(d) / MXD * 50); return Math.abs(d) < 0.5 ? '<span class="dv"></span>' : '<span class="dv"><i class="' + (d < 0 ? 'dn' : 'up') + '" style="width:' + pc + '%"></i></span>'; }); /* 증감 막대 : 가운데 선 기준 왼쪽 녹색 = 줄어듦 · 오른쪽 로즈 = 늘어남 (2026-12-20 아빠 「어디서 늘고 줄었나 디자인이 동떨어져」) */
+    return '<div class="pv-bkw"><table class="pv-bk"><thead><tr><th scope="col">세목</th><th scope="col">현상유지</th><th scope="col">' + esc(lab || '이 방법') + '</th><th scope="col">차이</th><th scope="col" class="dvc"><span class="dvh"><span>줄어듦</span><span>늘어남</span></span></th></tr></thead><tbody>' + rows + '</tbody><tfoot><tr><th scope="row">세금 합계</th><td>' + W(b.total) + '</td><td>' + W(w.total) + '</td><td>' + sgn(D) + '</td><td class="dvc"></td></tr></tfoot></table><div class="pv-bks ' + (D < 0 ? 'dn' : D > 0 ? 'up' : '') + '">' + esc(sum) + '</div></div>';
   }
   var METH = [['gift', '증여'], ['low', '저가양도'], ['burden', '부담부증여'], ['mix', '증여·양도 병행'], ['gsp', '증여특례 → 자녀'], ['gspi', '증여특례 후 가업상속공제'], ['kinh', '증여특례 미사용 → 상속 때 가업상속공제']];
   var SIDE = { kids: '자녀', corp: '자녀법인' };
