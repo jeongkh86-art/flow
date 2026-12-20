@@ -1946,7 +1946,7 @@ html body #pkRoot .pv-mx tr.pv-pr:hover th,html body #pkRoot .pv-mx tr.pv-pr:hov
     var z = bizOf(a); if (z.sz === 'big') return '대기업 — 가업승계 증여특례·가업상속공제 대상 아님(중소·중견기업만)';
     var r = myR(a), V = Math.round(valOf(a) * E8 * r); if (!r) return '증여자 지분 없음'; if (!V) return '시가 입력 필요';
     if (k === 'kinh' || k === 'gspi') { var yd = inhYrs(z), IB = IGTC.inherit({ estate: V, kids: 1, bizInh: { asset: Math.round(V * z.ratio), years: yd, date: addYD(D0, GY, 1) } }).bizInh; if (k === 'kinh' && IB && IB.fail) return '가업상속공제 안 됨 — ' + IB.fail + '(상속개시 때 경영 ' + yd + '년)'; }
-    if (k === 'gsp' || k === 'gspi') { var ks = kidsTo(), why = ''; if (!ks.length) return '자녀 수증자 없음'; var ok = ks.some(function (x) { var g = IGTC.gift(spArg(a, x.p.id, Math.max(1, V * x.s), D0)), w = spWhy(g); if (w && !why) why = w; return !w; }); if (!ok) return '증여특례 안 됨 — ' + why; }
+    if (k === 'gsp' || k === 'gspi') { var ks = kidsTo(), why = ''; if (!ks.length) return '자녀 수증자 없음'; var bad = ks.filter(function (x) { var g = IGTC.gift(spArg(a, x.p.id, Math.max(1, V * x.s), D0)), w = spWhy(g); if (w && !why) why = w; return !!w; }); if (bad.length === ks.length) return '증여특례 안 됨 — ' + why; if (bad.length) return '수증자 중 특례 대상 아님 : ' + bad.map(function (x) { return x.p.n; }).join(' · ') + ' — ' + why; } /* 수증자 전원이 요건(18세 이상 자녀 · 60세 이상 부모) 맞을 때만 증여특례 플랜(2026-12-20 아빠 「자녀들만 증여를 받을때만」) */
     return '';
   }
   function routeB0(items, opt) {
