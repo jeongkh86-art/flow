@@ -1271,6 +1271,26 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
 /* 화면 구분 띠(① 그림판 ② 계산기) — 1-C 색 */
 .fl-sw a{border-color:var(--s-line2)!important;background:#FFFFFF!important}
 .fl-sw a[aria-current=page]{border-color:var(--s-acc)!important;background:var(--s-acc)!important;color:#FFFFFF!important}
+#pkRoot .pv-rk{margin:12px 0 4px;display:flex;flex-direction:column;gap:8px}
+#pkRoot .pv-rk .lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--s-sub,#707070);margin:0 4px 2px;align-items:center}
+#pkRoot .pv-rk .lg i{display:inline-block;width:12px;height:8px;border-radius:4px;margin-right:4px;vertical-align:middle}
+#pkRoot .pv-rk .lg small{margin-left:2px}#pkRoot .pv-rk .lg .nt{margin-left:auto}
+#pkRoot .pv-rk i.a{background:#5E7655}#pkRoot .pv-rk i.b{background:#A4B08D}#pkRoot .pv-rk i.c{background:#D4DCC9}
+#pkRoot .pv-rk-r{display:grid;grid-template-columns:34px minmax(180px,280px) minmax(0,1fr) 150px;align-items:center;gap:12px;padding:10px 12px;border:1px solid #E1E5DA;border-radius:12px;background:#FFFFFF}
+#pkRoot .pv-rk-r.best{border:2px solid #2F3330;background:#EEF0EA}
+#pkRoot .pv-rk-r.ref{opacity:.7;border-style:dashed}
+#pkRoot .pv-rk-r.na{opacity:.55;border-style:dashed}
+#pkRoot .pv-rk-r .n{width:28px;height:28px;border-radius:50%;background:#E4E9DC;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+#pkRoot .pv-rk-r.ref .n{width:auto;padding:0 8px;border-radius:99px;font-size:12px}
+#pkRoot .pv-rk-r.best .n{background:#2F3330;color:#FFFFFF}
+#pkRoot .pv-rk-r .lb{font-weight:700;font-size:15px;line-height:1.3;word-break:keep-all}#pkRoot .pv-rk-r .lb small{display:block;font-weight:400;font-size:12px;color:var(--s-sub,#707070);margin-top:2px}
+#pkRoot .pv-rk-r .bar{display:flex;height:16px;border-radius:99px;overflow:hidden;background:#F2F3EF}
+#pkRoot .pv-rk-r .bar i{display:block;height:100%}
+#pkRoot .pv-rk-r.best .bar i.a{background:#2F3330}#pkRoot .pv-rk-r.best .bar i.b{background:#5F655F}#pkRoot .pv-rk-r.best .bar i.c{background:#A3A9A0}
+#pkRoot .pv-rk-r .v{text-align:right;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}#pkRoot .pv-rk-r .v small{display:block;font-size:13px;font-weight:700}
+#pkRoot .pv-rk-r .why{grid-column:3/5;font-size:13px;color:var(--s-sub,#707070)}
+#pkRoot .pv-tbd>summary{font-weight:700}
+@media (max-width:600px){#pkRoot .pv-rk-r{grid-template-columns:28px minmax(0,1fr) auto;gap:6px 10px}#pkRoot .pv-rk-r .bar{grid-column:1/-1;grid-row:2}#pkRoot .pv-rk-r .why{grid-column:2/-1}#pkRoot .pv-rk-r .v{white-space:nowrap;font-size:16px}#pkRoot .pv-rk .lg .nt{margin-left:0}}
 #pkRoot .pv-nbadd{font:inherit;font-size:16px;font-weight:700;color:var(--s-acc,#2F3330);background:#FFFFFF;border:1.5px solid var(--s-acc,#2F3330);border-radius:999px;padding:11px 22px;margin-left:10px;cursor:pointer}
 #pkRoot .pv-nbrow{margin:10px 0 0;padding:10px 14px;border-radius:10px;background:var(--s-hl-soft,#EEF3E8);border:1px solid var(--s-line2,#D7D7D7);font-size:15px;color:var(--s-ink,#212121);word-break:keep-all}
 #pkRoot .pv-nbrow button{font:inherit;font-size:14px;font-weight:700;padding:3px 12px;border-radius:999px;border:1px solid var(--s-acc,#2F3330);background:#FFFFFF;color:var(--s-acc,#2F3330);cursor:pointer;margin-left:6px}
@@ -1948,6 +1968,17 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
   function hold10(w) { return w.own.it + w.own.prop + w.own.jbs + w.own.hi + w.rcv.hold + w.rcv.inc; }
   function sgn(d, z) { return Math.abs(d) < 0.5 ? (z || '—') : '<span class="' + (d < 0 ? 'dn' : 'up') + '">' + (d < 0 ? '− ' : '+ ') + W(Math.abs(d)) + '</span>'; }
   /* 세금 비교 그래프 : 가로 누적 막대(지금 내는 세금 | 상속세 | 소득세·보유세·건보료) + 현상유지 기준선 */
+  /* 순위 막대(2026-12-20 아빠 「3번안 좋다 기존것도 저 스타일로」) : 세금 합계 적은 순 1·2·3… · 막대 = 지금 내는 세금 | 보유 중 세금 | 상속세 · 1위 차콜 · 참고·못 씀 줄은 맨 아래 */
+  function rankList(R, b0, bl) {
+    var ok = R.filter(function (r) { return !r.ref && !r.na; }).sort(function (x, y) { return x.total - y.total; }), rf = R.filter(function (r) { return r.ref && !r.na; }), na = R.filter(function (r) { return r.na; });
+    var mx = Math.max.apply(null, R.filter(function (r) { return !r.na; }).map(function (r) { return r.total; }).concat([1])), pc = function (v) { return Math.max(0, v) / mx * 100; };
+    var row = function (r, n, cls) { var hd = Math.max(0, r.total - (r.now || 0) - (r.inh || 0)), d = r.total - b0;
+      return '<div class="pv-rk-r' + (cls || '') + '"><span class="n">' + n + '</span><div class="lb">' + esc(r.lab) + (r.sh ? '<small>' + r.sh + '</small>' : '') + '</div><div class="bar"><i class="a" style="width:' + pc(r.now || 0) + '%"></i><i class="b" style="width:' + pc(hd) + '%"></i><i class="c" style="width:' + pc(r.inh || 0) + '%"></i></div><div class="v">' + W(r.total) + '<small>' + (r.base ? '기준' : sgn(d, bl + '와 같음')) + '</small></div></div>'; };
+    return '<div class="pv-rk"><div class="lg"><span><i class="a"></i>지금 내는 세금</span><span><i class="b"></i>보유 중 세금 ' + GY + '년<small>(소득세·보유세·건보료·법인세)</small></span><span><i class="c"></i>' + GY + '년 뒤 상속세</span><span class="nt">세금 합계 적은 순 · 아래 작은 숫자 = ' + esc(bl) + ' 대비</span></div>' +
+      ok.map(function (r, i) { return row(r, i + 1, (i === 0 ? ' best' : '') + (r.base ? ' base' : '')); }).join('') + rf.map(function (r) { return row(r, '참고', ' ref'); }).join('') +
+      na.map(function (r) { return '<div class="pv-rk-r na"><span class="n">–</span><div class="lb">' + esc(r.lab) + '</div><div class="why">못 씀 · ' + esc(r.na) + '</div></div>'; }).join('') + '</div>';
+  }
+  function tbd(k, inner) { return '<details class="pv-more pv-tbd" data-tbd="' + k + '"' + (S.tbd && S.tbd[k] ? ' open' : '') + '><summary>세목 표 펼치기</summary>' + inner + '</details>'; }
   function taxBars(R, b0, cap) {
     var mx = Math.max.apply(null, R.map(function (r) { return r.total; }).concat([b0 || 0])) || 1, mn = Math.min.apply(null, R.filter(function (r) { return !r.ref; }).map(function (r) { return r.total; }).concat(R.some(function (r) { return !r.ref; }) ? [] : [Infinity]));   /* 참고 길 = 최소 세부담 판정에서 뺌 */
     var pc = function (v) { return Math.max(0, v) / mx * 100; };
@@ -2131,10 +2162,11 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
       var d = w.total - P.total, sh = w.short.length ? '<small class="pv-nbs"><b class="pv-bad">자금 부족</b> ' + w.short.map(function (x) { return esc(x[0]) + ' ' + W(x[1]); }).join(' · ') + '</small>' : '';
       return '<tr class="' + (w === best ? 'best' : '') + (w.base ? ' base' : '') + '"><th scope="row">' + esc(w.lab) + (w === best ? ' <i class="pv-rec">' + (w.base ? '유지' : '가장 적음') + '</i>' : '') + (w.hv ? ' <i class="pv-hv" title="대도시(과밀억제권역) 설립 5년 안 법인 부동산 취득 중과(지방세법 §13②)">중과</i>' : '') + sh + '</th>' +
         COL.map(function (c) { var v = w[c[1]] || 0, dd = v - (P[c[1]] || 0); return '<td>' + W(v) + (w.base || Math.abs(dd) < 0.5 ? '' : '<small>' + sgn(dd) + '</small>') + '</td>'; }).join('') + '<td class="tt">' + W(w.total) + '</td><td class="df">' + (w.base ? '기준' : sgn(d, '같음')) + '</td></tr>'; }).join('');
-    h += '<div class="pv-tw"><table class="pv-all pv-nb"><thead><tr><th scope="col">누가 · 어떤 돈으로</th>' + COL.map(function (c) { return '<th scope="col">' + c[0] + '</th>'; }).join('') + '<th scope="col">세금 합계</th><th scope="col">' + esc(P.lab) + ' 대비</th></tr></thead><tbody>' + tb + '</tbody></table></div>';
-    h += '<div class="pv-nal">' + ok.map(function (w) { return '<b>' + esc(w.lab) + '</b> ' + w.fl; }).join('<br>') + '<br>자금 부족 = 수증자·주주는 ② 자금출처 칸 지금 돈, 법인은 법인 칸 자금으로 세금을 내고 모자라는 몫(순위엔 그대로 넣음)</div>';
+    var TBN = '<div class="pv-tw"><table class="pv-all pv-nb"><thead><tr><th scope="col">누가 · 어떤 돈으로</th>' + COL.map(function (c) { return '<th scope="col">' + c[0] + '</th>'; }).join('') + '<th scope="col">세금 합계</th><th scope="col">' + esc(P.lab) + ' 대비</th></tr></thead><tbody>' + tb + '</tbody></table></div>';
+    TBN += '<div class="pv-nal">' + ok.map(function (w) { return '<b>' + esc(w.lab) + '</b> ' + w.fl; }).join('<br>') + '<br>자금 부족 = 수증자·주주는 ② 자금출처 칸 지금 돈, 법인은 법인 칸 자금으로 세금을 내고 모자라는 몫(순위엔 그대로 넣음)</div>';
+    if (ok.length <= 1) h += tbd('nb', TBN);
     if (ok.length > 1) {
-      h += taxBars(ok.map(function (w) { return { lab: w.lab, now: w.now + w.gift, inh: w.inh, total: w.total, base: !!w.base }; }), P.total, '누가 · 어떤 돈으로 · 세금 비교 그래프').replace(/현상유지/g, '개인 매입').replace(/소득세·보유세·건보료/g, '소득세·보유세·건보료·법인세');
+      h += rankList(R.W.map(function (w) { return w.na ? { lab: w.lab, na: w.na } : { lab: w.lab, now: w.now + w.gift, inh: w.inh, total: w.total, base: !!w.base, sh: w.short.length ? '<b class="pv-bad">자금 부족</b> ' + w.short.map(function (x) { return esc(x[0]) + ' ' + W(x[1]); }).join(' · ') : '' }; }), P.total, '개인 매입') + tbd('nb', TBN);
       try { h += perChart(periods(function () { var Q = nbWays(); return Q.W.map(function (w) { return { key: w.key, lab: w.lab, total: w.na ? null : w.total, base: !!w.base }; }); }), '상속개시 시점별 · 누가 · 어떤 돈으로').replace(/현상유지/g, '개인 매입').replace(/이전 실익 없음/g, '개인 매입 유지가 가장 적음').replace(/미이전/g, '개인 매입').replace(/이 플랜/g, '이 방법'); } catch (e) {}
     }
     h += '<details class="pv-more"><summary>신규 취득 계산 가정</summary><div class="gm-hint">매입일 ' + D0.replace(/-/g, '.') + ' · 상속개시 = ' + GY + '년 + 1일 뒤 · 시가 연 ' + Math.round(GR * 1000) / 10 + '% 상승 · 기준시가 빈칸 = 시가 × 69% · 담보대출·보증금은 모든 방법에 같게 · 개인 매입 자금은 예금 등에서(모자라도 그대로) · 현금 증여 = 매입가 − 담보대출·보증금, 증여세·취득세는 받는 쪽 돈 · 사전증여 합산 = 상속인 10년·손자녀·법인 5년 안 · 법인 = 대도시(과밀억제권역) 설립 5년 안이면 취득세 중과 · 대여금 상환 없음, 무이자 이익 주주별 연 1억 미만 한도(백만원 내림) · 대여 후 매입은 넘는 몫 은행대출(연 ' + Math.round(IR * 1000) / 10 + '%) · 법인세 = 증여받은 해 자산수증이익 + 해마다 (월세 − 보유세 − 대출이자) × 19%(지방소득세 포함 20.9%) · 감가상각·간주임대료(법인)·대여 이자소득 감소 미반영 · 법인 이익을 배당·청산으로 꺼낼 때 자녀 세금은 숫자에 없음</div></details>';
@@ -2154,7 +2186,7 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
         S.nb = { name: g('nN') || '새로 살 재산', t: t ? t.value : 'bldg', val: v('nV') || 0, pub: v('nPub'), loan: v('nLoan') || 0, dep: v('nDep') || 0, rent: v('nRent') || 0, ovc: !!($('nOvc') && $('nOvc').checked) }; close(); };
     });
   }
-  function drawCmp() { drawCmp0(); var el = $('pvOut'); if (!el) return; el.insertAdjacentHTML('beforeend', nbSec()); }
+  function drawCmp() { drawCmp0(); var el = $('pvOut'); if (!el) return; el.insertAdjacentHTML('beforeend', nbSec()); [].forEach.call(el.querySelectorAll('[data-tbd]'), function (d) { d.ontoggle = function () { S.tbd = S.tbd || {}; S.tbd[d.getAttribute('data-tbd')] = d.open; }; }); }
   /* ---------- ③ 이전 플랜 ---------- */
   function drawCmp0() {
     var el = $('pvOut'); if (!el) return;
@@ -2189,9 +2221,9 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
         if (op) tb += '<tr class="pv-bkr"><td colspan="' + (nc - 1) + '">' + (w.base ? brk(KW, KW, '현상유지') : brk(w, KW)) + (w.mix ? mixCard(w) : '') + '</td></tr>';
       });
       R.na.forEach(function (x) { tb += '<tr class="na"><th scope="row">' + optName(x[0]) + '</th><td colspan="' + (nc - 2) + '">못 씀 · ' + esc(x[1]) + '</td></tr>'; });
-      h += '<div class="pv-tw"><table class="pv-all"><thead><tr><th scope="col">방법 <small>눌러서 세목 내역</small></th>' + COL.map(function (c) { return '<th scope="col">' + c[0] + '</th>'; }).join('') + '<th scope="col">세금 합계</th><th scope="col">현상유지 대비</th></tr></thead><tbody>' + tb + '</tbody></table></div>';
-      h += '<div class="pv-nal">칸 아래 작은 숫자 = 현상유지 대비 · <span class="dn">− 녹색 = 줄어듦</span> · <span class="up">+ 빨강 = 늘어남</span> · 전 방법 0원인 세목 생략 · 소득세·보유세·건보료 = ' + esc(gnm()) + ' ' + GY + '년분 + 수증자 증가분</div>';
-      h += taxBars(allw.map(function (w) { return { lab: wLab(w), now: w.now || 0, inh: w.inh, total: w.total, base: !!w.base, ref: !!w.ref }; }), R.b0, '방법별 세금 비교 그래프');
+      var TBL = '<div class="pv-tw"><table class="pv-all"><thead><tr><th scope="col">방법 <small>눌러서 세목 내역</small></th>' + COL.map(function (c) { return '<th scope="col">' + c[0] + '</th>'; }).join('') + '<th scope="col">세금 합계</th><th scope="col">현상유지 대비</th></tr></thead><tbody>' + tb + '</tbody></table></div>';
+      TBL += '<div class="pv-nal">칸 아래 작은 숫자 = 현상유지 대비 · <span class="dn">− 녹색 = 줄어듦</span> · <span class="up">+ 빨강 = 늘어남</span> · 전 방법 0원인 세목 생략 · 소득세·보유세·건보료 = ' + esc(gnm()) + ' ' + GY + '년분 + 수증자 증가분</div>';
+      h += rankList(allw.map(function (w) { return { lab: wLab(w), now: w.now || 0, inh: w.inh, total: w.total, base: !!w.base, ref: !!w.ref }; }).concat(R.na.map(function (x) { return { lab: optName(x[0]), na: x[1] }; })), R.b0, '현상유지') + tbd('cmp', TBL);
       try { h += perChart(periods(function () { var Q = allWays(a); return [Q.keep].concat(Q.ways.filter(function (w) { return !w.base; })).map(function (w) { return { key: w.base ? 'keep' : w.key.replace(/@\d+/, ''), lab: w.base ? '현상유지' : w.mix ? '증여·양도 병행 → 자녀법인 (최적 비율)' : wLab(w), total: w.total, base: !!w.base, ref: !!w.ref }; }); }), '상속개시 시점별 비교 그래프'); } catch (e) {}
       var OS0 = othSer(), S0 = serOf(null, false, ps0, 0, 0).map(function (v, t) { return v + OS0[t]; }), lines = [['현상유지', S0, '#343434', R.keep.inh]], CL = ['#343434', '#D92D20', '#0A6B10', '#343434'];
       R.ways.filter(function (w) { return !w.base && !w.ref; }).slice(0, 3).forEach(function (w, i) { lines.push([optName(w.key), w.fam || w.ser, CL[i], w.inh]); });
@@ -2231,7 +2263,7 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
       : '<div class="pv-hero"><span>' + (nGo ? '체크한 재산 ' + (nGo === nAll ? nAll + '건을 모두' : nAll + '건 중 ' + nGo + '건을') + ' 위 방법대로 이전 시 · 세금 합계 ' + W(P1.total) : '전부 「미이전」 → 현상유지와 동일') + '</span><b>' + (df === 0 ? '현상유지와 같음' : '현상유지보다 ' + W(Math.abs(df)) + (df < 0 ? ' 적음' : ' 많음')) + '</b><em>' + (P1ref ? REFT + '(가업상속공제 길을 골라서 참고 값 · 추천 조합에서는 뺌) · ' : '') + '현상유지 = 아무것도 안 이전하고 ' + GY + '년 뒤 상속 · 세금 합계 ' + W(base0) + '</em></div>';
     S._cur = P1.na ? null : snap(own.map(function (a) { var k = S.plan[a.id] || S._rec[a.id]; return [a.name, optName(k)]; }), P1, base0);
     if (!P1.na && items.length) h += '<div class="pv-bkh">이 플랜 세목별 · 어디서 줄고 어디서 늘었나</div>' + brk(P1, KW, '이 플랜');
-    if (!P1.na && items.length) h += taxBars([{ lab: '현상유지', now: 0, inh: KW.inh, total: KW.total, base: true }, { lab: '이 플랜', now: P1.now, inh: P1.inh, total: P1.total }], base0, '세금 비교 그래프');
+    if (!P1.na && items.length) h += rankList([{ lab: '현상유지', now: 0, inh: KW.inh, total: KW.total, base: true }, { lab: '이 플랜', now: P1.now, inh: P1.inh, total: P1.total }], base0, '현상유지');
     if (!P1.na && items.length) { try { h += perChart(periods(function () { var k0 = keepWay(), p1 = routeB(items); return [{ key: 'keep', lab: '현상유지', total: k0.total, base: true }, { key: 'plan', lab: '이 플랜', total: p1.na ? null : p1.total }]; }), '상속개시 시점별 비교 그래프'); } catch (e) {} }
     el.innerHTML = h + foot; bindCmp();
   }
