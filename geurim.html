@@ -2747,7 +2747,7 @@ html body #pkRoot .pv-mx tr.pv-mr:hover th,html body #pkRoot .pv-mx tr.pv-mr:hov
     if (!el) return ''; var c = el.cloneNode(true);
     [].forEach.call(c.querySelectorAll('.pv-rec'), function (x) { x.replaceWith(document.createTextNode(' (' + x.textContent.trim() + ')')); });
     [].forEach.call(c.querySelectorAll('select'), function (s) { var o = s.options[s.selectedIndex]; s.replaceWith(document.createTextNode(o ? o.text.replace(/\s*\(추천\)/, '') : '')); });
-    [].forEach.call(c.querySelectorAll('input,svg,.pv-hv,.pv-cb,.pv-dbar,.pv-bkbar,.pv-q,.pv-nxb,.pv-famadd,.pv-one,.pv-echo,.pv-ln' + (ks ? '' : ',small')), function (x) { x.remove(); });
+    [].forEach.call(c.querySelectorAll('input,svg,.pv-hv,.pv-cb,.pv-dbar,.pv-bkbar,.pv-q,.pv-nxb,.pv-famadd,.pv-one,.pv-echo,.pv-ract,.pv-ln' + (ks ? '' : ',small')), function (x) { x.remove(); });
     [].forEach.call(c.querySelectorAll('button'), function (b) { var t = b.textContent.trim(); if (t === '명의' || t === '×' || t === '고치기' || /빼기$/.test(b.getAttribute('aria-label') || '')) b.remove(); else b.replaceWith(document.createTextNode(' ' + t + ' ')); });
     [].forEach.call(c.querySelectorAll('span,i,b,em,br,div,p'), function (x) { x.insertAdjacentText('beforebegin', ' '); });
     return c.textContent.replace(/\s+/g, ' ').replace(/^▸\s*/, '').replace(/▸/g, '').trim();
