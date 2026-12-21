@@ -3608,7 +3608,7 @@ html body #pkRoot.pv-easy #pvOut .pv-gr,html body #pkRoot.pv-easy #pvOut .pv-asm
     var main = $('gmMain'); if (!main || $('pvTabs')) return;
     var t = document.createElement('div'); t.id = 'pvTabs'; t.className = 'pv-tabs'; t.setAttribute('role', 'tablist'); t.setAttribute('aria-label', '화면');
     t.innerHTML = '<button type="button" role="tab" data-ezmode="easy">초보 <small>6가지만 입력</small></button><button type="button" role="tab" data-ezmode="pro">전문가 <small>모든 입력·세목 표</small></button>';
-    main.insertBefore(t, main.firstChild);
+    main.parentNode.insertBefore(t, main);
     [].forEach.call(t.querySelectorAll('[data-ezmode]'), function (b) { b.onclick = function () { ezSetMode(b.getAttribute('data-ezmode')); }; b.onkeydown = function (e) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); var n = b.getAttribute('data-ezmode') === 'easy' ? 'pro' : 'easy'; ezSetMode(n); var nb = t.querySelector('[data-ezmode="' + n + '"]'); if (nb) nb.focus(); } }; });
   })();
   var draw0 = draw; draw = function () { draw0(); try { ezDraw(); } catch (e) {} };
