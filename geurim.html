@@ -1461,6 +1461,7 @@ html body #pkRoot.pv-easy .gm-bar,html body #pkRoot.pv-easy #pvRpo,html body #pk
 html body #pkRoot.pv-easy #pvOut .pv-lowg,html body #pkRoot.pv-easy #pvOut .pv-fundbox,html body #pkRoot.pv-easy #pvOut .pv-tbd,html body #pkRoot.pv-easy #pvOut .pv-perw,
 html body #pkRoot.pv-easy #pvOut .pv-gr,html body #pkRoot.pv-easy #pvOut .pv-asm,html body #pkRoot.pv-easy #pvOut details.pv-more:not(.pv-keep),html body #pkRoot.pv-easy #nbSec,html body #pkRoot.pv-easy #pvOut .pv-one{display:none!important}
 @media (max-width:760px){html body #pkRoot .pv-ezn{min-width:0;width:100%}html body #pkRoot .pv-tabs{width:100%}html body #pkRoot .pv-tabs button{flex:1;padding:8px 10px}html body #pkRoot .pv-tabs button small{display:block;margin:0}}
+#pkRoot #gmMain>#pvEz{grid-column:1/-1}
 </style></head><body><div class="wrap gm-wide" id="pkRoot">
   <h1>자산 흐름 — 그림으로 넣기 <small style="font-size:var(--fs-b);font-weight:400;color:#777777">시안 · 예시 값 · 세액은 기존 계산기 엔진으로 계산</small></h1>
   <div id="gmMain">
@@ -3544,7 +3545,7 @@ html body #pkRoot.pv-easy #pvOut .pv-gr,html body #pkRoot.pv-easy #pvOut .pv-asm
   function ezHtml() {
     var ed = S.ezSig && S.ezSig !== ezSig(), exm = !S.ezSig && S.ex;
     var inp = function (id, f, ph, u) { return '<label class="pv-ezi"><input id="' + id + '" data-ezf="' + f + '" inputmode="decimal" placeholder="' + ph + '" value="' + esc(EZ[f] == null ? '' : EZ[f]) + '"> ' + u + '</label>'; };
-    return '<div class="gm-h">간단 입력 <small class="pv-hs">6가지만 넣으면 결과까지 · 나머지는 기본값(공시가격 = 시가 × 69% · 취득가액 = 환산 · 자녀 소득 = 기본 가정) · 더 고치려면 「전문가」 탭</small></div>' +
+    return '<div class="gm-h">간단 입력 <small class="pv-hs">6가지만 넣으면 결과까지 · 나머지는 기본값(공시가격 = 시가 × 69% · 취득가액 = 모르면 시가 50% · 자녀 소득 = 기본 가정) · 더 고치려면 「전문가」 탭</small></div>' +
       (ed ? '<div class="pv-ezw">전문가 탭에서 고친 값으로 계산 중이에요 · 「결과 보기」를 누르면 아래 6가지로 다시 만들어요</div>' : exm ? '<div class="pv-ezw">지금 결과 = 예시 고객 값 · 아래 6가지를 넣고 「결과 보기」</div>' : '') +
       '<div class="pv-ezg">' +
       '<div class="pv-ezr"><span class="pv-ezn">① 증여자(본인) 나이</span>' + inp('pvEzAge', 'age', '예 62', '세') + '</div>' +
@@ -3599,7 +3600,8 @@ html body #pkRoot.pv-easy #pvOut .pv-gr,html body #pkRoot.pv-easy #pvOut .pv-asm
     [].forEach.call(document.querySelectorAll('[data-ezmode]'), function (b) { var on = b.getAttribute('data-ezmode') === (easy ? 'easy' : 'pro'); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
     var sec = $('pvEz');
     if (!easy) { if (sec) sec.hidden = true; var f0 = $('pvEzFund'); if (f0) f0.parentNode.removeChild(f0); return; }
-    if (!sec) { sec = document.createElement('section'); sec.id = 'pvEz'; sec.className = 'gm-sec pv-ez'; sec.setAttribute('aria-label', '간단 입력'); var k = $('pvKpi'); k.parentNode.insertBefore(sec, k); }
+    if (!sec) { sec = document.createElement('section'); sec.id = 'pvEz'; sec.className = 'gm-sec pv-ez'; sec.setAttribute('aria-label', '간단 입력'); }
+    var po = $('pvOut'); if (po && (sec.parentNode !== po.parentNode || sec.nextSibling !== po)) po.parentNode.insertBefore(sec, po);
     sec.hidden = false; if (!EZ) EZ = ezRead();
     sec.innerHTML = ezHtml(); ezWire(); ezOut();
   }
