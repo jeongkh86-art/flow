@@ -3693,7 +3693,7 @@ html body #pkRoot .pv-svl{display:block;color:#555}
     sec.hidden = false; if (!EZ) EZ = ezRead();
     sec.innerHTML = ezHtml(); ezWire(); ezOut();
   }
-  function ezSetMode(m) { try { localStorage.setItem(EZK, m); } catch (e) {} if (m === 'easy') EZ = ezRead(); draw(); }
+  function ezSetMode(m) { try { localStorage.setItem(EZK, m); } catch (e) {} if (m === 'easy') EZ = ezRead(); var r0 = $('pkRoot'); if (r0) r0.classList.toggle('pv-easy', m === 'easy'); draw(); } /* 가계도는 보일 때 그려야 칸 위치가 맞음 → 화면 바꾼 뒤 그림 */
   (function () {
     var main = $('gmMain'); if (!main || $('pvTabs')) return;
     var t = document.createElement('div'); t.id = 'pvTabs'; t.className = 'pv-tabs'; t.setAttribute('role', 'tablist'); t.setAttribute('aria-label', '화면');
