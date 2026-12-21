@@ -3691,7 +3691,7 @@ html body #pkRoot .pv-svl{display:block;color:#555}
     var hero = o.querySelector('.pv-hero'); if (!hero) return;
     var T = function (x) { return x ? x.textContent.replace(/\s+/g, ' ').trim() : ''; }, h = '';
     var pl = o.querySelector('table.pv-plan'), rec = [];
-    if (pl) [].forEach.call(pl.querySelectorAll('tbody tr'), function (tr) { var s = tr.querySelector('select'); if (!s) return; var op = s.options[s.selectedIndex]; rec.push('<li><b>' + esc(T(tr.querySelector('th')).replace(/이전 실익 없음.*$/, '')) + '</b> → ' + esc(T(op).replace(/\s*\(추천\)/, '')) + '</li>'); });
+    if (pl) [].forEach.call(pl.querySelectorAll('tbody tr'), function (tr) { var s = tr.querySelector('select'); if (!s) return; var op = s.options[s.selectedIndex]; var nm0 = T(tr.querySelector('th')).replace(/이전 실익 없음.*$/, ''), wy = T(op).replace(/\s*\(추천\)/, ''); if (wy === '미이전' && /주식/.test(nm0)) wy = '안 넘기고 상속 때 가업상속공제'; rec.push('<li><b>' + esc(nm0) + '</b> → ' + esc(wy) + '</li>'); });
     if (rec.length) { var rc0 = document.createElement('div'); rc0.className = 'pv-ezo pv-ezrc'; rc0.innerHTML = '<span>추천 조합 = 아래 세금이 가장 적은 묶음</span><ul>' + rec.join('') + '</ul>'; hero.parentNode.insertBefore(rc0, hero); }
     var pt = o.querySelector('table.pv-per');
     if (pt) { var hs = [].map.call(pt.querySelectorAll('thead th'), T), base = pt.querySelector('tbody tr.base'), cards = [];
@@ -3709,7 +3709,7 @@ html body #pkRoot .pv-svl{display:block;color:#555}
         (fb.querySelector('.pv-fb') ? '<div class="pv-fb pv-ezfb">' + fb.querySelector('.pv-fb').innerHTML + '</div>' : '') +
         (sk.length ? '<div class="pv-ezw">⚠ 자금출처 부족 : ' + sk.map(function (n) { return esc(n) + ' ' + esc(sht[n]); }).join(' · ') + (fbase && !/사람별/.test(fbase) ? ' · 같은 비율로 받으려면 부족분을 따로 마련해야 해요' : '') + '</div>' : '') + '</div>';
     }
-    h += '<div class="pv-ezo pv-ezas2"><small>가정 : 공시가격 = 시가 × 69% · 임대료 = 시가 × 2.5%(서울) / 3%(그 외) · 산 값 = 시가 50%·10년 전 취득 · 가업승계 특례 요건 충족 · 연부연납(증여특례 15년 · 일반 증여 5년 · 상속 10년) 가산금 포함 · 손자녀 세대생략 할증 30%</small></div>';
+    h += '<div class="pv-ezo pv-ezas2"><small>가정 : 공시가격 = 시가 × 69% · 임대료 = 시가 × 2.5%(서울) / 3%(그 외) · 산 값 = 시가 50%·10년 전 취득 · 가업승계 증여특례·가업상속공제 요건 충족 · 사업용자산 비율 80%(나머지 20%는 일반 증여·상속) · 연부연납(증여특례 15년 · 일반 증여 5년 · 상속 10년) 가산금 포함 · 손자녀 세대생략 할증 30%</small></div>';
     var d = document.createElement('div'); d.id = 'pvEzFund'; d.className = 'pv-ezx';
     d.innerHTML = h + '<details class="pv-ezd"><summary>방법별 비교 펼치기</summary></details><div class="pv-ezo"><button type="button" class="pv-nxb lt" id="pvEzPro">세목 표·자금출처 자세히 → 전문가 탭</button></div>';
     hero.parentNode.insertBefore(d, hero.nextSibling);
