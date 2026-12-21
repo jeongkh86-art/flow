@@ -1292,7 +1292,7 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
 #pkRoot .pv-rk .lg i{display:inline-block;width:12px;height:8px;border-radius:4px;margin-right:4px;vertical-align:middle}
 #pkRoot .pv-rk .lg small{margin-left:2px}#pkRoot .pv-rk .lg .nt{margin-left:auto}
 #pkRoot .pv-rk i.a{background:#5E7655}#pkRoot .pv-rk i.b{background:#A4B08D}#pkRoot .pv-rk i.c{background:#D4DCC9}
-#pkRoot .pv-rk-r{display:grid;grid-template-columns:34px minmax(180px,280px) minmax(0,1fr) 150px;align-items:center;gap:12px;padding:10px 12px;border:1px solid #E1E5DA;border-radius:12px;background:#FFFFFF}
+#pkRoot .pv-rk-r{display:grid;grid-template-columns:34px minmax(220px,380px) minmax(0,1fr) 170px;align-items:center;gap:12px;padding:10px 12px;border:1px solid #E1E5DA;border-radius:12px;background:#FFFFFF}
 #pkRoot .pv-rk-r.best{border:2px solid #2F3330;background:#EEF0EA}
 #pkRoot .pv-rk-r.ref{opacity:.7;border-style:dashed}
 #pkRoot .pv-rk-r.na{opacity:.55;border-style:dashed}
@@ -1388,6 +1388,27 @@ html body #pkRoot .pv-mx tr.pv-mr:hover th,html body #pkRoot .pv-mx tr.pv-mr:hov
 html body #pkRoot .pv-mx tr.pv-pr:hover th,html body #pkRoot .pv-mx tr.pv-pr:hover td{background:#F3F5EF!important}
 #pkRoot button[data-pl]{position:relative}
 #pkRoot button[data-pl]::after{content:'✎';position:absolute;right:6px;bottom:4px;font-size:var(--fs-xs);font-weight:700;line-height:1;color:var(--s-acc,#2F3330);background:#FFFFFF;border:1px solid var(--s-acc,#2F3330);border-radius:999px;padding:2px 5px}
+/* ---------- 글씨 역할 기준(2026-12-21 홍님 「커야할곳 작아야할곳 구분 근거」) : 섹션 제목 h1 · 결론 숫자 xl · 소제목 h2 · 본문(표 칸·설명 줄·순위·버튼) l · 표 머리 b · 보조 줄(칸 아래·주석·계산 가정) s · 배지 xs ---------- */
+html body #pkRoot .gm-h{font-size:var(--fs-h1)!important}
+html body #pkRoot .gm-h small,html body #pkRoot .gm-h .pv-hs{font-size:var(--fs-s)!important}
+html body #pkRoot .pv-hero b{font-size:var(--fs-xl)!important}
+html body #pkRoot .pv-fbh{font-size:var(--fs-h2)!important}html body #pkRoot .pv-fbh small,html body #pkRoot .pv-fbh small span{font-size:var(--fs-s)!important}
+html body #pkRoot .pv-one,html body #pkRoot .pv-bkh,html body #pkRoot table.pv-kf td.n{font-size:var(--fs-h2)!important}html body #pkRoot .pv-bkh small{font-size:var(--fs-s)!important}
+html body #pkRoot table thead th{font-size:var(--fs-b)!important}html body #pkRoot table thead th small,html body #pkRoot table thead th .pv-fbs{font-size:var(--fs-s)!important}
+html body #pkRoot table tbody td,html body #pkRoot table tbody th,html body #pkRoot table tbody th button,html body #pkRoot table tfoot th,html body #pkRoot table tfoot td{font-size:var(--fs-l)!important}
+html body #pkRoot table.pv-kf tfoot td{font-size:var(--fs-s)!important}
+html body #pkRoot .pv-2l .pv-2b{font-size:var(--fs-b)!important}
+html body #pkRoot table td small,html body #pkRoot table th small,html body #pkRoot table td .pv-gs,html body #pkRoot table th button small,html body #pkRoot td i.pv-hv,html body #pkRoot th .pv-rec,html body #pkRoot th .pv-ref{font-size:var(--fs-s)!important}
+html body #pkRoot .pv-who3,html body #pkRoot .pv-flow,html body #pkRoot .gm-hint,html body #pkRoot .pv-low li,html body #pkRoot .pv-lowg li,html body #pkRoot [class*=lowg] li,html body #pkRoot [class*=lowg]>div{font-size:var(--fs-l)!important}
+html body #pkRoot .pv-who3 input,html body #pkRoot .pv-who3 button{font-size:var(--fs-b)!important}
+html body #pkRoot .pv-rk-r .lb,html body #pkRoot .pv-rk-r .v{font-size:var(--fs-l)!important}html body #pkRoot .pv-rk-r .lb small,html body #pkRoot .pv-rk-r .v small,html body #pkRoot .pv-rk-r .why,html body #pkRoot .pv-rk .lg{font-size:var(--fs-s)!important}
+html body #pkRoot .pv-nal,html body #pkRoot .pv-more .gm-hint,html body #pkRoot .pv-more summary,html body #pkRoot .pv-hero em,html body #pkRoot .pv-hero span{font-size:var(--fs-s)!important}
+html body #pkRoot .pv-hero span{font-size:var(--fs-b)!important}
+html body #pkRoot .gm-bar button,html body #pkRoot .pv-nxb{font-size:var(--fs-l)!important}
+html body #pkRoot .pv-q{font-size:var(--fs-xs)!important}
+html body #pkRoot .pv-asm{margin:4px 0 0;padding-left:20px}html body #pkRoot .pv-asm li{font-size:var(--fs-s);line-height:1.7}html body #pkRoot .pv-asm .pv-sep{display:none}
+html body #pkRoot table.pv-all td{white-space:nowrap}
+html body #pkRoot .gm-h.pv-h2{font-size:var(--fs-h2)!important}html body #pkRoot .pv-perh{font-size:var(--fs-l)!important}
 </style></head><body><div class="wrap gm-wide" id="pkRoot">
   <h1>자산 흐름 — 그림으로 넣기 <small style="font-size:var(--fs-b);font-weight:400;color:#777777">시안 · 예시 값 · 세액은 기존 계산기 엔진으로 계산</small></h1>
   <div id="gmMain">
@@ -1477,7 +1498,7 @@ html body #pkRoot .pv-mx tr.pv-pr:hover th,html body #pkRoot .pv-mx tr.pv-pr:hov
 
   function box(p) {
     var g = GV(), ck = p.id !== g, on = ck && S.recv[p.id] != null, rt = ENG && ck ? relTo(p.id) : null, left = on && rt ? dedLeft(p.id, rt) : null;
-    return '<button type="button" class="gm-b' + (p.id === g ? ' me pv-gv' : '') + (p.spOf ? ' inl' : '') + '" data-pl="' + p.id + '">' + (p.id === g ? '<span class="pv-gvt">증여자</span>' : '') + esc(p.n) + (p.rel && p.rel !== p.n ? '<small>' + esc(p.rel) + '</small>' : '') + '<small>' + esc(p.s) + (ENG ? ' · ' + hcLab(p.id) : '') + '</small>' + (rt && g !== 'me' ? '<small class="pv-rel">' + esc(rt.lab) + '</small>' : '') + (left != null ? '<small class="pv-left' + (left ? '' : ' no') + '">' + (left ? '공제 남음 ' + W(left) : '공제 없음') + '</small>' : '') + (on && ck ? '<span class="gm-tag">수증 ' + S.recv[p.id] + '%</span>' : '') + '</button>' +
+    return '<button type="button" class="gm-b' + (p.id === g ? ' me pv-gv' : '') + (p.spOf ? ' inl' : '') + '" data-pl="' + p.id + '">' + (p.id === g ? '<span class="pv-gvt">증여자</span>' : '') + esc(p.n) + (p.rel && p.rel !== p.n ? '<small>' + esc(p.rel) + '</small>' : '') + '<small>' + esc(p.s) + (ENG && !(/미성년/.test(p.s || '') && !houseN(p.id)) ? ' · ' + hcLab(p.id) : '') + '</small>' + (rt && g !== 'me' ? '<small class="pv-rel">' + esc(rt.lab) + '</small>' : '') + (left != null ? '<small class="pv-left' + (left ? '' : ' no') + '">' + (left ? '공제 남음 ' + W(left) : '공제 없음') + '</small>' : '') + (on && ck ? '<span class="gm-tag">수증 ' + S.recv[p.id] + '%</span>' : '') + '</button>' +
       (ck ? '<span class="gm-ck' + (on ? ' on' : '') + '" data-ck="' + p.id + '" role="checkbox" aria-checked="' + on + '" tabindex="0" aria-label="' + esc(p.n) + ' 수증자"><span>' + (on ? '✓' : '') + '</span></span>' : '');
   }
   function unit(p, sp, row) {
@@ -1799,9 +1820,9 @@ html body #pkRoot .pv-mx tr.pv-pr:hover th,html body #pkRoot .pv-mx tr.pv-pr:hov
       return '<tr class="pv-pr' + (p.id === GV() ? ' gv' : '') + '" data-ppe="' + p.id + '"><td class="pv-pk"><input type="radio" name="pvGiver" data-giver="' + p.id + '"' + (p.id === GV() ? ' checked' : '') + ' aria-label="' + esc(p.n) + ' 증여자으로"></td><th scope="row"><b>' + esc(p.n) + '</b><span class="pv-ract"><button type="button" class="pv-edit" aria-label="' + esc(p.n) + ' 수정">✎ 수정</button></span></th><td><b>' + W(x.mv - x.debt) + '</b></td>' + c2(W(x.H.prop), x.H.jbs ? W(x.H.jbs) : '0원') + c2(x.inc || x.R.cash ? W(x.inc + x.R.cash) : '—', '<b>' + (x.gross ? W(x.after) : '—') + '</b>').replace('<td class="pv-2l">', '<td class="pv-2l" title="' + esc(det.join(' · ')) + '">') + c2(x.T.total ? W(x.T.total) : '—', x.hi == null ? '—' : W(x.hi) + '<i class="pv-t">' + (+(S.inc[p.id] || {}).wage ? '직장' : '지역') + '</i>') + '</tr>';
     }).join('');
     var me = PS(GV()), sv = saveY(me);
-    var h = '<div class="gm-h" style="margin-top:22px">사람별 소득·세금 <small class="pv-hs">행 클릭 = 그 사람 기본·소득·자금출처·사전증여·명의 재산 수정 · 맨 앞 동그라미 = 증여자(피상속인)</small></div>';
+    var h = '<div class="gm-h pv-h2" style="margin-top:22px">사람별 소득·세금 <small class="pv-hs">행 클릭 = 소득·자금출처·사전증여·명의 재산 수정 · 맨 앞 ○ = 증여자(피상속인)</small></div>';
     h += '<div class="pv-tw"><table class="pv-mt pv-pp pv-mx"><thead><tr><th scope="col" class="pv-pk"><span>증여자</span></th><th scope="col">사람</th><th scope="col">순자산</th>' + h2('재산세 등', '종부세 등') + h2('연 소득', '세후 소득') + h2('종합소득세', '건강보험료') + '</tr></thead><tbody>' + rows + '</tbody><tfoot><tr class="pv-tot"><td></td><th scope="row">합계</th><td><b>' + W(Tt.mv - Tt.debt) + '</b></td>' + c2('<b>' + W(Tt.prop) + '</b>', '<b>' + W(Tt.jbs) + '</b>') + c2('', '<b>' + W(Tt.af) + '</b>') + c2('<b>' + W(Tt.it) + '</b>', '<b>' + W(Tt.hi) + '</b>') + '</tr></tfoot></table></div>';
-    h += '<div class="pv-flow"><b>' + esc(gnm()) + ' 한 해 돈 흐름</b> 세후 소득 ' + W(me.after) + ' − 생활비·지출 ' + W(spendOf(me.after)) + ' <button type="button" class="pv-lowb" id="pvSpend">' + esc(spendTxt()) + '</button>' + (spendEst() ? '<i class="pv-mk">추정</i>' : '') + ' = 연간 순저축액 <b>연 ' + W(sv) + '</b> → ' + GY + '년이면 ' + W(sv * GY) + ' 상속재산에 더해짐</div>';
+    h += '<div class="pv-flow"><b>' + esc(gnm()) + ' 한 해 돈 흐름</b> 세후 소득 ' + W(me.after) + ' − 생활비 ' + W(spendOf(me.after)) + ' <button type="button" class="pv-lowb" id="pvSpend">' + esc(spendTxt()) + '</button>' + (spendEst() ? '<i class="pv-mk">추정</i>' : '') + ' = 순저축 <b>연 ' + W(sv) + '</b> → ' + GY + '년 ' + W(sv * GY) + ' 상속재산 가산</div>';
     return h;
   }
   function subName(a) { return a.t === 'house' ? (HSUB[a.sub] || '주택') : a.t === 'off' ? '오피스텔 · ' + (a.use === 'biz' ? '업무용' : '주거용') : isStock(a.t) ? TN[a.t] + ' · ' + (+a.qty || 0).toLocaleString('ko-KR') + '주 × ' + (+a.price || 0).toLocaleString('ko-KR') + '원' : TN[a.t]; }
@@ -2228,7 +2249,7 @@ html body #pkRoot .pv-mx tr.pv-pr:hover th,html body #pkRoot .pv-mx tr.pv-pr:hov
     var best = {}; PNS.forEach(function (n) { var mn = 0, bk = 'keep'; M.forEach(function (r) { if (!r.ref && r.d[n] != null && r.d[n] < mn - 0.5) { mn = r.d[n]; bk = r.key; } }); best[n] = bk; });   /* 참고 길(가업상속공제 꺼짐) = 시점별 최소에서 뺌 */
     var nm = function (k) { var r = rows.filter(function (x) { return x.key === k; })[0]; return r && !r.base ? r.lab : '미이전'; };
     var bs = PNS.map(function (n) { return best[n]; }), same = bs.every(function (k) { return k === bs[0]; });
-    var head = same ? (bs[0] === 'keep' ? '상속개시 시점 무관 이전 실익 없음' : '상속개시 시점 무관 최소 세부담 방법 · ' + nm(bs[0])) : '상속개시 시점별 최소 세부담 방법 상이 · ' + PNS.map(function (n) { return n + '년 ' + nm(best[n]); }).join(' · ');
+    var head = same ? (bs[0] === 'keep' ? '상속개시 시점 무관 이전 실익 없음' : '상속개시 시점 무관 최소 세부담 방법 · ' + nm(bs[0])) : '시점별 최소 세부담 : ' + (function () { var G = []; PNS.forEach(function (n) { var k = nm(best[n]), l = G[G.length - 1]; if (l && l.k === k) l.n.push(n); else G.push({ n: [n], k: k }); }); return G.map(function (g) { return g.n.join('·') + '년 ' + g.k; }).join(' · '); })();
     if (M.length === 1) { var up = PNS.filter(function (n) { return M[0].d[n] != null && M[0].d[n] > 0.5; }); head = !up.length ? '이 플랜 = 5·10·20·30년 뒤 모두 현상유지 대비 세부담 감소' : up.length === PNS.length ? '이 플랜 = 모든 시점 현상유지 대비 세부담 증가' : '이 플랜은 ' + up.map(function (n) { return n + '년'; }).join('·') + ' 뒤 상속개시 시 현상유지 대비 세부담 증가'; }
     var show = M.filter(function (r) { return PNS.some(function (n) { return best[n] === r.key; }); });
     M.slice().sort(function (x, y) { return (x.ref ? 1 : 0) - (y.ref ? 1 : 0) || Math.min.apply(null, PNS.map(function (n) { return x.d[n]; })) - Math.min.apply(null, PNS.map(function (n) { return y.d[n]; })); }).forEach(function (r) { if (show.length < 4 && show.indexOf(r) < 0) show.push(r); });
@@ -2247,7 +2268,7 @@ html body #pkRoot .pv-mx tr.pv-pr:hover th,html body #pkRoot .pv-mx tr.pv-pr:hov
     var tb = '<table class="pv-per"><thead><tr><th scope="col">방법 · 현상유지 대비</th>' + PNS.map(function (n) { return '<th scope="col"' + (n === GY ? ' class="on"' : '') + '>' + n + '년 뒤</th>'; }).join('') + '</tr></thead><tbody>' +
       '<tr class="base"><th scope="row">현상유지 세금 합계</th>' + PNS.map(function (n) { var k = rows.filter(function (x) { return x.base; })[0]; return '<td' + (n === GY ? ' class="on"' : '') + '>' + W(k.t[n]) + (best[n] === 'keep' ? ' <i class="pv-rec">유리</i>' : '') + '</td>'; }).join('') + '</tr>' +
       M.map(function (r) { return '<tr><th scope="row">' + esc(r.lab) + '</th>' + PNS.map(function (n) { var d = r.d[n], w = d == null ? 0 : Math.min(50, Math.abs(d) / CM[n] * 50); return '<td class="' + (n === GY ? 'on ' : '') + (best[n] === r.key ? 'bst' : '') + '"><span class="pv-pb"><i class="' + (d < 0 ? 'n' : 'p') + '" style="width:' + w.toFixed(1) + '%;' + (d < 0 ? 'right:50%' : 'left:50%') + '"></i></span><span class="pv-pv">' + (d == null ? '—' : sgn(d, '같음')) + '</span></td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
-    return '<div class="pv-perw"><div class="pv-bkh">' + esc(cap || '상속개시 시점별 비교') + ' <small>5·10·20·30년(+1일) 뒤마다 현상유지 대비</small></div><div class="pv-perh">' + esc(head) + '</div>' + tb + '<div class="pv-nal">막대 = 현상유지 대비(가운데 선) · 왼쪽 녹색 = 세금 적음, 오른쪽 빨강 = 많음 · 시점별 막대 길이 기준 상이 · 테두리 = 해당 시점 최소 세부담 방법' + (rows.some(function (r) { return r.ref; }) ? ' · (참고) = ' + REFT + '(최소 판정에서 뺌)' : '') + ' · 녹색 칸 = 지금 고른 상속개시 · 기간이 길수록 시가 상승(연 ' + GR * 100 + '%)과 연간 순저축액 증가 → 상속세 차이 확대</div></div>';
+    return '<div class="pv-perw"><div class="pv-bkh">' + esc(cap || '상속개시 시점별 비교') + ' <small>5·10·20·30년 뒤 · 현상유지 대비</small></div><div class="pv-perh">' + esc(head) + '</div>' + tb + '<div class="pv-nal">막대 = 현상유지 대비 · 녹색 = 감소, 빨강 = 증가 · 테두리 = 시점별 최소' + (rows.some(function (r) { return r.ref; }) ? ' · (참고) = ' + REFT + '(최소 판정에서 뺌)' : '') + ' · 녹색 칸 = 선택한 상속개시 · 기간 길수록 차이 확대(시가 연 ' + GR * 100 + '% · 순저축 누적)</div></div>';
   }
   /* 주식 양도·법인 길 판정 근거와 「확인 필요」 줄을 세목 표 밑에 (2026-12-20 주식양도) */
   function bkNote(w) { var L = (w.L || []).filter(function (x) { return /확인 필요|주식 양도소득세|증권거래세|저가양수|저가매입/.test(x); }); return L.length ? '<ul class="gm-hint" style="margin:8px 0 0;padding-left:18px">' + L.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : ''; }
@@ -2420,7 +2441,9 @@ html body #pkRoot .pv-mx tr.pv-pr:hover th,html body #pkRoot .pv-mx tr.pv-pr:hov
         S.nb = { name: g('nN') || '새로 살 재산', t: t ? t.value : 'bldg', val: v('nV') || 0, pub: v('nPub'), loan: v('nLoan') || 0, dep: v('nDep') || 0, rent: v('nRent') || 0, ovc: !!($('nOvc') && $('nOvc').checked) }; close(); };
     });
   }
-  function drawCmp() { drawCmp1(); var o = $('pvOut'); if (o) { [].forEach.call(o.querySelectorAll('section'), function (x) { decoQ(x); }); } bindNx(); }
+  function drawCmp() { drawCmp1(); var o = $('pvOut'); if (o) { [].forEach.call(o.querySelectorAll('section'), function (x) { decoQ(x); }); asmList(o); } bindNx(); }
+  /* 계산 가정 = 한 줄에 한 항목(2026-12-21 홍님 「두줄세줄하지말고」) · 보고서 rTxt 는 textContent 로 「 · 」 구분 그대로 읽음 */
+  function asmList(root) { [].forEach.call(root.querySelectorAll('details.pv-more > .gm-hint'), function (h) { if (h.children.length || !/\s·\s/.test(h.textContent)) return; var L = h.textContent.split(/\s+·\s+/).filter(Boolean); h.innerHTML = '<ul class="pv-asm">' + L.map(function (t) { return '<li>' + esc(t) + '<span class="pv-sep"> · </span></li>'; }).join('') + '</ul>'; }); }
   function drawCmp1() { drawCmp0(); var el = $('pvOut'); if (!el) return; el.insertAdjacentHTML('beforeend', nbSec()); [].forEach.call(el.querySelectorAll('#nbSec [data-iy]'), function (b) { b.onclick = function () { S.iy = +b.getAttribute('data-iy'); draw(); }; }); bindGr(); [].forEach.call(el.querySelectorAll('[data-tbd]'), function (d) { d.ontoggle = function () { S.tbd = S.tbd || {}; S.tbd[d.getAttribute('data-tbd')] = d.open; }; }); }
   /* ---------- 저가 칸 기준선 두 줄(2026-12-20 아빠 「응응」) — 재산마다 ① 양도자 부당행위계산 안 걸리는 선 ② 자녀 저가양수 증여 0인 선 + 자녀법인 매수 처리
      ① 소득세법 §101 · 시행령 §167③ 단서 : 시가와 대가 차액 ≥ MIN(3억, 시가 5%) 이면 시가로 계산 → 대가 > 시가 − MIN(3억, 시가 5%) 여야 안 걸림 · 상장주식은 단서 없음(§167⑦ · 시가 = 법인세법 시행령 §89① 종가) · 엔진 YS.ufTh 와 같은 식(재산 한 건 = 한 거래로 봄)
@@ -2441,9 +2464,9 @@ html body #pkRoot .pv-mx tr.pv-pr:hover th,html body #pkRoot .pv-mx tr.pv-pr:hov
     return '<div class="pv-lowg">' + R.map(function (o) {
       var a = o.a, ok = function (b) { return b ? '<b class="ng">걸림</b>' : '<b class="ok">안 걸림</b>'; };
       var h = '<div class="pv-lgh">저가양도 기준선 · ' + esc(a.name) + ' <small>시가 ' + W(o.V) + ' · 지금 대가 ' + o.LR + '% = ' + W(o.P) + '</small></div><ul>';
-      h += '<li><span class="n">①</span> 부당행위계산 안 걸리는 선 : ' + (o.lst ? '<b>시가 그대로</b>(' + W(o.V) + ') — 상장주식은 3억·5% 단서 없음(소득세법 시행령 §167⑦ · 시가 = 법인세법 시행령 §89① 종가) → 1원이라도 낮으면 시가로 양도소득세' : '<b>' + W(o.L1) + ' 초과</b>(시가의 ' + o.pc(o.L1) + ' 초과) = 시가 − MIN(3억, 시가 5%) ' + W(o.th1) + ' · 소득세법 §101 · 시행령 §167③④') + ' · 지금 ' + ok(o.uf) + '</li>';
-      if (o.kOK && o.K.length) h += '<li><span class="n">②</span> 자녀 저가양수 증여 0인 선 : <b>' + W(o.L2) + ' 이상</b>(시가의 ' + o.pc(o.L2) + ' 이상) = 자녀마다 몫 시가 − MIN(3억, 몫 시가 30%)' + (o.K.length > 1 ? ' · ' + o.K.map(function (x) { return esc(x.n) + ' ' + W(x.v) + ' → ' + W(x.m); }).join(' · ') : '') + ' · 상증법 §35① · 시행령 §26② · 지금 ' + (o.k35 ? '<b class="ng">증여 생김</b>' : '<b class="ok">증여 0</b>') + '</li>';
-      if (o.cOK) h += '<li><span class="n">법인</span> 자녀법인이 살 때 : 법인세법 부당행위(§52 · 시행령 §88①)는 고가매입·저가양도만 → 법인이 싸게 사는 쪽은 해당 없음 · ' + (isStock(a.t) ? '주식(유가증권) = 시가와 대가 차액 전부 익금 → 법인세(법인세법 §15②1)' : '부동산 = 받을 때 법인세 없음(장부가 = 산 값 · 팔 때 차익에 법인세)') + ' · 차액 ≥ MIN(시가 30%, 3억) ' + W(o.V - o.L3) + '(대가 ' + W(o.L3) + ' 이하) = 주주 증여의제(상증법 §45의5 · 상증령 §34의5⑦) · 지금 ' + (o.h45 ? '<b class="ng">주주 증여의제</b>' : '<b class="ok">주주 증여의제 없음</b>') + '</li>';
+      h += '<li><span class="n">①</span> 부당행위계산 안 걸리는 선 : ' + (o.lst ? '<b>시가 그대로</b>(' + W(o.V) + ') — 상장주식은 3억·5% 단서 없음(소득세법 시행령 §167⑦ · 시가 = 법인세법 시행령 §89① 종가) → 1원이라도 낮으면 시가로 양도소득세' : '<b>' + W(o.L1) + ' 초과</b>(시가 ' + o.pc(o.L1) + ') = 시가 − MIN(3억, 5%) ' + W(o.th1) + ' · 소득세법 §101') + ' · 지금 ' + ok(o.uf) + '</li>';
+      if (o.kOK && o.K.length) h += '<li><span class="n">②</span> 자녀 저가양수 증여 0인 선 : <b>' + W(o.L2) + ' 이상</b>(시가 ' + o.pc(o.L2) + ') = 몫 시가 − MIN(3억, 30%)' + (o.K.length > 1 && o.K.some(function (x) { return Math.abs(x.m - o.K[0].m) > 1; }) ? ' · ' + o.K.map(function (x) { return esc(x.n) + ' ' + W(x.v) + ' → ' + W(x.m); }).join(' · ') : '') + ' · 상증법 §35① · 지금 ' + (o.k35 ? '<b class="ng">증여 생김</b>' : '<b class="ok">증여 0</b>') + '</li>';
+      if (o.cOK) h += '<li><span class="n">법인</span> 자녀법인 매입 : 저가매입 부당행위 아님(법인세법 §52) · ' + (isStock(a.t) ? '주식 = 차액 익금 → 법인세(§15②1)' : '부동산 = 처분 때 과세') + ' · 차액 ' + W(o.V - o.L3) + ' 이상(대가 ' + W(o.L3) + ' 이하) = 주주 증여의제(상증법 §45의5) · 지금 ' + (o.h45 ? '<b class="ng">주주 증여의제</b>' : '<b class="ok">주주 증여의제 없음</b>') + '</li>';
       return h + '</ul>';
     }).join('') + '</div>';
   }
@@ -2458,7 +2481,7 @@ html body #pkRoot .pv-mx tr.pv-pr:hover th,html body #pkRoot .pv-mx tr.pv-pr:hov
     if (!ENG) { el.innerHTML = h + '<div class="gm-hint">기존 계산기에서 계산 엔진 불러오는 중…</div></section>'; return; }
     if (rcvList().some(function (p) { return !p.corp; }) && Math.abs(rcvSum() - 100) > 0.05) { el.innerHTML = h + '<div class="pv-hero"><span>계산 중지</span><b>수증 지분율 합계 ' + rcvSum() + '%</b><em>① 가계도 인물 상자에서 수증 지분율 합계 100%로 조정 필요</em></div>' + nxBtn('rsum') + '</section>'; return; }
     var ps0 = PS(GV()), c = corpTo(), ks = kidsTo();
-    h += '<div class="pv-who3">수증자 · 자녀 쪽 ' + ks.map(function (x) { return esc(x.p.n) + ' ' + Math.round(x.s * 100) + '%'; }).join(' · ') + ' │ 자녀법인 ' + (c ? esc(c.n) : '없음') + ' │ 첫 이전일 <input type="date" id="pvD0" class="pv-d0" value="' + D0 + '" min="2026-01-01" max="2060-12-31" aria-label="첫 이전일(증여일)"> │ 저가양도 대가 시가의 <button type="button" class="pv-lowb" id="pvLow">' + (S.low || 70) + '%</button> │ 상속개시 <span class="pv-iyb">' + [5, 10, 20, 30].map(function (n) { return '<button type="button" data-iy="' + n + '" aria-pressed="' + (GY === n) + '">' + n + '년</button>'; }).join('') + '</span> 뒤(+1일) <span class="pv-iyn' + (GY < 10 ? '' : ' ok') + '">' + (GY < 5 ? '사전증여 모두 상속세에 다시 더함' : GY < 10 ? '자녀·배우자 증여는 다시 더함 · 법인·손자녀 등은 합산 빠짐' : '사전증여 합산 빠짐(10년 지남)') + '</span></div>' + lowGuide(A);
+    h += '<div class="pv-who3">수증자 ' + ks.map(function (x) { return esc(x.p.n) + ' ' + Math.round(x.s * 100) + '%'; }).join(' · ') + (c ? ' · ' + esc(c.n) : '') + ' │ 이전일 <input type="date" id="pvD0" class="pv-d0" value="' + D0 + '" min="2026-01-01" max="2060-12-31" aria-label="첫 이전일(증여일)"> │ 저가양도 대가 <button type="button" class="pv-lowb" id="pvLow">' + (S.low || 70) + '%</button> │ 상속개시 <span class="pv-iyb">' + [5, 10, 20, 30].map(function (n) { return '<button type="button" data-iy="' + n + '" aria-pressed="' + (GY === n) + '">' + n + '년</button>'; }).join('') + '</span> 뒤 <span class="pv-iyn' + (GY < 10 ? '' : ' ok') + '">' + (GY < 5 ? '사전증여 전부 합산' : GY < 10 ? '자녀·배우자분만 합산' : '사전증여 합산 제외') + '</span></div>' + lowGuide(A);
     S.open = S.open || {};
     A.filter(function (x) { return x.t === 'co' && myR(x); }).forEach(function (x) { var L = bizAsm(x); if (L.length) h += '<div class="gm-hint">' + esc(x.name) + ' 가정 : ' + L.join(' · ') + ' — 주식 칸에서 고침 · 가업 길 3개(증여특례 → 자녀, 증여특례 후 가업상속공제, 증여특례 미사용 → 상속 때 가업상속공제)에 씀</div>'; });
     var foot = '<details class="pv-more"><summary>계산 가정</summary><div class="gm-hint">이전일 ' + D0.replace(/-/g, '.') + ' · 상속개시 = 증여일부터 ' + GY + '년 + 1일 뒤 · 사전증여 합산 = 상속인 10년·그 밖(손자녀·사위·며느리·법인) 5년 안이면 증여 당시 가액을 더하고 낸 증여세 공제(법인 지분 법인세는 공제 안 함) · 부동산·주식 시가 연 ' + GR * 100 + '% 상승, 현금 그대로 · 연간 순저축액 = 세후 소득 − 생활비·지출(' + esc(spendTxt()) + ') · 소득·월세는 지금 수준 · 세금 단순 합산(현재가치 할인 없음) · 상속공제 = 일괄공제 5억 · 배우자상속공제(법정상속분) · 금융재산상속공제(동거주택 상속공제는 넣지 않음) · 취득세 중과·감면은 기본 조건 · 법인 = 설립 5년 지난 과밀억제권역 밖, 임대업 주업 소규모 법인 19% · 묶음은 수증자마다 증여세 한 번에 합산 · 같은 해 양도 여러 건 = 양도소득금액 합산(기본공제 한 번, §104⑤ 큰 쪽)</div></details></section>';
@@ -3393,7 +3416,7 @@ html body #pkRoot .pv-mx tr.pv-pr:hover th,html body #pkRoot .pv-mx tr.pv-pr:hov
     if (!root) return; var seen = {};
     [].forEach.call(root.querySelectorAll('.gm-h,.pv-cap,.pv-rk-r .lb,table.pv-all th[scope=row],table.pv-plan th[scope=row],.pv-f>label,.pv-mx thead th,.pv-hero span,.pv-fbh'), function (el) {
       if (el.closest('.pv-q,button.pv-q') || el.querySelector(':scope>.pv-q')) return; var t = el.textContent;
-      QT.forEach(function (q, i) { if (seen[i] || !q[0].test(t)) return; seen[i] = 1; var b = document.createElement('button'); b.type = 'button'; b.className = 'pv-q'; b.setAttribute('data-q', i); b.setAttribute('aria-label', q[1] + ' 용어 풀이'); b.textContent = '?'; var tn = [].filter.call(el.childNodes, function (n) { return n.nodeType === 3 && q[0].test(n.textContent); })[0]; if (tn) tn.parentNode.insertBefore(b, tn.nextSibling); else el.appendChild(b); });
+      QT.forEach(function (q, i) { if (seen[i] || !q[0].test(t)) return; seen[i] = 1; var b = document.createElement('button'); b.type = 'button'; b.className = 'pv-q'; b.setAttribute('data-q', i); b.setAttribute('aria-label', q[1] + ' 용어 풀이'); b.textContent = '?'; var tn = null, tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), xn; while ((xn = tw.nextNode())) { if (q[0].test(xn.textContent) && !xn.parentNode.closest('button')) { tn = xn; break; } } if (tn) tn.parentNode.insertBefore(b, tn.nextSibling); else el.appendChild(b); });
     });
   }
   function qPop(b) {
