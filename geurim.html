@@ -1462,6 +1462,22 @@ html body #pkRoot.pv-easy #pvOut .pv-lowg,html body #pkRoot.pv-easy #pvOut .pv-f
 html body #pkRoot.pv-easy #pvOut .pv-gr,html body #pkRoot.pv-easy #pvOut .pv-asm,html body #pkRoot.pv-easy #pvOut details.pv-more:not(.pv-keep),html body #pkRoot.pv-easy #nbSec,html body #pkRoot.pv-easy #pvOut .pv-one{display:none!important}
 @media (max-width:760px){html body #pkRoot .pv-ezn{min-width:0;width:100%}html body #pkRoot .pv-tabs{width:100%}html body #pkRoot .pv-tabs button{flex:1;padding:8px 10px}html body #pkRoot .pv-tabs button small{display:block;margin:0}}
 #pkRoot #gmMain>#pvEz{grid-column:1/-1}
+html body #pkRoot .pv-ezx{margin:10px 0}
+html body #pkRoot .pv-ezrc{align-items:flex-start}html body #pkRoot .pv-ezrc>span{font-weight:800}html body #pkRoot .pv-ezrc ul{margin:0;padding-left:18px}
+html body #pkRoot .pv-ezys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+html body #pkRoot .pv-ezy{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px solid #E4DFD6;border-radius:12px;background:#fff}
+html body #pkRoot .pv-ezy.on{border:2px solid #2B2B2B}
+html body #pkRoot .pv-ezy b{font-size:var(--fs-l)}html body #pkRoot .pv-ezy small{color:#777;font-size:var(--fs-s)}
+html body #pkRoot .pv-ezfd{flex-direction:column;align-items:flex-start}
+html body #pkRoot .pv-ezfb{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+html body #pkRoot .pv-ezd{margin:10px 0}html body #pkRoot .pv-ezd>summary{cursor:pointer;font-weight:800;font-size:var(--fs-l);padding:10px 14px;border:1.5px solid #2B2B2B;border-radius:999px;width:max-content;list-style:none}
+html body #pkRoot .pv-ezd[open]>summary{margin-bottom:10px;background:#2B2B2B;color:#fff}
+html body #pkRoot .pv-ezas{display:flex;flex-direction:column;gap:10px;flex:1;min-width:0}
+html body #pkRoot .pv-ezar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;border-radius:10px;background:#F6F3EE}
+html body #pkRoot .pv-ezar>b{min-width:88px}html body #pkRoot .pv-ezar>small{width:100%}
+html body #pkRoot .pv-eza{align-items:flex-start}
+html body #pkRoot .pv-svl{display:block;color:#555}
+@media (max-width:760px){html body #pkRoot .pv-ezys{grid-template-columns:1fr}html body #pkRoot .pv-ezar>b{width:100%}}
 </style></head><body><div class="wrap gm-wide" id="pkRoot">
   <h1>자산 흐름 — 그림으로 넣기 <small style="font-size:var(--fs-b);font-weight:400;color:#777777">시안 · 예시 값 · 세액은 기존 계산기 엔진으로 계산</small></h1>
   <div id="gmMain">
@@ -1883,7 +1899,10 @@ html body #pkRoot.pv-easy #pvOut .pv-gr,html body #pkRoot.pv-easy #pvOut .pv-asm
   function subName(a) { return a.t === 'house' ? (HSUB[a.sub] || '주택') : a.t === 'off' ? '오피스텔 · ' + (a.use === 'biz' ? '업무용' : '주거용') : isStock(a.t) ? TN[a.t] + ' · ' + (+a.qty || 0).toLocaleString('ko-KR') + '주 × ' + (+a.price || 0).toLocaleString('ko-KR') + '원' : TN[a.t]; }
 
   /* ---------- 엔진 부르기 ---------- */
-  function p10(r) { return r ? (r.payable10 != null ? r.payable10 : r.payableTax) || 0 : 0; }
+  function p10(r) { var v = r ? (r.payable10 != null ? r.payable10 : r.payableTax) || 0 : 0;
+    /* 초보 탭 = 상속세도 연부연납(상증법 §71 · 10년) 전제 → 가산금 더함 (2026-12-22 홍님 「상속 연부연납까지 다 가정」) */
+    if (S && S.inhInst && v > 2e7 && typeof IGTC !== 'undefined' && IGTC.installment) { try { var q = IGTC.installment({ tax: v, kind: 'inh', date: addYD(D0, GY, 1) }); if (q && q.ok) v += q.interest; } catch (e) {} }
+    return v; }
   function a10(r) { return r ? (r.total10 != null ? r.total10 : r.total) || 0 : 0; }
   /* 대도시(과밀억제권역) 설립 5년 안 법인이 과밀억제권역 부동산 취득 → 지방세법 §13② 중과 */
   function corpNew(c) { if (!c) return false; var y = +String(D0).slice(0, 4); return c.est == null || c.est === '' || y - (+c.est) < 5; }
@@ -2907,6 +2926,7 @@ html body #pkRoot.pv-easy #pvOut .pv-gr,html body #pkRoot.pv-easy #pvOut .pv-asm
     if (a.t === 'house') h += '<div class="pv-f"><label>주택 종류</label><div class="pv-seg">' + Object.keys(HSUB).map(function (k) { return '<label><input type="radio" name="fSub" value="' + k + '"' + (a.sub === k ? ' checked' : '') + '> ' + HSUB[k] + '</label>'; }).join('') + '</div></div>';
     if (a.t === 'off') h += '<div class="pv-f"><label>사용 용도</label><div class="pv-seg"><label><input type="radio" name="fUse" value="res"' + (a.use !== 'biz' ? ' checked' : '') + '> 주거용(주택 수 포함)</label><label><input type="radio" name="fUse" value="biz"' + (a.use === 'biz' ? ' checked' : '') + '> 업무용</label></div></div>';
     if (st) { h += fld('fP', '1주당 가액', a.price, '12000', '원', '비상장주식은 보충적 평가액(상증법 §63) 또는 아는 값') + fld('fQ', '보유 주식 수', a.qty, '70000', '주') + fld('fR', '지분율', a.ratio, '70', '%', '최대주주 할증·과점주주 판정용');
+      if (a.t === 'co') h += svHtml(a);
       if (a.t === 'co') { var bz = a.biz || {}; h += '<div class="pv-cap" style="margin:12px 0 4px">가업승계 증여특례·가업상속공제 <small>비우면 요건 충족으로 계산</small></div>' + fld('fBy', '가업 경영기간(증여자)', bz.yrs, '20 (가정)', '년', '증여특례 한도 = 증여일 기준 — 2027.7.1. 전 증여 = 10년 이상 300억, 20년 400억, 30년 600억 / 2027.7.1. 이후 증여 = 부모 경영 20년 이상, 경영연수 × 20억(50년 이상 1,000억) · 가업상속공제 한도 = 상속개시일 기준 같은 식(2027.7.1. 이후 상속 = 경영 20년 이상, 경영연수 × 20억, 최대 1,000억) · 상속 때 경영기간 = 지금 + 상속까지 햇수') + fld('fBa', '증여자 나이', bz.age, '60 (가정 · 60세 이상)', '세', '증여특례 = 60세 이상 부모에게 받을 때만') +
         '<div class="pv-f"><label>기업 규모</label><div class="pv-seg">' + [['sme', '중소기업'], ['mid', '중견기업'], ['big', '대기업(대상 아님)']].map(function (x) { return '<label><input type="radio" name="fBs" value="' + x[0] + '"' + ((bz.sz || 'sme') === x[0] ? ' checked' : '') + '> ' + x[1] + '</label>'; }).join('') + '</div><small>비우면 중소기업 · 중견 = 매출 5천억원 미만</small></div>' +
         fld('fBr', '사업용자산 비율', bz.ratio, '80 (가정)', '%', '사업무관자산(비율 밖)은 특례·공제 대상에서 뺌 — 그 몫은 일반 증여·일반 상속') +
@@ -2932,6 +2952,7 @@ html body #pkRoot.pv-easy #pvOut .pv-gr,html body #pkRoot.pv-easy #pvOut .pv-asm
         if ((re || st) && $('fAd') && g('fAd') && !normAd(g('fAd'))) { var fa = $('fAd'), fs = fa.closest('.pv-f').querySelector('small'); if (fs) { fs.textContent = '취득일 형식 오류 → 연.월(2015.03) 또는 연월일(20150301 · 2015-03-01) 입력'; fs.style.color = '#B3261E'; } fa.focus(); return false; }
         a.name = g('fN') || a.name;
         if (st) { a.price = n('fP') || 0; a.qty = n('fQ') || 0; a.ratio = n('fR'); } else a.val = n('fV') || 0;
+        if (a.t === 'co' && $('fSt')) { var sv = svRead(); a.sv = sv.n1 || sv.n2 || sv.n3 || sv.na || sv.st ? sv : null; }
         if (a.t === 'co' && $('fBy')) { var bs = rv('fBs'); a.biz = { yrs: n('fBy'), age: n('fBa'), sz: bs && bs !== 'sme' ? bs : ((a.biz || {}).sz && bs === 'sme' ? 'sme' : null), ratio: n('fBr'), inh: $('fBi') && $('fBi').checked ? 1 : null }; }
         if (re) a.ovc = !!($('fOvc') && $('fOvc').checked); a.adj = !!($('fAdj') && $('fAdj').checked);
         if (re) { a.pub = n('fPub'); a.loan = n('fLoan') || 0; a.dep = n('fDep') || 0; a.rent = n('fRent') || 0; }
@@ -2943,6 +2964,7 @@ html body #pkRoot.pv-easy #pvOut .pv-gr,html body #pkRoot.pv-easy #pvOut .pv-asm
       var ok = $('pvOk').onclick; $('pvOk').onclick = function () { if (ok() === false) return; close(); };
       $('fOwn').onclick = function () { if (ok() === false) return; popOwn(a); };
       if (GSG) gsgWire(a);
+      if (a.t === 'co' && $('fSt')) svWire();
     });
   }
 
@@ -3533,65 +3555,129 @@ html body #pkRoot.pv-easy #pvOut .pv-gr,html body #pkRoot.pv-easy #pvOut .pv-asm
   function ezMode() { try { return localStorage.getItem(EZK) === 'easy' ? 'easy' : 'pro'; } catch (e) { return 'pro'; } }
   function ezSig() { try { return JSON.stringify([S.fam, S.assets, S.recv, S.picks, S.fund]); } catch (e) { return ''; } }
   function ezNum(v) { v = String(v == null ? '' : v).replace(/,/g, '').trim(); return v === '' || isNaN(+v) ? null : +v; }
-  function ezRead() {
-    var F = S.fam, A = picks(), a = A[0] || null, oth = 0;
-    S.assets.forEach(function (x) { if (a && x.id === a.id) return; var r = sh(x, 'me'); if (r) oth += (valOf(x) - debtOf(x)) * r; });
-    var k1 = F.kids[0] ? 'k1' : null, fn = k1 && S.fund && S.fund[k1] && S.fund[k1].now != null ? S.fund[k1].now : '';
-    return { age: parseInt(F.meS, 10) || 60, sp: !!F.sp, k: Math.min(3, F.kids.length) || 2, corp: F.corps.length > 0,
-      t: a ? (a.t === 'off' || a.t === 'right' ? 'house' : a.t === 'list' ? 'co' : a.t) : 'bldg', v: a ? Math.round(valOf(a) * 100) / 100 : '', ap: a && a.ap != null && !a.ezAp ? a.ap : '', d: a ? Math.round(debtOf(a) * 100) / 100 || '' : '',
-      o: Math.round(Math.max(0, oth) * 100) / 100 || '', f: fn };
+  /* 비상장주식 보충적 평가(상증법 §63 · 영 §54) : 1주당 = (순손익가치 × 3 + 순자산가치 × 2) ÷ 5 · 부동산 비율 50% 이상 = 2 : 3 · 80% 이상 = 순자산가치만 · 하한 = 순자산가치 × 80%
+     순손익가치 = 직전 3년 1주당 순손익 가중평균(최근 3 · 2 · 1) ÷ 10% · 음수면 0 (2026-12-22 홍님 「순이익 순자산에 부동산비율 3단계 · 순자산 80% 반영」) */
+  function stkVal(v) {
+    if (!v) return null; var nb = function (x) { x = String(x == null ? '' : x).replace(/,/g, '').trim(); return x === '' || isNaN(+x) ? null : +x; }, st = nb(v.st);
+    if (!(st > 0)) return null;
+    var ns = [nb(v.n1), nb(v.n2), nb(v.n3)], na = nb(v.na); if (na == null && ns.every(function (x) { return x == null; })) return null;
+    var ws = 0, wt = 0; [3, 2, 1].forEach(function (w, i) { if (ns[i] != null) { ws += ns[i] * w; wt += w; } });
+    var ve = wt ? Math.max(0, ws / wt * E8 / st / 0.1) : null, vn = na != null ? Math.max(0, na * E8 / st) : null, rr = +v.rr || 0, p;
+    if (ve == null) p = vn; else if (vn == null) p = ve; else p = rr >= 80 ? vn : rr >= 50 ? (ve * 2 + vn * 3) / 5 : (ve * 3 + vn * 2) / 5;
+    var fl = vn != null ? vn * 0.8 : 0, low = p < fl - 0.5; if (low) p = fl;
+    return { p: Math.round(p), ve: ve, vn: vn, fl: low, w: ve == null ? '순자산가치만(순이익 없음)' : vn == null ? '순손익가치만(순자산 없음)' : rr >= 80 ? '부동산 80% 이상 = 순자산가치만' : rr >= 50 ? '부동산 50% 이상 = 순손익 2 : 순자산 3' : '순손익 3 : 순자산 2' };
   }
+  function wonS(v) { return v == null ? '—' : Math.round(v).toLocaleString('ko-KR') + '원'; }
+  function svLine(r) { return !r ? '' : '1주당 <b>' + wonS(r.p) + '</b> · 순손익가치 ' + wonS(r.ve) + ' · 순자산가치 ' + wonS(r.vn) + ' · ' + esc(r.w) + (r.fl ? ' · <b>순자산가치 80% 하한 적용</b>' : ''); }
+  /* 전문가 탭 주식 칸 : 순이익 3년 · 순자산 · 발행주식 총수 · 부동산 비율 3단계 → 1주당 가액·지분율 자동 */
+  function svHtml(a) {
+    var v = a.sv || {};
+    return '<div class="pv-cap" style="margin:12px 0 4px">보충적 평가로 1주당 가액 계산 <small>넣으면 1주당 가액·지분율이 자동으로 채워짐 · 순자산가치 80% 하한 반영 · 비우면 위 1주당 가액 그대로</small></div>' +
+      fld('fS1', '당기순이익 · 직전 1년', v.n1, '예 12', '억원') + fld('fS2', '당기순이익 · 직전 2년', v.n2, '예 10', '억원') + fld('fS3', '당기순이익 · 직전 3년', v.n3, '예 8', '억원') +
+      fld('fSn', '순자산(자산 − 부채)', v.na, '예 80', '억원') + fld('fSt', '발행주식 총수', v.st, '예 100000', '주') +
+      '<div class="pv-f"><label>부동산 비율</label><div class="pv-seg">' + [[0, '50% 미만'], [50, '50% 이상'], [80, '80% 이상']].map(function (x) { return '<label><input type="radio" name="fSr" value="' + x[0] + '"' + ((+v.rr || 0) === x[0] ? ' checked' : '') + '> ' + x[1] + '</label>'; }).join('') +
+      '</div><small>회사 자산 중 토지·건물·부동산 권리 비율 · 50% 미만 = 순손익 3 : 순자산 2 · 50% 이상 = 2 : 3 · 80% 이상 = 순자산가치만</small></div><div class="pv-f"><small id="fSv" class="pv-svl"></small></div>';
+  }
+  function svRead() { var g = function (id) { var e = $(id); return e ? e.value.trim().replace(/,/g, '') : ''; }, r = document.querySelector('input[name="fSr"]:checked'); return { n1: g('fS1'), n2: g('fS2'), n3: g('fS3'), na: g('fSn'), st: g('fSt'), rr: r ? +r.value : 0 }; }
+  function svWire() {
+    var up = function (fill) { var v = svRead(), r = stkVal(v), o = $('fSv'); if (!o) return; if (!r) { o.textContent = '순이익 또는 순자산과 발행주식 총수를 넣으면 1주당 가액을 계산해요'; return; } o.innerHTML = svLine(r);
+      if (!fill) return; var p = $('fP'), q = $('fQ'), R = $('fR'); if (p) { p.value = r.p; try { p.dispatchEvent(new Event('input')); } catch (e) {} } if (q && R && +q.value > 0) R.value = Math.round(+q.value / +v.st * 1000) / 10; };
+    ['fS1', 'fS2', 'fS3', 'fSn', 'fSt', 'fQ'].forEach(function (id) { var e = $(id); if (e) e.addEventListener('input', function () { up(true); }); });
+    [].forEach.call(document.querySelectorAll('input[name="fSr"]'), function (e) { e.addEventListener('change', function () { up(true); }); }); up(false);
+  }
+  /* ---------- 초보 입력 (2026-12-22 홍님 다시 짬) ----------
+     대표님(60세 이상) · 자녀 수 · 손자녀 수 → 가계도 자동 · 재산 3가지(부동산 · 비상장주식 · 현금)
+     부동산 = 시가 → 공시가격 69% · 대출 · 임대료 = 시가 × 2.5%(서울) / 3%(그 외) · 비상장주식 = 순이익 3년 · 순자산 · 총 주식 수 · 내 주식 수(보충적 평가, 순자산 80% 하한)
+     받는 사람 자금출처 = 1명당 2억 + 해마다 5천만원 + 받은 부동산 임대료의 50% · 연부연납(증여특례 15년 · 일반 증여 5년 · 상속 10년) 가산금 포함 · 가업승계 특례 요건 충족 전제 · 손자녀 = 세대생략 할증 자동 */
+  function ezDef() { return { age: 65, sp: true, k: 2, g: '', gr: false, corp: true, fn: 2, fy: 5000, rv: '', rd: '', rs: 'seoul', rT: true, n1: '', n2: '', n3: '', na: '', st: '', my: '', sT: true, cv: '', cT: false }; }
+  function ezRead() { var d = ezDef(); if (S.ez) Object.keys(d).forEach(function (k) { if (S.ez[k] !== undefined) d[k] = S.ez[k]; }); return d; }
   function ezChip(f, v, lab) { var on = EZ[f] === v; return '<button type="button" class="pv-chip" data-ez="' + f + '" data-ezv="' + v + '" aria-pressed="' + on + '">' + esc(lab) + '</button>'; }
+  function ezTg(f, lab) { return '<button type="button" class="pv-chip pv-eztg" data-eztg="' + f + '" aria-pressed="' + !!EZ[f] + '">' + (EZ[f] ? '✓ ' : '') + esc(lab) + '</button>'; }
+  function ezSv() { return stkVal({ n1: EZ.n1, n2: EZ.n2, n3: EZ.n3, na: EZ.na, st: EZ.st, rr: 0 }); }
+  function ezSvTxt() { var r = ezSv(), my = ezNum(EZ.my); if (!r) return '순이익 또는 순자산, 총 주식 수를 넣으면 1주당 가액을 계산해요'; return svLine(r) + (my > 0 ? ' · 내 주식 <b>' + eok(r.p * my / E8) + '</b>' : ''); }
   function ezHtml() {
     var ed = S.ezSig && S.ezSig !== ezSig(), exm = !S.ezSig && S.ex;
-    var inp = function (id, f, ph, u) { return '<label class="pv-ezi"><input id="' + id + '" data-ezf="' + f + '" inputmode="decimal" placeholder="' + ph + '" value="' + esc(EZ[f] == null ? '' : EZ[f]) + '"> ' + u + '</label>'; };
-    return '<div class="gm-h">간단 입력 <small class="pv-hs">6가지만 넣으면 결과까지 · 나머지는 기본값(공시가격 = 시가 × 69% · 취득가액 = 모르면 시가 50% · 자녀 소득 = 기본 가정) · 더 고치려면 「전문가」 탭</small></div>' +
-      (ed ? '<div class="pv-ezw">전문가 탭에서 고친 값으로 계산 중이에요 · 「결과 보기」를 누르면 아래 6가지로 다시 만들어요</div>' : exm ? '<div class="pv-ezw">지금 결과 = 예시 고객 값 · 아래 6가지를 넣고 「결과 보기」</div>' : '') +
+    var inp = function (id, f, ph, u, w) { return '<label class="pv-ezi"><input id="' + id + '" data-ezf="' + f + '" inputmode="decimal" placeholder="' + ph + '" value="' + esc(EZ[f] == null ? '' : EZ[f]) + '"' + (w ? ' style="width:' + w + 'px"' : '') + '> ' + u + '</label>'; };
+    var g = Math.floor(ezNum(EZ.g) || 0);
+    return '<div class="gm-h">간단 입력 <small class="pv-hs">대표님·가족·재산 3가지만 넣으면 최선의 방법까지 · 나머지는 기본값 · 더 고치려면 「전문가」 탭</small></div>' +
+      (ed ? '<div class="pv-ezw">전문가 탭에서 고친 값으로 계산 중이에요 · 「결과 보기」를 누르면 아래 값으로 다시 만들어요</div>' : exm ? '<div class="pv-ezw">지금 결과 = 예시 고객 값 · 아래를 넣고 「결과 보기」</div>' : '') +
       '<div class="pv-ezg">' +
-      '<div class="pv-ezr"><span class="pv-ezn">① 증여자(본인) 나이</span>' + inp('pvEzAge', 'age', '예 62', '세') + '</div>' +
+      '<div class="pv-ezr"><span class="pv-ezn">① 대표님 나이</span>' + inp('pvEzAge', 'age', '예 65', '세') + '<small>가업승계 증여특례 = 60세 이상</small></div>' +
       '<div class="pv-ezr"><span class="pv-ezn">② 배우자</span>' + ezChip('sp', true, '있음') + ezChip('sp', false, '없음') + '<small>상속공제 · 배우자는 받는 사람에서 빠져요</small></div>' +
-      '<div class="pv-ezr"><span class="pv-ezn">③ 자녀(받는 사람)</span>' + ezChip('k', 1, '1명') + ezChip('k', 2, '2명') + ezChip('k', 3, '3명') + inp('pvEzF', 'f', '모르면 0', '억 · 1명당 지금 모아 둔 돈(자금출처)') + '</div>' +
-      '<div class="pv-ezr"><span class="pv-ezn">④ 자녀법인도 비교</span>' + ezChip('corp', true, '넣기') + ezChip('corp', false, '빼기') + '<small>자녀가 주주인 법인 · 주택은 법인 비교에서 빠져요</small></div>' +
-      '<div class="pv-ezr"><span class="pv-ezn">⑤ 넘길 재산</span>' + [['house', '아파트'], ['bldg', '상가·건물'], ['land', '토지'], ['co', '비상장주식'], ['cash', '예금']].map(function (x) { return ezChip('t', x[0], x[1]); }).join('') + inp('pvEzV', 'v', '예 20', '억 시가') + (EZ.t === 'cash' ? '' : inp('pvEzA', 'ap', '모르면 비움', '억 산 값')) + (EZ.t === 'co' || EZ.t === 'cash' ? '' : inp('pvEzD', 'd', '없으면 비움', '억 대출·보증금')) + (EZ.t === 'cash' ? '' : '<small>산 값을 모르면 시가의 50% · 10년 전 취득으로 봐요(양도세용 가정)</small>') + '</div>' +
-      '<div class="pv-ezr"><span class="pv-ezn">⑥ 그 밖의 재산</span>' + inp('pvEzO', 'o', '예 15', '억 · 예금·다른 집 등 순재산 합계(상속세 계산용)') + '</div>' +
+      '<div class="pv-ezr"><span class="pv-ezn">③ 자녀 · 손자녀</span>자녀 ' + [1, 2, 3, 4].map(function (n) { return ezChip('k', n, n + '명'); }).join('') + inp('pvEzG', 'g', '0', '명 손자녀', 64) +
+        (g > 0 ? ' ' + ezTg('gr', '손자녀도 받기') + '<small>손자녀 = 세대생략 할증 30% 자동</small>' : '<small>가계도는 자동으로 그려요</small>') + '</div>' +
+      '<div class="pv-ezr"><span class="pv-ezn">④ 받는 사람 자금출처</span>1명당 ' + inp('pvEzFn', 'fn', '2', '억 지금 +', 70) + inp('pvEzFy', 'fy', '5000', '만원 해마다', 84) + '<small>받은 부동산 임대료의 절반도 더해요 · 분납 재원</small></div>' +
+      '<div class="pv-ezr"><span class="pv-ezn">⑤ 자녀법인도 비교</span>' + ezChip('corp', true, '넣기') + ezChip('corp', false, '빼기') + '<small>자녀가 주주인 법인</small></div>' +
+      '<div class="pv-ezr pv-eza"><span class="pv-ezn">⑥ 재산</span><div class="pv-ezas">' +
+        '<div class="pv-ezar"><b>부동산</b>' + inp('pvEzRv', 'rv', '예 30', '억 시가') + inp('pvEzRd', 'rd', '없으면 비움', '억 대출·보증금') + ezChip('rs', 'seoul', '서울') + ezChip('rs', 'etc', '그 외') + ezTg('rT', '넘기기') +
+          '<small>공시가격 = 시가 × 69% · 임대료 = 시가 × ' + (EZ.rs === 'etc' ? '3%' : '2.5%') + '(연) · 산 값 = 시가 50%, 10년 전 취득으로 봐요</small></div>' +
+        '<div class="pv-ezar"><b>비상장주식</b>당기순이익 ' + inp('pvEzN1', 'n1', '직전 1년', '', 78) + inp('pvEzN2', 'n2', '2년', '', 64) + inp('pvEzN3', 'n3', '3년', '억', 64) + inp('pvEzNa', 'na', '예 80', '억 순자산') + inp('pvEzSt', 'st', '총 주식 수', '주', 110) + inp('pvEzMy', 'my', '내 주식 수', '주', 110) + ezTg('sT', '넘기기') +
+          '<small id="pvEzSv" class="pv-svl">' + ezSvTxt() + '</small></div>' +
+        '<div class="pv-ezar"><b>현금·예금</b>' + inp('pvEzCv', 'cv', '예 10', '억') + ezTg('cT', '넘기기') + '<small>안 넘기면 상속세 계산에만 들어가요</small></div>' +
+      '</div></div>' +
       '</div><div class="pv-ezf"><button type="button" class="pv-nxb" id="pvEzGo">결과 보기 ▸</button><span id="pvEzMsg" class="pv-ezm" aria-live="polite"></span></div>';
   }
   function ezGo() {
-    var age = ezNum(EZ.age), v = ezNum(EZ.v), ap = ezNum(EZ.ap), d = ezNum(EZ.d) || 0, o = ezNum(EZ.o) || 0, fn = ezNum(EZ.f) || 0, m = $('pvEzMsg');
-    var bad = !(age >= 20 && age <= 110) ? ['pvEzAge', '① 나이를 넣어 주세요'] : !(v > 0) ? ['pvEzV', '⑤ 시가(억)를 넣어 주세요'] : d >= v ? ['pvEzD', '⑤ 대출·보증금이 시가보다 커요'] : null;
+    var N = ezNum, m = $('pvEzMsg'), age = N(EZ.age), rv = N(EZ.rv), rd = N(EZ.rd) || 0, cv = N(EZ.cv), my = N(EZ.my), st = N(EZ.st), sv = ezSv(), g = Math.max(0, Math.min(12, Math.floor(N(EZ.g) || 0)));
+    var stAny = [EZ.n1, EZ.n2, EZ.n3, EZ.na, EZ.st, EZ.my].some(function (x) { return String(x == null ? '' : x).trim() !== ''; }), hasR = rv > 0, hasS = !!sv && my > 0, hasC = cv > 0;
+    var bad = !(age >= 20 && age <= 110) ? ['pvEzAge', '① 나이를 넣어 주세요'] : hasR && rd >= rv ? ['pvEzRd', '⑥ 대출·보증금이 시가보다 커요'] :
+      stAny && !hasS ? [!(st > 0) ? 'pvEzSt' : !(my > 0) ? 'pvEzMy' : 'pvEzN1', '⑥ 비상장주식 = 순이익 또는 순자산, 총 주식 수, 내 주식 수를 넣어 주세요'] : hasS && my > st ? ['pvEzMy', '⑥ 내 주식 수가 총 주식 수보다 많아요'] :
+      !((hasR && EZ.rT) || (hasS && EZ.sT) || (hasC && EZ.cT)) ? ['pvEzRv', '⑥ 넘길 재산을 하나 이상 넣고 「넘기기」를 켜 주세요'] : null;
     if (bad) { if (m) m.textContent = bad[1]; var e = $(bad[0]); if (e) e.focus(); return; }
-    var iy = S.iy, gr = S.gr, b = blank(), F = b.fam, ks = [], i;
+    var gr = S.gr, b = blank(), F = b.fam, ks = [], gs = [], i, rate = EZ.rs === 'etc' ? 0.03 : 0.025, k = Math.max(1, Math.min(4, +EZ.k || 1));
     F.meS = age + '세'; F.sp = !!EZ.sp; F.spS = EZ.sp ? (age - 3) + '세' : '';
-    for (i = 0; i < EZ.k; i++) { var ka = Math.max(20, age - 28 - 3 * i); F.kids.push({ s: ka + '세', inl: false, kids: [] }); ks.push('k' + (i + 1)); b.fund['k' + (i + 1)] = { now: fn }; }
-    var q = eqShare(ks); ks.forEach(function (k) { b.recv[k] = q[k]; });
-    if (EZ.corp) { F.corps.push({ id: 'kco', n: '자녀법인', own: ks.map(function (k) { return [k, q[k]]; }), est: null, hq: false }); b.recv.kco = 100; }
-    var t = EZ.t, a = { id: 'a1', t: t, own: { me: 100 } };
-    if (t === 'house') { a.sub = 'apt'; a.use = 'res'; a.name = '아파트'; a.val = v; a.loan = d; }
-    else if (t === 'co') { a.name = '비상장주식'; a.qty = 10000; a.price = Math.round(v * 1e8 / 1e4); a.ratio = null; }
-    else if (t === 'cash') { a.name = '예금'; a.val = v; }
-    else { a.name = t === 'bldg' ? '상가·건물' : '토지'; a.val = v; a.loan = d; }
-    if (t !== 'cash') { var y0 = +String(D0).slice(0, 4) || 2027; a.ad = (y0 - 10) + '.' + String(D0).slice(5, 7); a.ap = ap > 0 ? ap : Math.round(v * 50) / 100; if (!(ap > 0)) a.ezAp = true; }
-    b.assets.push(a);
-    if (o > 0) b.assets.push({ id: 'a2', t: 'cash', name: '그 밖의 재산(합계)', val: o, own: { me: 100 } });
-    b.n = 10; b.picks = ['a1']; b.sel = 'a1'; b.qsOff = true; if (iy) b.iy = iy; if (gr != null) b.gr = gr;
+    for (i = 0; i < k; i++) { F.kids.push({ s: Math.max(20, age - 28 - 3 * i) + '세', inl: false, kids: [] }); ks.push('k' + (i + 1)); }
+    for (i = 0; i < g; i++) { var ki = i % k, kk = F.kids[ki], j = kk.kids.length; kk.kids.push({ s: Math.max(0, parseInt(kk.s, 10) - 30 - 3 * j) + '세' }); gs.push('k' + (ki + 1) + 'g' + (j + 1)); }
+    var rc = ks.concat(EZ.gr ? gs : []), q = eqShare(rc), fn = N(EZ.fn), fy = N(EZ.fy), rentY = hasR && EZ.rT ? rv * 1e4 * rate : 0; /* 만원 */
+    rc.forEach(function (id) { b.recv[id] = q[id]; b.fund[id] = { now: fn != null ? fn : 2, yr: Math.round((fy != null ? fy : 5000) + rentY * q[id] / 100 * 0.5) }; });
+    if (EZ.corp) { var qk = eqShare(ks); F.corps.push({ id: 'kco', n: '자녀법인', own: ks.map(function (x) { return [x, qk[x]]; }), est: null, hq: false }); b.recv.kco = 100; }
+    var y0 = +String(D0).slice(0, 4) || 2027, ad = (y0 - 10) + '.' + String(D0).slice(5, 7), pk = [];
+    if (hasR) { b.assets.push({ id: 'a1', t: 'bldg', name: '부동산', val: rv, loan: rd, rent: Math.round(rv * 1e4 * rate / 12), ovc: EZ.rs !== 'etc', own: { me: 100 }, ad: ad, ap: Math.round(rv * 50) / 100, ezAp: true }); if (EZ.rT) pk.push('a1'); }
+    if (hasS) { var sv0 = { n1: EZ.n1, n2: EZ.n2, n3: EZ.n3, na: EZ.na, st: EZ.st, rr: 0 }, sval = sv.p * my / E8; b.assets.push({ id: 'a2', t: 'co', name: '비상장주식', qty: my, price: sv.p, ratio: Math.round(my / st * 1000) / 10, sv: sv0, biz: { age: age }, own: { me: 100 }, ad: ad, ap: Math.round(sval * 50) / 100, ezAp: true }); if (EZ.sT) pk.push('a2'); }
+    if (hasC) { b.assets.push({ id: 'a3', t: 'cash', name: '현금·예금', val: cv, own: { me: 100 } }); if (EZ.cT) pk.push('a3'); }
+    b.n = 10; b.picks = pk; b.sel = pk[0]; b.qsOff = true; b.iy = 10; b.inhInst = true; if (gr != null) b.gr = gr; b.ez = JSON.parse(JSON.stringify(EZ));
     S = b; draw(); S.ezSig = ezSig();
     var r = document.querySelector('#pvOut .pv-hero'); if (r && r.scrollIntoView) r.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function ezWire() {
     [].forEach.call(document.querySelectorAll('[data-ez]'), function (b) { b.onclick = function () { var f = b.getAttribute('data-ez'), v = b.getAttribute('data-ezv'); EZ[f] = f === 'k' ? +v : v === 'true' ? true : v === 'false' ? false : v; ezDraw(); }; });
-    [].forEach.call(document.querySelectorAll('[data-ezf]'), function (e) { e.oninput = function () { EZ[e.getAttribute('data-ezf')] = e.value.trim(); }; e.onkeydown = function (ev) { if (ev.key === 'Enter') ezGo(); }; });
+    [].forEach.call(document.querySelectorAll('[data-eztg]'), function (b) { b.onclick = function () { var f = b.getAttribute('data-eztg'); EZ[f] = !EZ[f]; ezDraw(); }; });
+    [].forEach.call(document.querySelectorAll('[data-ezf]'), function (e) { e.oninput = function () { var f = e.getAttribute('data-ezf'); EZ[f] = e.value.trim(); if (/^(n1|n2|n3|na|st|my)$/.test(f) && $('pvEzSv')) $('pvEzSv').innerHTML = ezSvTxt(); };
+      e.onchange = function () { if (e.getAttribute('data-ezf') === 'g' && (Math.floor(ezNum(EZ.g) || 0) > 0) !== !!$('pvEz').querySelector('[data-eztg="gr"]')) ezDraw(); };
+      e.onkeydown = function (ev) { if (ev.key === 'Enter') ezGo(); }; });
     if ($('pvEzGo')) $('pvEzGo').onclick = ezGo;
   }
-  /* 초보 결과 : 자금출처 한 줄 + 자세히(전문가 탭) */
+  /* 초보 결과 : 최선 1개(위 상자) · 10·20·30년 뒤 · 자금출처(사람별 / 한 사람 기준 버튼 · 부족 경고) · 펼치면 방법별 비교 */
   function ezOut() {
-    var o = $('pvOut'); if (!o) return; var old = $('pvEzFund'); if (old) old.parentNode.removeChild(old);
+    var o = $('pvOut'); if (!o || $('pvEzFund')) return;
     var hero = o.querySelector('.pv-hero'); if (!hero) return;
-    var fb = o.querySelector('.pv-fundbox'), T = function (x) { return x ? x.textContent.replace(/\s+/g, ' ').trim() : ''; }, line = '';
-    if (fb) { var nl = T(fb.querySelector('.pv-nal')), un = [].filter.call(fb.querySelectorAll('tr'), function (r) { return /미이전/.test(T(r)); })[0];
-      line = (/부족/.test(nl) ? '자금출처가 모자라 나눠서 넘기는 걸로 계산했어요' : '자금출처 안에서 한 번에 넘길 수 있어요') + (un ? ' · ' + T(un).replace(/^미이전 지분\s*/, '남는 몫 : ') : ''); }
-    var d = document.createElement('div'); d.id = 'pvEzFund'; d.className = 'pv-ezo';
-    d.innerHTML = (line ? '<span>💰 ' + esc(line) + '</span>' : '') + '<button type="button" class="pv-nxb lt" id="pvEzPro">세목 표·자금출처 자세히 → 전문가 탭</button>';
-    hero.parentNode.insertBefore(d, hero.nextSibling.nextSibling || null);
+    var T = function (x) { return x ? x.textContent.replace(/\s+/g, ' ').trim() : ''; }, h = '';
+    var pl = o.querySelector('table.pv-plan'), rec = [];
+    if (pl) [].forEach.call(pl.querySelectorAll('tbody tr'), function (tr) { var s = tr.querySelector('select'); if (!s) return; var op = s.options[s.selectedIndex]; rec.push('<li><b>' + esc(T(tr.querySelector('th')).replace(/이전 실익 없음.*$/, '')) + '</b> → ' + esc(T(op).replace(/\s*\(추천\)/, '')) + '</li>'); });
+    if (rec.length) h += '<div class="pv-ezo pv-ezrc"><span>추천 조합</span><ul>' + rec.join('') + '</ul></div>';
+    var pt = o.querySelector('table.pv-per');
+    if (pt) { var hs = [].map.call(pt.querySelectorAll('thead th'), T), base = pt.querySelector('tbody tr.base'), cards = [];
+      [10, 20, 30].forEach(function (n) { var j = hs.indexOf(n + '년 뒤'); if (j < 1) return; var bst = [].filter.call(pt.querySelectorAll('tbody tr:not(.base)'), function (r) { return r.children[j] && r.children[j].classList.contains('bst'); })[0], bt = base ? T(base.children[j]).replace('유리', '').trim() : '';
+        cards.push('<div class="pv-ezy' + (n === GY ? ' on' : '') + '"><small>' + n + '년 뒤 상속</small><b>' + esc(bst ? T(bst.children[0]).replace(/^이 플랜$/, '추천 조합') : '안 넘기기(현상유지)') + '</b><span>' + (bst ? '현상유지 대비 ' + esc(T(bst.children[j].querySelector('.pv-pv'))) : '넘기면 세금이 늘어요') + '</span><small>현상유지 ' + esc(bt) + '</small></div>'); });
+      if (cards.length) h += '<div class="pv-ezys">' + cards.join('') + '</div>'; }
+    var fb = o.querySelector('.pv-fundbox');
+    if (fb) {
+      var nl = T(fb.querySelector('.pv-nal')), un = [].filter.call(fb.querySelectorAll('tr'), function (r) { return /미이전/.test(T(r)); })[0], sht = {};
+      var nm = [].slice.call(fb.querySelectorAll('table.pv-fund thead th'), 3).map(function (x) { return T(x).split(' (')[0]; });
+      [].forEach.call(fb.querySelectorAll('table.pv-fund tbody tr:not(.na)'), function (tr) { var td = tr.querySelectorAll('td'); nm.forEach(function (n, i) { var c = td[2 + i]; if (!c) return; [].forEach.call(c.querySelectorAll('b.pv-bad'), function (x) { if (/부족/.test(x.textContent) && !sht[n]) sht[n] = T(x); }); }); });
+      var fbase = S.fundBase && nm.length ? T(fb.querySelector('.pv-fb [aria-pressed="true"]')) : '', sk = Object.keys(sht);
+      var line = fbase && !/사람별/.test(fbase) ? fbase.replace(' 기준', '') + ' 기준으로 모두 같은 비율로 받는 걸로 계산했어요' : /부족/.test(nl) ? '각자 자금출처만큼 나눠서 넘기는 걸로 계산했어요' : '자금출처 안에서 한 번에 넘길 수 있어요';
+      h += '<div class="pv-ezo pv-ezfd"><span>💰 ' + esc(line) + (un ? ' · ' + esc(T(un).replace(/^미이전 지분\s*/, '남는 몫 : ').replace(/ · 30년.*$/, '')) : '') + '</span>' +
+        (fb.querySelector('.pv-fb') ? '<div class="pv-fb pv-ezfb">' + fb.querySelector('.pv-fb').innerHTML + '</div>' : '') +
+        (sk.length ? '<div class="pv-ezw">⚠ 자금출처 부족 : ' + sk.map(function (n) { return esc(n) + ' ' + esc(sht[n]); }).join(' · ') + (fbase && !/사람별/.test(fbase) ? ' · 같은 비율로 받으려면 부족분을 따로 마련해야 해요' : '') + '</div>' : '') + '</div>';
+    }
+    h += '<div class="pv-ezo pv-ezas2"><small>가정 : 공시가격 = 시가 × 69% · 임대료 = 시가 × 2.5%(서울) / 3%(그 외) · 산 값 = 시가 50%·10년 전 취득 · 가업승계 특례 요건 충족 · 연부연납(증여특례 15년 · 일반 증여 5년 · 상속 10년) 가산금 포함 · 손자녀 세대생략 할증 30%</small></div>';
+    var d = document.createElement('div'); d.id = 'pvEzFund'; d.className = 'pv-ezx';
+    d.innerHTML = h + '<details class="pv-ezd"><summary>방법별 비교 펼치기</summary></details><div class="pv-ezo"><button type="button" class="pv-nxb lt" id="pvEzPro">세목 표·자금출처 자세히 → 전문가 탭</button></div>';
+    hero.parentNode.insertBefore(d, hero.nextSibling);
+    var dt = d.querySelector('details'); if (pl) { var nx = pl.nextElementSibling; dt.appendChild(pl); if (nx && nx.classList.contains('pv-nal')) dt.appendChild(nx); }
+    var rk = o.querySelector('.pv-rk'); if (rk) dt.appendChild(rk);
+    [].forEach.call(d.querySelectorAll('.pv-ezfb [data-fb]'), function (b) { b.onclick = function () { S.fundBase = b.getAttribute('data-fb') || null; var y = window.scrollY; draw(); try { window.scrollTo(0, y); } catch (e) {} }; });
     $('pvEzPro').onclick = function () { ezSetMode('pro'); var t = document.querySelector('#pvOut .pv-fundbox') || document.querySelector('#pvOut .pv-tbd'); if (t && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   }
   function ezDraw() {
@@ -3605,7 +3691,7 @@ html body #pkRoot.pv-easy #pvOut .pv-gr,html body #pkRoot.pv-easy #pvOut .pv-asm
     sec.hidden = false; if (!EZ) EZ = ezRead();
     sec.innerHTML = ezHtml(); ezWire(); ezOut();
   }
-  function ezSetMode(m) { try { localStorage.setItem(EZK, m); } catch (e) {} if (m === 'easy') EZ = ezRead(); ezDraw(); }
+  function ezSetMode(m) { try { localStorage.setItem(EZK, m); } catch (e) {} if (m === 'easy') EZ = ezRead(); draw(); }
   (function () {
     var main = $('gmMain'); if (!main || $('pvTabs')) return;
     var t = document.createElement('div'); t.id = 'pvTabs'; t.className = 'pv-tabs'; t.setAttribute('role', 'tablist'); t.setAttribute('aria-label', '화면');
@@ -3614,6 +3700,7 @@ html body #pkRoot.pv-easy #pvOut .pv-gr,html body #pkRoot.pv-easy #pvOut .pv-asm
     [].forEach.call(t.querySelectorAll('[data-ezmode]'), function (b) { b.onclick = function () { ezSetMode(b.getAttribute('data-ezmode')); }; b.onkeydown = function (e) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); var n = b.getAttribute('data-ezmode') === 'easy' ? 'pro' : 'easy'; ezSetMode(n); var nb = t.querySelector('[data-ezmode="' + n + '"]'); if (nb) nb.focus(); } }; });
   })();
   var draw0 = draw; draw = function () { draw0(); try { ezDraw(); } catch (e) {} };
+  var drawCmpE = drawCmp; drawCmp = function () { drawCmpE(); try { if (ezMode() === 'easy') ezOut(); } catch (e) {} };
   /* 산출 근거 : 세목 칸 숫자 누르기 → 상증세 엔진 산출 줄(과세가액 − 공제 = 과세표준 × 세율 − 누진공제 = 산출세액 − 신고세액공제) 또는 계산 줄 */
   var EVW = {}, EVN = 0;
   function evK(n) { n = String(n); if (/상속세/.test(n)) return 'inh'; if (/주주 증여세/.test(n)) return 'cgift'; if (/가산금/.test(n)) return 'yint'; if (/^증여세/.test(n)) return 'gift'; if (/^취득세/.test(n)) return 'acq'; if (/양도소득세/.test(n)) return 'cgt'; if (/증권거래세/.test(n)) return 'stx'; if (/^법인세/.test(n)) return 'ctax'; if (/소득세·보유세|종합소득세|재산세|종부세|건강보험료|받는 쪽/.test(n)) return 'hold'; return null; }
