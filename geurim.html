@@ -1437,6 +1437,11 @@ html body #pkRoot td.pv-ev{cursor:pointer}html body #pkRoot td.pv-ev:hover{backg
 html body #pkRoot .pv-exg{white-space:nowrap}html body #pkRoot .pv-qsh b{white-space:nowrap}
 @media (max-width:760px){html body #pkRoot .gm-bar .pv-exg{grid-column:1/-1;display:flex;justify-content:center;flex-wrap:wrap;margin:4px 0 0;gap:4px 8px}html body #pkRoot .pv-qsn{min-width:0;width:100%}html body #pkRoot .pv-qsr .pv-nxb{margin-left:0}html body #pkRoot .pv-stp li{padding:3px 8px}}
 @media (max-width:760px){#pvEv .pv-evt small,#pvEv .pv-evt td.law{display:none}}
+/* 가계도 글씨(2026-12-21 홍님 「구조도 글씨 너무 작은데」) : 사람 이름 = 본문 20 · 나이·주택·공제·수증 = 표 머리 18 · 배지 15 */
+html body #pkRoot #pvTree .gm-b,html body #pkRoot #pvTree .gm-b.inl,html body #pkRoot #pvTree .gm-b.sm,html body #pkRoot #pvTree .pv-u>.pv-sp>.gm-b{font-size:var(--fs-l)!important}
+html body #pkRoot #pvTree .gm-b small,html body #pkRoot #pvTree .gm-tag,html body #pkRoot #pvTree .pv-cw small,html body #pkRoot #pvTree .pv-cw span{font-size:var(--fs-b)!important}
+html body #pkRoot #pvTree .pv-gvt{font-size:var(--fs-s)!important}html body #pkRoot #pvTree .pv-cw .pv-cn{font-size:var(--fs-l)!important}html body #pkRoot #pvTree .pv-cw .pv-sh b{font-size:var(--fs-b)!important}
+html body #pkRoot #pvTree .pv-cap{font-size:var(--fs-b)!important}
 </style></head><body><div class="wrap gm-wide" id="pkRoot">
   <h1>자산 흐름 — 그림으로 넣기 <small style="font-size:var(--fs-b);font-weight:400;color:#777777">시안 · 예시 값 · 세액은 기존 계산기 엔진으로 계산</small></h1>
   <div id="gmMain">
