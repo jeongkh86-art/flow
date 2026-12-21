@@ -1132,6 +1132,8 @@ html body{background:#F7F7F7!important}
 #pkRoot .pv-fbh{background:#E5E5E5!important;color:#000000!important}
 #pkRoot .pv-fbh::before{content:'🔍 '}
 #pkRoot .pv-fbh small{color:#707070!important}
+#pkRoot .pv-fbh small{font-size:15px!important;line-height:1.6;margin-top:6px}#pkRoot .pv-fbh small>span{display:block}#pkRoot .pv-fbh small>span::before{content:'· '}
+#pkRoot .pv-fundbox table.pv-fund th small{font-size:13.5px!important}#pkRoot .pv-fundbox table.pv-fund td small{font-size:14.5px!important}#pkRoot .pv-fundbox .pv-nal{font-size:14.5px!important}
 #pkRoot .pv-fb button{border:1.5px solid #DBDBDB!important;border-radius:999px!important;color:#000000!important;background:#FFFFFF!important}
 #pkRoot .pv-fb button[aria-pressed=true]{background:#161616!important;color:#FFFFFF!important;border-color:#161616!important}
 #pkRoot .pv-all{border:0!important;border-radius:20px!important;overflow:hidden;box-shadow:inset 0 0 0 1.5px #E5E5E5}
@@ -1365,7 +1367,7 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
 #pkRoot .pv-ract .pv-edit{border-color:var(--s-acc,#2F3330)!important;color:var(--s-acc,#2F3330)!important}
 #pkRoot .pv-ract .pv-del:hover{background:#D92D20!important;color:#FFFFFF!important;border-color:#D92D20!important}
 html body #pkRoot .pv-mx tr.pv-mr:hover th,html body #pkRoot .pv-mx tr.pv-mr:hover td{background:#F3F5EF!important}
-@media (hover:none){#pkRoot .pv-ract{position:static;transform:none;opacity:1;box-shadow:none;background:none;display:flex;margin-top:4px}}
+@media (hover:none){#pkRoot .pv-ract{position:static;transform:none;opacity:1;box-shadow:none;background:none;display:flex;margin-top:4px}#pkRoot th[scope=row] .pv-ract{display:inline-flex;margin:0 0 0 8px;vertical-align:middle;flex-wrap:nowrap}#pkRoot th[scope=row]:has(>.pv-ract){white-space:nowrap}#pkRoot th[scope=row]:has(>.pv-ract)>b{display:inline;vertical-align:middle}}
 
 /* 사람 입력창 탭 · 사람별 표 행 수정 · 가계도 ✎ */
 #pkRoot .pv-ptab{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;position:sticky;top:0;z-index:2;background:#FFFFFF;padding:4px 0 8px}
@@ -2176,7 +2178,7 @@ html body #pkRoot .pv-mx tr.pv-pr:hover th,html body #pkRoot .pv-mx tr.pv-pr:hov
     var lf = fp.ids.filter(function (id) { return fp.rm[id] > 0.0005; });
     var tail = lf.length ? '<tr class="na"><th scope="row">미이전 지분</th><td colspan="' + (2 + fp.ids.length) + '">' + lf.map(function (id) { return esc(nameOf(id)) + ' 몫의 ' + pc(fp.rm[id]); }).join(' · ') + ' · 30년 축적자금으로도 부족 · 연간 축적가능액 입력 또는 수증 지분율 조정 필요</td></tr>' : '';
     var nR = fp.rows.filter(function (r) { return r.f > 0; }).length;
-    return '<div class="pv-fundbox"><div class="pv-fbh">자금출처 검토 · 분할 이전 계획 — ' + esc(lab) + '<small>납부 소요액 = 증여세 + 취득세 + 저가양수 대가 + 인수 채무 · 일시 납부 자금 부족 시 증여세(2천만원 초과) 연부연납(상증법 §71 · 일반 증여 5년 · 조특법 §30의6 과세특례 몫 15년 · 가산금 연 3.1% §72) → 신고 때 = 보유자금 한도 안 최대 납부, 남은 세액만 매년 축적자금으로 갚히는 기간 중 가산금 최소 · 수증자마다 자기 자금출처로 낼 수 있는 만큼 따로 이전 · 1차 = 현재 보유자금, 2차부터 = 직전 이전일 + 10년 + 1일까지 축적자금 · 사람 칸 % = 그 사람 몫 중 이전 비율</small></div>' + fbChips(fp.ids) + '<div class="pv-tw"><table class="pv-all pv-fund"><thead>' + head + '</thead><tbody>' + body + tail + '</tbody></table></div><div class="pv-nal">' + (rw && rw.X && rw.X.split && rw.X.split.alt != null ? (rw.X.split.inst ? '연부연납 전제 이전 가액 산정(세금 합계 ' + W(rw.total) + ' · 일시 납부 전제면 ' + W(rw.X.split.alt) + (rw.X.split.alt < rw.total - 0.5 ? ' = 회차 몫이 작아 누진세율 낮음' : '') + ')' : '일시 납부 전제(세금 합계 ' + W(rw.total) + ')') + ' · ' : '') + (nR <= 1 && !lf.length && fp.rows[0].f >= 0.9995 ? '1차 일시 이전 가능' : '일시 이전 시 자금출처 부족 → 사람별 ' + fp.rows.length + '회 분할 이전') + ' · 아래 순위·비교표·묶음 합계 = 방법마다 이 분할 일정 반영(상속개시 뒤 회차 = 미이전 · 상속재산)</div></div>';
+    return '<div class="pv-fundbox"><div class="pv-fbh">자금출처 검토 · 분할 이전 계획 — ' + esc(lab) + '<small><span>납부 소요액 = 증여세 + 취득세 + 저가양수 대가 + 인수 채무 · 수증자별 자기 자금출처 기준</span><span>자금 부족 → 연부연납(상증법 §71 · 일반 증여 5년 · 과세특례 15년 · 가산금 연 3.1%) · 신고 때 보유자금 한도 최대 납부, 잔액만 분납</span><span>회차 = 1차 현재 보유자금 · 2차부터 직전 이전일 + 10년 + 1일까지 축적자금 · 사람 칸 % = 그 사람 몫 중 이전 비율</span></small></div>' + fbChips(fp.ids) + '<div class="pv-tw"><table class="pv-all pv-fund"><thead>' + head + '</thead><tbody>' + body + tail + '</tbody></table></div><div class="pv-nal">' + (rw && rw.X && rw.X.split && rw.X.split.alt != null ? (rw.X.split.inst ? '연부연납 전제 이전 가액 산정(세금 합계 ' + W(rw.total) + ' · 일시 납부 전제면 ' + W(rw.X.split.alt) + (rw.X.split.alt < rw.total - 0.5 ? ' = 회차 몫이 작아 누진세율 낮음' : '') + ')' : '일시 납부 전제(세금 합계 ' + W(rw.total) + ')') + ' · ' : '') + (nR <= 1 && !lf.length && fp.rows[0].f >= 0.9995 ? '1차 일시 이전 가능' : '일시 이전 시 자금출처 부족 → 사람별 ' + fp.rows.length + '회 분할 이전') + ' · 순위·비교표 = 이 분할 일정 반영(상속개시 뒤 회차 = 상속재산)</div></div>';
   }
 
   /* 증여자 ${GY}년 소득세·보유세·건보료 (세금 합계에 들어감 · 받는 쪽은 늘어나는 만큼만) */
