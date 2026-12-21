@@ -758,12 +758,12 @@ body #qfxBar button{border-color:var(--pd-acc)!important;color:var(--pd-acc)!imp
 .pv-ke small{font-size:var(--fs-s);color:#D9D9D9}
 /* F 통장: 아래 표와 같은 색 */
 .pv-kf{width:100%;border-collapse:collapse;margin:0 0 18px;background:#FFFFFF;border:1px solid #E8E8E8;border-radius:8px;font-size:var(--fs-s);overflow:hidden}
-.pv-kf thead th{background:#F8F8F8;color:#777777;font-weight:700;font-size:var(--fs-s);text-align:left;padding:8px 14px;border-bottom:2px solid #343434}
+.pv-kf thead th{background:#F8F8F8;color:#777777;font-weight:700;font-size:var(--fs-b);text-align:left;padding:8px 14px;border-bottom:2px solid #343434}
 .pv-kf thead th:nth-child(2){text-align:right}
 .pv-kf tbody tr:nth-child(odd) th,.pv-kf tbody tr:nth-child(odd) td{background:#FFFFFF}
 .pv-kf tbody tr:nth-child(even) th,.pv-kf tbody tr:nth-child(even) td{background:#FAFAFA}
-.pv-kf tbody th{text-align:left;font-weight:700;color:#1D1D1D;padding:9px 14px;width:24%;border-bottom:1px solid #F2F2F2}
-.pv-kf td{padding:9px 14px;color:#343434;border-bottom:1px solid #F2F2F2}
+.pv-kf tbody th{text-align:left;font-weight:700;color:#1D1D1D;font-size:var(--fs-l);padding:9px 14px;width:24%;border-bottom:1px solid #F2F2F2}
+.pv-kf td{padding:9px 14px;color:#343434;font-size:var(--fs-l);border-bottom:1px solid #F2F2F2}
 .pv-kf td.n{text-align:right;font-size:var(--fs-h2);font-weight:700;color:#1D1D1D;width:18%}
 .pv-kf tbody tr:first-child td.n{color:#343434}
 .pv-kf tfoot td{background:#F4F4F4;font-size:var(--fs-s);color:#343434;text-align:right;padding:6px 14px}
@@ -1025,7 +1025,7 @@ body.pv-z50 #pkRoot{zoom:.5}
 #pkRoot .pv-cmpab thead th{padding:5px 10px;font-size:var(--fs-s)}
 #pkRoot .pv-cmpab th[scope=row],#pkRoot .pv-cmpab td{padding:4px 10px;line-height:1.3}
 #pkRoot .pv-kf{font-size:var(--fs-b);margin:0 0 12px}
-#pkRoot .pv-kf thead th{padding:5px 12px;font-size:var(--fs-s)}
+#pkRoot .pv-kf thead th{padding:5px 12px;font-size:var(--fs-b)}
 #pkRoot .pv-kf tbody th,#pkRoot .pv-kf td{padding:5px 12px;line-height:1.3}
 #pkRoot .pv-kf td.n{font-size:var(--fs-h2)}
 #pkRoot .pv-mixt{font-size:var(--fs-b)}
@@ -1370,7 +1370,7 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
 #pkRoot .pv-ract .pv-oh,#pkRoot .pv-ract .pv-del{position:static!important;transform:none!important;opacity:1!important;box-shadow:none!important}
 #pkRoot .pv-ract button{font:inherit;font-size:var(--fs-s)!important;font-weight:700;padding:3px 10px!important;border-radius:999px!important;border:1px solid #CFCFCF!important;background:#FFFFFF!important;color:#343434!important;cursor:pointer;height:auto!important;width:auto!important;line-height:1.3!important}
 #pkRoot .pv-ract .pv-edit{border-color:var(--s-acc,#2F3330)!important;color:var(--s-acc,#2F3330)!important}
-#pkRoot .pv-ract .pv-del:hover{background:#D92D20!important;color:#FFFFFF!important;border-color:#D92D20!important}
+#pkRoot .pv-ract .pv-del{margin-left:10px}#pkRoot .pv-ract .pv-del:hover{background:#D92D20!important;color:#FFFFFF!important;border-color:#D92D20!important}
 html body #pkRoot .pv-mx tr.pv-mr:hover th,html body #pkRoot .pv-mx tr.pv-mr:hover td{background:#F3F5EF!important}
 @media (hover:none){#pkRoot .pv-ract{position:static;transform:none;opacity:1;box-shadow:none;background:none;display:flex;margin-top:4px}#pkRoot th[scope=row] .pv-ract{display:inline-flex;margin:0 0 0 8px;vertical-align:middle;flex-wrap:nowrap}#pkRoot th[scope=row]:has(>.pv-ract){white-space:nowrap}#pkRoot th[scope=row]:has(>.pv-ract)>b{display:inline;vertical-align:middle}}
 
@@ -1726,7 +1726,7 @@ html body #pkRoot .pv-mx tr.pv-pr:hover th,html body #pkRoot .pv-mx tr.pv-pr:hov
   function drawAssets() {
     picks();
     var OC = ownerCols(), GRP = [['부동산', isRE], ['주식', isStock], ['현금·예금', function (t) { return t === 'cash'; }], ['기타자산', function (t) { return t === 'etc'; }]];
-    var h = '<div class="gm-h">② 현재 자산 <small class="pv-hs">행 클릭 = 재산 수정(시가·취득가액·대출·명의 전체) · 행 끝 「수정 · 명의 · 삭제」 · 맨 앞 체크 = 이전 대상 재산</small></div>';
+    var h = '<div class="gm-h">② 현재 자산 <small class="pv-hs">행 클릭 · 「✎ 수정·명의」 = 시가·취득가액·대출·명의 전체 수정 · 「×」 = 재산 빼기 · 맨 앞 체크 = 이전 대상 재산</small></div>';
     h += '<div class="pv-addrow"><button type="button" class="pv-add" id="pvAdd">＋ 재산 입력</button><button type="button" class="pv-nbadd" id="pvNb">＋ 새로 살 재산</button></div>';
     if (S.nb) h += '<div class="pv-nbrow"><b>새로 살 재산</b> ' + esc(S.nb.name || '새로 살 재산') + ' · ' + (S.nb.t === 'land' ? '토지' : '상가·건물') + ' · 매입가 ' + eok(+S.nb.val || 0) + (+S.nb.rent ? ' · 월세 ' + (+S.nb.rent).toLocaleString('ko-KR') + '만' : '') + (+S.nb.loan || +S.nb.dep ? ' · 대출·보증금 ' + eok((+S.nb.loan || 0) + (+S.nb.dep || 0)) : '') + (S.nb.ovc ? ' · 과밀억제권역' : '') + ' <button type="button" id="pvNbE">고치기</button> <button type="button" class="pv-nbgo" id="pvNbGo">↓ 신규 취득 비교 보기</button></div>';
     var rows = '', T = { mv: 0, pub: 0, loan: 0, dep: 0, rent: 0, n: 0, prop: 0, jbs: 0 }, PT = {}, ncol = 10 + OC.length;
@@ -1741,7 +1741,7 @@ html body #pkRoot .pv-mx tr.pv-pr:hover th,html body #pkRoot .pv-mx tr.pv-pr:hov
         var oc = OC.map(function (p) { var s = +o[p.id] || 0; if (!s) return '<td class="pv-oc e">—</td>'; PT[p.id] += v * s / 100; return '<td class="pv-oc' + (S.picks.indexOf(a.id) >= 0 && p.id === GV() ? ' gv' : '') + '" data-gva="' + a.id + '" data-gvp="' + p.id + '" title="' + esc(p.n) + '을(를) 증여자으로"><b>' + eok(v * s / 100) + '</b><i>' + s + '%</i></td>'; }).join('');
         var acq = na ? '—' : a.ap != null && a.ap !== '' ? eok(a.ap) : a.conv ? eok(a.conv) + '<i class="pv-t">환산</i>' : '<span class="pv-e">모름</span>';
         var tip = isStock(a.t) ? (+a.qty || 0).toLocaleString('ko-KR') + '주 × ' + (+a.price || 0).toLocaleString('ko-KR') + '원 · 회사 지분율 ' + (a.ratio || '—') + '%' : '';
-        body += '<tr class="pv-mr' + (S.picks.indexOf(a.id) >= 0 ? ' on' : '') + '" data-mine="' + a.id + '"><td class="pv-pk"><input type="checkbox" data-pick="' + a.id + '"' + (S.picks.indexOf(a.id) >= 0 ? ' checked' : '') + ' aria-label="' + esc(a.name) + ' 이전 대상 재산으로"></td><td class="pv-k">' + esc(kindOf(a)) + '</td><th scope="row"' + (tip ? ' title="' + esc(tip) + '"' : '') + '><b>' + esc(a.name) + '</b><span class="pv-ract"><button type="button" class="pv-edit" aria-label="' + esc(a.name) + ' 수정">✎ 수정</button><button type="button" class="pv-oadd pv-oh" data-own="' + a.id + '">명의</button><button type="button" class="pv-del" data-del="' + a.id + '" aria-label="' + esc(a.name) + ' 빼기">×</button></span></th>' + oc +
+        body += '<tr class="pv-mr' + (S.picks.indexOf(a.id) >= 0 ? ' on' : '') + '" data-mine="' + a.id + '"><td class="pv-pk"><input type="checkbox" data-pick="' + a.id + '"' + (S.picks.indexOf(a.id) >= 0 ? ' checked' : '') + ' aria-label="' + esc(a.name) + ' 이전 대상 재산으로"></td><td class="pv-k">' + esc(kindOf(a)) + '</td><th scope="row"' + (tip ? ' title="' + esc(tip) + '"' : '') + '><b>' + esc(a.name) + '</b><span class="pv-ract"><button type="button" class="pv-edit" aria-label="' + esc(a.name) + ' 수정 · 명의">✎ 수정·명의</button><button type="button" class="pv-del" data-del="' + a.id + '" aria-label="' + esc(a.name) + ' 빼기">×</button></span></th>' + oc +
           (na ? c2('—', '') : c2(esc(normAd(a.ad) || a.ad || '모름'), acq)) + c2(eok(v) + (a.est ? '<i class="pv-t y">추정</i>' : ''), isRE(a.t) ? eok(pubOf(a)) : '—') + '<td>' + (a.rent ? Math.round(a.rent).toLocaleString('ko-KR') + '만' : '—') + '</td>' +
           '<td>' + (a.loan || a.dep ? (a.loan ? eok(a.loan) : '—') + ' / ' + (a.dep ? eok(a.dep) : '—') : '—') + '</td>' + (hm ? c2(W(hm.prop), hm.jbs ? W(hm.jbs) : '0원', 'pv-base') : c2(isRE(a.t) ? '…' : '—', '', 'pv-base')) + '</tr>';
       });
@@ -1775,7 +1775,7 @@ html body #pkRoot .pv-mx tr.pv-pr:hover th,html body #pkRoot .pv-mx tr.pv-pr:hov
     var panes = {}; tabs.forEach(function (t) { var pn = document.createElement('div'); pn.className = 'pv-ppane'; pn.setAttribute('data-pp2', t[0]); if (t[0] !== cur) pn.hidden = true; panes[t[0]] = pn; });
     ['b', 'i', 'f'].forEach(function (k) { if (panes[k]) T[k].forEach(function (n) { panes[k].appendChild(n); }); });
     var tot = mine.reduce(function (t, a) { return t + valOf(a) * sh(a, id); }, 0);
-    panes.a.innerHTML = '<div class="pv-pal"><div class="pv-palh">' + esc(nm) + ' 명의 재산 · 시가 합계 ' + eok(tot) + '</div>' + (mine.length ? mine.map(function (a) { var r = sh(a, id); return '<div class="pv-pai"><span><b>' + esc(a.name) + '</b> <small>(' + esc(nm) + ' ' + Math.round(r * 1000) / 10 + '%)</small><br><small>' + esc(kindOf(a)) + ' · 시가 ' + eok(valOf(a)) + (isRE(a.t) ? ' · 공시가격 ' + eok(pubOf(a)) : '') + (debtOf(a) ? ' · 대출·보증금 ' + eok(debtOf(a)) : '') + (r < 1 ? ' · 지분 몫 ' + eok(valOf(a) * r) : '') + '</small></span><span class="pv-ract"><button type="button" class="pv-edit" data-pae="' + a.id + '">✎ 수정</button><button type="button" class="pv-oadd" data-pao="' + a.id + '">명의</button><button type="button" class="pv-del" data-pad="' + a.id + '" aria-label="' + esc(a.name) + ' 빼기">×</button></span></div>'; }).join('') : '<div class="gm-hint">명의 재산 없음</div>') +
+    panes.a.innerHTML = '<div class="pv-pal"><div class="pv-palh">' + esc(nm) + ' 명의 재산 · 시가 합계 ' + eok(tot) + '</div>' + (mine.length ? mine.map(function (a) { var r = sh(a, id); return '<div class="pv-pai"><span><b>' + esc(a.name) + '</b> <small>(' + esc(nm) + ' ' + Math.round(r * 1000) / 10 + '%)</small><br><small>' + esc(kindOf(a)) + ' · 시가 ' + eok(valOf(a)) + (isRE(a.t) ? ' · 공시가격 ' + eok(pubOf(a)) : '') + (debtOf(a) ? ' · 대출·보증금 ' + eok(debtOf(a)) : '') + (r < 1 ? ' · 지분 몫 ' + eok(valOf(a) * r) : '') + '</small></span><span class="pv-ract"><button type="button" class="pv-edit" data-pae="' + a.id + '">✎ 수정·명의</button><button type="button" class="pv-del" data-pad="' + a.id + '" aria-label="' + esc(a.name) + ' 빼기">×</button></span></div>'; }).join('') : '<div class="gm-hint">명의 재산 없음</div>') +
       '<button type="button" class="pv-padd" id="pvPadd">＋ ' + esc(nm) + ' 명의 재산 입력 (명의 ' + esc(nm) + ' 100%로 시작)</button></div>';
     d.innerHTML = ''; d.appendChild(bar); tabs.forEach(function (t) { d.appendChild(panes[t[0]]); });
     [].forEach.call(bar.querySelectorAll('[data-pt]'), function (b) { b.onclick = function () { var k = b.getAttribute('data-pt'); S._ptab = k; [].forEach.call(bar.querySelectorAll('[data-pt]'), function (x) { x.setAttribute('aria-selected', x === b); }); tabs.forEach(function (t) { panes[t[0]].hidden = t[0] !== k; }); }; });
@@ -2822,6 +2822,7 @@ html body #pkRoot .pv-mx tr.pv-pr:hover th,html body #pkRoot .pv-mx tr.pv-pr:hov
   function popAsset(a) {
     var re = isRE(a.t), st = isStock(a.t), o = ownOf(a), h = '<div class="pv-form">';
     h += fld('fN', '이름', a.name, '', '');
+    h += '<div class="pv-f"><label>명의·지분</label><div class="pv-ownl">' + Object.keys(o).filter(function (k) { return +o[k]; }).map(function (k) { return '<span class="pv-on">' + esc(nameOf(k)) + ' <b>' + o[k] + '%</b></span>'; }).join('') + '<button type="button" class="pv-oadd" id="fOwn">명의 ＋</button></div><small>아버지·어머니·자녀·사위·며느리·손자녀까지 공동명의 입력 가능</small></div>';
     if (a.t === 'house') h += '<div class="pv-f"><label>주택 종류</label><div class="pv-seg">' + Object.keys(HSUB).map(function (k) { return '<label><input type="radio" name="fSub" value="' + k + '"' + (a.sub === k ? ' checked' : '') + '> ' + HSUB[k] + '</label>'; }).join('') + '</div></div>';
     if (a.t === 'off') h += '<div class="pv-f"><label>사용 용도</label><div class="pv-seg"><label><input type="radio" name="fUse" value="res"' + (a.use !== 'biz' ? ' checked' : '') + '> 주거용(주택 수 포함)</label><label><input type="radio" name="fUse" value="biz"' + (a.use === 'biz' ? ' checked' : '') + '> 업무용</label></div></div>';
     if (st) { h += fld('fP', '1주당 가액', a.price, '12000', '원', '비상장주식은 보충적 평가액(상증법 §63) 또는 아는 값') + fld('fQ', '보유 주식 수', a.qty, '70000', '주') + fld('fR', '지분율', a.ratio, '70', '%', '최대주주 할증·과점주주 판정용');
@@ -2835,7 +2836,6 @@ html body #pkRoot .pv-mx tr.pv-pr:hover th,html body #pkRoot .pv-mx tr.pv-pr:hov
     if (a.t === 'house' || a.t === 'off' || a.t === 'right') h += '<label class="gm-li" style="display:flex;align-items:center;gap:8px;margin:6px 0"><input type="checkbox" id="fAdj"' + (a.adj ? ' checked' : '') + ' style="width:18px;height:18px;accent-color:#343434"> 조정대상지역 안 · 다주택·증여 취득세 중과 판정용(지방세법 §13의2)</label>';
     if (re) h += '<label class="gm-li" style="display:flex;align-items:center;gap:8px;margin:6px 0"><input type="checkbox" id="fOvc"' + (a.ovc ? ' checked' : '') + ' style="width:18px;height:18px;accent-color:#343434"> 수도권 과밀억제권역 안(서울 등 · 산업단지 제외) · 자녀법인 취득세 중과 판정용</label>';
     if (re) { h += fld('fLoan', '담보대출', a.loan, '0', '억원') + (a.t === 'bldg' || a.t === 'house' || a.t === 'off' ? fld('fDep', '임대보증금', a.dep, '0', '억원') + fld('fRent', '월세', a.rent, '0', '만원') : ''); }
-    h += '<div class="pv-f"><label>명의·지분</label><div class="pv-ownl">' + Object.keys(o).filter(function (k) { return +o[k]; }).map(function (k) { return '<span class="pv-on">' + esc(nameOf(k)) + ' <b>' + o[k] + '%</b></span>'; }).join('') + '<button type="button" class="pv-oadd" id="fOwn">명의 ＋</button></div><small>아버지·어머니·자녀·사위·며느리·손자녀까지 공동명의 입력 가능</small></div>';
     h += '</div>';
     pop(a.isNew ? TN[a.t] + ' 입력' : a.name + ' 고치기', h, function () {
       $('gmPf').innerHTML = (a.isNew ? '' : '<button type="button" class="del" id="pvDel">이 재산 빼기</button>') + '<button type="button" class="gm-tgo" id="pvOk">확정</button>';
