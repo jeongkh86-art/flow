@@ -1370,7 +1370,7 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 var(--s-h
 #pkRoot .pv-ract .pv-oh,#pkRoot .pv-ract .pv-del{position:static!important;transform:none!important;opacity:1!important;box-shadow:none!important}
 #pkRoot .pv-ract button{font:inherit;font-size:var(--fs-s)!important;font-weight:700;padding:3px 10px!important;border-radius:999px!important;border:1px solid #CFCFCF!important;background:#FFFFFF!important;color:#343434!important;cursor:pointer;height:auto!important;width:auto!important;line-height:1.3!important}
 #pkRoot .pv-ract .pv-edit{border-color:var(--s-acc,#2F3330)!important;color:var(--s-acc,#2F3330)!important}
-#pkRoot .pv-ract .pv-del{margin-left:10px}#pkRoot .pv-ract .pv-del:hover{background:#D92D20!important;color:#FFFFFF!important;border-color:#D92D20!important}
+#pkRoot .pv-ract .pv-del{margin-left:10px}#pkRoot .pv-ract .pv-dup{border-color:#9A9A9A!important}#pkRoot .pv-ract .pv-del:hover{background:#D92D20!important;color:#FFFFFF!important;border-color:#D92D20!important}
 html body #pkRoot .pv-mx tr.pv-mr:hover th,html body #pkRoot .pv-mx tr.pv-mr:hover td{background:#F3F5EF!important}
 @media (hover:none){#pkRoot .pv-ract{position:static;transform:none;opacity:1;box-shadow:none;background:none;display:flex;margin-top:4px}#pkRoot th[scope=row] .pv-ract{display:inline-flex;margin:0 0 0 8px;vertical-align:middle;flex-wrap:nowrap}#pkRoot th[scope=row]:has(>.pv-ract){white-space:nowrap}#pkRoot th[scope=row]:has(>.pv-ract)>b{display:inline;vertical-align:middle}}
 
@@ -1482,28 +1482,30 @@ html body #pkRoot #pvTree .pv-cap{font-size:var(--fs-b)!important}
 
   /* ---------- 처음 예시 ---------- */
   function init() {
+    /* 기본값(2026-12-21 홍님 「아파트1채 20억 현금 10억 상가 100억 비상장주식 50억 … 아버지 어머니 나 배우자 자녀 2명 사위 며느리 손자녀 각 가정당 2명씩」) — 취득가·취득일 등 = 예시 가정치 */
     return {
-      n: 10, sel: 'a2', who: 'all', ex: 'sample',
-      fam: { meS: '55세', sp: true, spS: '53세', fa: true, faS: '82세', mo: true, moS: '80세',
+      n: 20, sel: 'a2', who: 'all', ex: 'sample',
+      fam: { meS: '65세', sp: true, spS: '62세', fa: true, faS: '90세', mo: true, moS: '87세',
         sibs: [],
-        kids: [{ s: '28세', inl: false, kids: [] }, { s: '31세', inl: true, kids: [{ s: '5세 · 미성년' }] }],
+        kids: [{ s: '38세', inl: true, kids: [{ s: '10세 · 미성년' }, { s: '7세 · 미성년' }] }, { s: '35세', inl: true, kids: [{ s: '6세 · 미성년' }, { s: '3세 · 미성년' }] }],
         corps: [{ id: 'kco', n: '자녀법인', own: [['k1', 50], ['k2', 50]], est: null, hq: true }] },
-      inc: { me: { wage: 9600, fin: 1200 }, fa: { pen: 2400 }, k1: { wage: 4200 }, k2: { wage: 6000 } },
+      names: { k1i: '사위', k2i: '며느리' },
+      inc: { me: { wage: 12000, fin: 2500 }, fa: { pen: 2400 }, k1: { wage: 7200 }, k2: { wage: 6000 }, k1i: { wage: 6500 }, k2i: { wage: 4800 } },
       spend: { pct: 50, amt: null },
       assets: [
-        { id: 'a1', t: 'house', sub: 'apt', name: '아파트 A', val: 15, pub: 10.4, own: { me: 50, sp: 50 }, ad: '2015.03', ap: 6.2, loan: 3, dep: 0, rent: 0, est: false, ovc: true, adj: true },
-        { id: 'a2', t: 'bldg', name: '상가 C', val: 14, pub: 8.6, own: { me: 100 }, ad: '2008.06', ap: null, conv: 3.9, loan: 4, dep: 2, rent: 900, est: true, ovc: true },
-        { id: 'a5', t: 'land', name: '토지 D', val: 6, pub: 3.2, own: { fa: 60, mo: 20, me: 20 }, ad: '1998.05', ap: 0.8, loan: 0, dep: 0, rent: 0, est: true },
-        { id: 'a3', t: 'co', name: '(주)가나 주식', price: 12000, qty: 70000, ratio: 70, own: { me: 100 }, ad: '2010.01', ap: 0.7, est: false },
-        { id: 'a4', t: 'cash', name: '예금', val: 3, own: { me: 100 } }
+        { id: 'a1', t: 'house', sub: 'apt', name: '아파트 A', val: 20, pub: 14, own: { me: 50, sp: 50 }, ad: '2014.09', ap: 8.5, loan: 3, dep: 0, rent: 0, est: false, ovc: true, adj: true },
+        { id: 'a2', t: 'bldg', name: '상가 B', val: 100, pub: 62, own: { me: 100 }, ad: '2009.11', ap: 38, loan: 20, dep: 8, rent: 3500, est: true, ovc: true },
+        { id: 'a3', t: 'co', name: '(주)가나 주식', price: 50000, qty: 100000, ratio: 70, own: { me: 100 }, ad: '2006.04', ap: 5, est: false },
+        { id: 'a4', t: 'cash', name: '현금·예금', val: 10, own: { me: 100 } }
       ],
       recv: { k1: 50, k2: 50, kco: 100 }, low: 70, oh: { k2: 1 }, ohx: {},
       /* 자금출처 : now = 현재 보유자금(억) · yr = 연간 축적가능액(만원, 비우면 세후 소득 − 생활비로 추정) */
-      fund: { k1: { now: 1 }, k2: { now: 2 } },
+      fund: { k1: { now: 3 }, k2: { now: 2 } },
       /* 사전증여재산 : 수증자마다 [날짜, 금액(억), 낸 증여세(만원 · 비우면 자동), 준 사람 g=증여자 s=그 배우자 o=그 밖 직계존속] */
       prior: { k2: [{ d: '2021-05-10', amt: 1, tax: null, who: 'g' }] }
     };
   }
+
   var S = init();
 
   /* ---------- 가족 ---------- */
@@ -1531,7 +1533,7 @@ html body #pkRoot #pvTree .pv-cap{font-size:var(--fs-b)!important}
 
   function box(p) {
     var g = GV(), ck = p.id !== g, on = ck && S.recv[p.id] != null, rt = ENG && ck ? relTo(p.id) : null, left = on && rt ? dedLeft(p.id, rt) : null;
-    return '<button type="button" class="gm-b' + (p.id === g ? ' me pv-gv' : '') + (p.spOf ? ' inl' : '') + '" data-pl="' + p.id + '">' + (p.id === g ? '<span class="pv-gvt">증여자</span>' : '') + esc(p.n) + (p.rel && p.rel !== p.n ? '<small>' + esc(p.rel) + '</small>' : '') + '<small>' + esc(p.s) + (ENG && !(/미성년/.test(p.s || '') && !houseN(p.id)) ? ' · ' + hcLab(p.id) : '') + '</small>' + (rt && g !== 'me' ? '<small class="pv-rel">' + esc(rt.lab) + '</small>' : '') + (left != null ? '<small class="pv-left' + (left ? '' : ' no') + '">' + (left ? '공제 남음 ' + W(left) : '공제 없음') + '</small>' : '') + (on && ck ? '<span class="gm-tag">수증 ' + S.recv[p.id] + '%</span>' : '') + '</button>' +
+    return '<button type="button" class="gm-b' + (p.id === g ? ' me pv-gv' : '') + (p.spOf ? ' inl' : '') + '" data-pl="' + p.id + '">' + (p.id === g ? '<span class="pv-gvt">증여자</span>' : '') + esc(p.n) + (p.rel && p.rel !== p.n && !p.spOf ? '<small>' + esc(p.rel) + '</small>' : '') + '<small>' + esc(p.g === 3 ? String(p.s || '').replace(/\s*·\s*미성년/, '') : p.s) + (ENG && !(/미성년/.test(p.s || '') && !houseN(p.id)) ? ' · ' + hcLab(p.id) : '') + '</small>' + (rt && g !== 'me' ? '<small class="pv-rel">' + esc(rt.lab) + '</small>' : '') + (left != null ? '<small class="pv-left' + (left ? '' : ' no') + '">' + (left ? '공제 남음 ' + W(left) : '공제 없음') + '</small>' : '') + (on && ck ? '<span class="gm-tag">수증 ' + S.recv[p.id] + '%</span>' : '') + '</button>' +
       (ck ? '<span class="gm-ck' + (on ? ' on' : '') + '" data-ck="' + p.id + '" role="checkbox" aria-checked="' + on + '" tabindex="0" aria-label="' + esc(p.n) + ' 수증자"><span>' + (on ? '✓' : '') + '</span></span>' : '');
   }
   function unit(p, sp, row) {
@@ -1780,7 +1782,7 @@ html body #pkRoot #pvTree .pv-cap{font-size:var(--fs-b)!important}
   function drawAssets() {
     picks();
     var OC = ownerCols(), GRP = [['부동산', isRE], ['주식', isStock], ['현금·예금', function (t) { return t === 'cash'; }], ['기타자산', function (t) { return t === 'etc'; }]];
-    var h = '<div class="gm-h">② 현재 자산 <small class="pv-hs">행 클릭 · 「✎ 수정·명의」 = 시가·취득가액·대출·명의 전체 수정 · 「×」 = 재산 빼기 · 맨 앞 체크 = 이전 대상 재산</small></div>';
+    var h = '<div class="gm-h">② 현재 자산 <small class="pv-hs">「✎ 수정·명의」 = 전체 수정 · 「⧉ 복제」 = 같은 값 새 행 · 「×」 = 빼기 · 맨 앞 체크 = 이전 대상 재산</small></div>';
     h += '<div class="pv-addrow"><button type="button" class="pv-add" id="pvAdd">＋ 재산 입력</button><button type="button" class="pv-nbadd" id="pvNb">＋ 새로 살 재산</button></div>';
     if (S.nb) h += '<div class="pv-nbrow"><b>새로 살 재산</b> ' + esc(S.nb.name || '새로 살 재산') + ' · ' + (S.nb.t === 'land' ? '토지' : '상가·건물') + ' · 매입가 ' + eok(+S.nb.val || 0) + (+S.nb.rent ? ' · 월세 ' + (+S.nb.rent).toLocaleString('ko-KR') + '만' : '') + (+S.nb.loan || +S.nb.dep ? ' · 대출·보증금 ' + eok((+S.nb.loan || 0) + (+S.nb.dep || 0)) : '') + (S.nb.ovc ? ' · 과밀억제권역' : '') + ' <button type="button" id="pvNbE">고치기</button> <button type="button" class="pv-nbgo" id="pvNbGo">↓ 신규 취득 비교 보기</button></div>';
     var rows = '', T = { mv: 0, pub: 0, loan: 0, dep: 0, rent: 0, n: 0, prop: 0, jbs: 0 }, PT = {}, ncol = 10 + OC.length;
@@ -1795,7 +1797,7 @@ html body #pkRoot #pvTree .pv-cap{font-size:var(--fs-b)!important}
         var oc = OC.map(function (p) { var s = +o[p.id] || 0; if (!s) return '<td class="pv-oc e">—</td>'; PT[p.id] += v * s / 100; return '<td class="pv-oc' + (S.picks.indexOf(a.id) >= 0 && p.id === GV() ? ' gv' : '') + '" data-gva="' + a.id + '" data-gvp="' + p.id + '" title="' + esc(p.n) + '을(를) 증여자으로"><b>' + eok(v * s / 100) + '</b><i>' + s + '%</i></td>'; }).join('');
         var acq = na ? '—' : a.ap != null && a.ap !== '' ? eok(a.ap) : a.conv ? eok(a.conv) + '<i class="pv-t">환산</i>' : '<span class="pv-e">모름</span>';
         var tip = isStock(a.t) ? (+a.qty || 0).toLocaleString('ko-KR') + '주 × ' + (+a.price || 0).toLocaleString('ko-KR') + '원 · 회사 지분율 ' + (a.ratio || '—') + '%' : '';
-        body += '<tr class="pv-mr' + (S.picks.indexOf(a.id) >= 0 ? ' on' : '') + '" data-mine="' + a.id + '"><td class="pv-pk"><input type="checkbox" data-pick="' + a.id + '"' + (S.picks.indexOf(a.id) >= 0 ? ' checked' : '') + ' aria-label="' + esc(a.name) + ' 이전 대상 재산으로"></td><td class="pv-k">' + esc(kindOf(a)) + '</td><th scope="row"' + (tip ? ' title="' + esc(tip) + '"' : '') + '><b>' + esc(a.name) + '</b><span class="pv-ract"><button type="button" class="pv-edit" aria-label="' + esc(a.name) + ' 수정 · 명의">✎ 수정·명의</button><button type="button" class="pv-del" data-del="' + a.id + '" aria-label="' + esc(a.name) + ' 빼기">×</button></span></th>' + oc +
+        body += '<tr class="pv-mr' + (S.picks.indexOf(a.id) >= 0 ? ' on' : '') + '" data-mine="' + a.id + '"><td class="pv-pk"><input type="checkbox" data-pick="' + a.id + '"' + (S.picks.indexOf(a.id) >= 0 ? ' checked' : '') + ' aria-label="' + esc(a.name) + ' 이전 대상 재산으로"></td><td class="pv-k">' + esc(kindOf(a)) + '</td><th scope="row"' + (tip ? ' title="' + esc(tip) + '"' : '') + '><b>' + esc(a.name) + '</b><span class="pv-ract"><button type="button" class="pv-edit" aria-label="' + esc(a.name) + ' 수정 · 명의">✎ 수정·명의</button><button type="button" class="pv-dup" data-dup="' + a.id + '" aria-label="' + esc(a.name) + ' 복제">⧉ 복제</button><button type="button" class="pv-del" data-del="' + a.id + '" aria-label="' + esc(a.name) + ' 빼기">×</button></span></th>' + oc +
           (na ? c2('—', '') : c2(esc(normAd(a.ad) || a.ad || '모름'), acq)) + c2(eok(v) + (a.est ? '<i class="pv-t y">추정</i>' : ''), isRE(a.t) ? eok(pubOf(a)) : '—') + '<td>' + (a.rent ? Math.round(a.rent).toLocaleString('ko-KR') + '만' : '—') + '</td>' +
           '<td>' + (a.loan || a.dep ? (a.loan ? eok(a.loan) : '—') + ' / ' + (a.dep ? eok(a.dep) : '—') : '—') + '</td>' + (hm ? c2(W(hm.prop), hm.jbs ? W(hm.jbs) : '0원', 'pv-base') : c2(isRE(a.t) ? '…' : '—', '', 'pv-base')) + '</tr>';
       });
@@ -2916,7 +2918,7 @@ html body #pkRoot #pvTree .pv-cap{font-size:var(--fs-b)!important}
         if (re || st) { a.ad = normAd(g('fAd')); a.ap = n('fAp'); a.conv = re ? n('fCv') : null; }
         if (a.t === 'house') a.sub = rv('fSub') || a.sub; if (a.t === 'off') a.use = rv('fUse') || 'res';
         if (a.isNew) { delete a.isNew; S.assets.push(a); S.sel = a.id; }
-        return true;
+        delete a._dup; return true;
       };
       var ok = $('pvOk').onclick; $('pvOk').onclick = function () { if (ok() === false) return; close(); };
       $('fOwn').onclick = function () { if (ok() === false) return; popOwn(a); };
@@ -2947,7 +2949,7 @@ html body #pkRoot #pvTree .pv-cap{font-size:var(--fs-b)!important}
     [].forEach.call(document.querySelectorAll('[data-ck]'), function (b) { var f = function () { var k = b.getAttribute('data-ck'); if (S.recv[k] != null) delete S.recv[k]; else S.recv[k] = isCorpId(k) ? 100 : 0; if (!isCorpId(k)) rebal(); draw(); }; b.onclick = f; b.onkeydown = function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); f(); } }; });
     [].forEach.call(document.querySelectorAll('[data-pl]'), function (b) { b.onclick = function () { popPerson(P().filter(function (p) { return p.id === b.getAttribute('data-pl'); })[0]); }; });
     [].forEach.call(document.querySelectorAll('[data-who]'), function (b) { b.onclick = function () { S.who = b.getAttribute('data-who'); draw(); }; });
-    [].forEach.call(document.querySelectorAll('[data-mine]'), function (r) { r.onclick = function (e) { if (e.target.closest('[data-cmp]') || e.target.closest('[data-own]') || e.target.closest('.pv-pk')) return; var a = S.assets.filter(function (x) { return x.id === r.getAttribute('data-mine'); })[0]; if (a) popAsset(a); }; });
+    [].forEach.call(document.querySelectorAll('[data-mine]'), function (r) { r.onclick = function (e) { if (e.target.closest('[data-dup]') || e.target.closest('[data-cmp]') || e.target.closest('[data-own]') || e.target.closest('.pv-pk')) return; var a = S.assets.filter(function (x) { return x.id === r.getAttribute('data-mine'); })[0]; if (a) popAsset(a); }; });
     [].forEach.call(document.querySelectorAll('[data-giver]'), function (r) { r.onchange = function () { setGiver(r.getAttribute('data-giver')); draw(); }; });
     [].forEach.call(document.querySelectorAll('[data-pick]'), function (c) { c.onclick = function (e) { e.stopPropagation(); }; c.onchange = function () { var id = c.getAttribute('data-pick'); picks(); S.picks = S.picks.filter(function (x) { return x !== id; }); if (c.checked) S.picks.push(id); picks(); if (!c.checked) { draw(); return; } var aa = S.assets.filter(function (x) { return x.id === id; })[0]; if (aa && !myR(aa)) { var oo = ownOf(aa), bk = Object.keys(oo).sort(function (x, y) { return oo[y] - oo[x]; })[0]; if (bk) setGiver(bk); } draw(); }; });
     [].forEach.call(document.querySelectorAll('.pv-pk'), function (t) { if (t.tagName === 'TD') t.onclick = function (e) { if (e.target.tagName === 'INPUT') return; e.stopPropagation(); var i = t.querySelector('input'); if (i) i.click(); }; });
@@ -2957,6 +2959,8 @@ html body #pkRoot #pvTree .pv-cap{font-size:var(--fs-b)!important}
     [].forEach.call(document.querySelectorAll('[data-gv]'), function (b) { b.onclick = function () { setGiver(b.getAttribute('data-gv')); draw(); }; });
     [].forEach.call(document.querySelectorAll('[data-gva]'), function (c) { c.onclick = function (e) { e.stopPropagation(); var id = c.getAttribute('data-gva'); picks(); if (S.picks.indexOf(id) < 0) S.picks.push(id); picks(); setGiver(c.getAttribute('data-gvp')); draw(); }; });
     [].forEach.call(document.querySelectorAll('[data-del]'), function (b) { b.onclick = function (e) { e.stopPropagation(); var id = b.getAttribute('data-del'), i = -1; S.assets.forEach(function (x, k) { if (x.id === id) i = k; }); if (i < 0) return; S.undo = { a: S.assets[i], i: i, picks: (S.picks || []).slice() }; S.assets.splice(i, 1); if (S.sel === id) S.sel = null; draw(); toast(); }; });
+    /* 자산 복제(2026-12-21 홍님 「위에꺼 그대로 입력」) : 같은 값으로 바로 아래 새 행 → 입력창 열어 이름·시가만 고치게 */
+    [].forEach.call(document.querySelectorAll('[data-dup]'), function (b) { b.onclick = function (e) { e.stopPropagation(); var id = b.getAttribute('data-dup'), i = -1; S.assets.forEach(function (x, k) { if (x.id === id) i = k; }); if (i < 0) return; var c = JSON.parse(JSON.stringify(S.assets[i])); c.id = 'a' + (++S.n); c.name = String(c.name || '') + ' 복제'; c._dup = true; S.assets.splice(i + 1, 0, c); S.sel = c.id; draw(); popAsset(c); var px = $('gmPx'), o0 = px.onclick; px.onclick = function () { px.onclick = o0; if (c._dup) S.assets = S.assets.filter(function (x) { return x !== c; }); o0(); draw(); }; }; });
     [].forEach.call(document.querySelectorAll('[data-own]'), function (b) { b.onclick = function (e) { e.stopPropagation(); var a = S.assets.filter(function (x) { return x.id === b.getAttribute('data-own'); })[0]; if (a) popOwn(a); }; });
     [].forEach.call(document.querySelectorAll('[data-pp]'), function (r) { r.onclick = function () { var id = r.getAttribute('data-pp'); S.who = S.who === id || !owns(id) ? 'all' : id; draw(); }; });
     if ($('pvSpend')) $('pvSpend').onclick = function () { popPerson(P().filter(function (p) { return p.id === 'me'; })[0]); };
