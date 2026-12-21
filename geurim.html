@@ -1463,6 +1463,7 @@ html body #pkRoot.pv-easy #pvOut .pv-gr,html body #pkRoot.pv-easy #pvOut .pv-asm
 @media (max-width:760px){html body #pkRoot .pv-ezn{min-width:0;width:100%}html body #pkRoot .pv-tabs{width:100%}html body #pkRoot .pv-tabs button{flex:1;padding:8px 10px}html body #pkRoot .pv-tabs button small{display:block;margin:0}}
 #pkRoot #gmMain>#pvEz{grid-column:1/-1}
 html body #pkRoot .pv-ezx{margin:10px 0}
+html body #pkRoot .pv-ezgr{display:inline-flex;align-items:center;gap:6px}html body #pkRoot .pv-ezgr[hidden]{display:none}
 html body #pkRoot .pv-ezrc{align-items:flex-start}html body #pkRoot .pv-ezrc>span{font-weight:800}html body #pkRoot .pv-ezrc ul{margin:0;padding-left:18px}
 html body #pkRoot .pv-ezys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
 html body #pkRoot .pv-ezy{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px solid #E4DFD6;border-radius:12px;background:#fff}
@@ -3605,7 +3606,7 @@ html body #pkRoot .pv-svl{display:block;color:#555}
       '<div class="pv-ezr"><span class="pv-ezn">① 대표님 나이</span>' + inp('pvEzAge', 'age', '예 65', '세') + '<small>가업승계 증여특례 = 60세 이상</small></div>' +
       '<div class="pv-ezr"><span class="pv-ezn">② 배우자</span>' + ezChip('sp', true, '있음') + ezChip('sp', false, '없음') + '<small>상속공제 · 배우자는 받는 사람에서 빠져요</small></div>' +
       '<div class="pv-ezr"><span class="pv-ezn">③ 자녀 · 손자녀</span>자녀 ' + [1, 2, 3, 4].map(function (n) { return ezChip('k', n, n + '명'); }).join('') + inp('pvEzG', 'g', '0', '명 손자녀', 64) +
-        (g > 0 ? ' ' + ezTg('gr', '손자녀도 받기') + '<small>손자녀 = 세대생략 할증 30% 자동</small>' : '<small>가계도는 자동으로 그려요</small>') + '</div>' +
+        '<span id="pvEzGr" class="pv-ezgr"' + (g > 0 ? '' : ' hidden') + '>' + ezTg('gr', '손자녀도 받기') + '<small>손자녀 = 세대생략 할증 30% 자동</small></span><small>가계도는 자동으로 그려요</small></div>' +
       '<div class="pv-ezr"><span class="pv-ezn">④ 받는 사람 자금출처</span>1명당 ' + inp('pvEzFn', 'fn', '2', '억 지금 +', 70) + inp('pvEzFy', 'fy', '5000', '만원 해마다', 84) + '<small>받은 부동산 임대료의 절반도 더해요 · 분납 재원</small></div>' +
       '<div class="pv-ezr"><span class="pv-ezn">⑤ 자녀법인도 비교</span>' + ezChip('corp', true, '넣기') + ezChip('corp', false, '빼기') + '<small>자녀가 주주인 법인</small></div>' +
       '<div class="pv-ezr pv-eza"><span class="pv-ezn">⑥ 재산</span><div class="pv-ezas">' +
@@ -3642,8 +3643,7 @@ html body #pkRoot .pv-svl{display:block;color:#555}
   function ezWire() {
     [].forEach.call(document.querySelectorAll('[data-ez]'), function (b) { b.onclick = function () { var f = b.getAttribute('data-ez'), v = b.getAttribute('data-ezv'); EZ[f] = f === 'k' ? +v : v === 'true' ? true : v === 'false' ? false : v; ezDraw(); }; });
     [].forEach.call(document.querySelectorAll('[data-eztg]'), function (b) { b.onclick = function () { var f = b.getAttribute('data-eztg'); EZ[f] = !EZ[f]; ezDraw(); }; });
-    [].forEach.call(document.querySelectorAll('[data-ezf]'), function (e) { e.oninput = function () { var f = e.getAttribute('data-ezf'); EZ[f] = e.value.trim(); if (/^(n1|n2|n3|na|st|my)$/.test(f) && $('pvEzSv')) $('pvEzSv').innerHTML = ezSvTxt(); };
-      e.onchange = function () { if (e.getAttribute('data-ezf') === 'g' && (Math.floor(ezNum(EZ.g) || 0) > 0) !== !!$('pvEz').querySelector('[data-eztg="gr"]')) ezDraw(); };
+    [].forEach.call(document.querySelectorAll('[data-ezf]'), function (e) { e.oninput = function () { var f = e.getAttribute('data-ezf'); EZ[f] = e.value.trim(); if (/^(n1|n2|n3|na|st|my)$/.test(f) && $('pvEzSv')) $('pvEzSv').innerHTML = ezSvTxt(); if (f === 'g' && $('pvEzGr')) $('pvEzGr').hidden = !(Math.floor(ezNum(EZ.g) || 0) > 0); };
       e.onkeydown = function (ev) { if (ev.key === 'Enter') ezGo(); }; });
     if ($('pvEzGo')) $('pvEzGo').onclick = ezGo;
   }
@@ -3654,7 +3654,7 @@ html body #pkRoot .pv-svl{display:block;color:#555}
     var T = function (x) { return x ? x.textContent.replace(/\s+/g, ' ').trim() : ''; }, h = '';
     var pl = o.querySelector('table.pv-plan'), rec = [];
     if (pl) [].forEach.call(pl.querySelectorAll('tbody tr'), function (tr) { var s = tr.querySelector('select'); if (!s) return; var op = s.options[s.selectedIndex]; rec.push('<li><b>' + esc(T(tr.querySelector('th')).replace(/이전 실익 없음.*$/, '')) + '</b> → ' + esc(T(op).replace(/\s*\(추천\)/, '')) + '</li>'); });
-    if (rec.length) h += '<div class="pv-ezo pv-ezrc"><span>추천 조합</span><ul>' + rec.join('') + '</ul></div>';
+    if (rec.length) { var rc0 = document.createElement('div'); rc0.className = 'pv-ezo pv-ezrc'; rc0.innerHTML = '<span>추천 조합 = 아래 세금이 가장 적은 묶음</span><ul>' + rec.join('') + '</ul>'; hero.parentNode.insertBefore(rc0, hero); }
     var pt = o.querySelector('table.pv-per');
     if (pt) { var hs = [].map.call(pt.querySelectorAll('thead th'), T), base = pt.querySelector('tbody tr.base'), cards = [];
       [10, 20, 30].forEach(function (n) { var j = hs.indexOf(n + '년 뒤'); if (j < 1) return; var bst = [].filter.call(pt.querySelectorAll('tbody tr:not(.base)'), function (r) { return r.children[j] && r.children[j].classList.contains('bst'); })[0], bt = base ? T(base.children[j]).replace('유리', '').trim() : '';
@@ -3695,7 +3695,7 @@ html body #pkRoot .pv-svl{display:block;color:#555}
   (function () {
     var main = $('gmMain'); if (!main || $('pvTabs')) return;
     var t = document.createElement('div'); t.id = 'pvTabs'; t.className = 'pv-tabs'; t.setAttribute('role', 'tablist'); t.setAttribute('aria-label', '화면');
-    t.innerHTML = '<button type="button" role="tab" data-ezmode="easy">초보 <small>6가지만 입력</small></button><button type="button" role="tab" data-ezmode="pro">전문가 <small>모든 입력·세목 표</small></button>';
+    t.innerHTML = '<button type="button" role="tab" data-ezmode="easy">초보 <small>간단 입력</small></button><button type="button" role="tab" data-ezmode="pro">전문가 <small>모든 입력·세목 표</small></button>';
     main.parentNode.insertBefore(t, main);
     [].forEach.call(t.querySelectorAll('[data-ezmode]'), function (b) { b.onclick = function () { ezSetMode(b.getAttribute('data-ezmode')); }; b.onkeydown = function (e) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); var n = b.getAttribute('data-ezmode') === 'easy' ? 'pro' : 'easy'; ezSetMode(n); var nb = t.querySelector('[data-ezmode="' + n + '"]'); if (nb) nb.focus(); } }; });
   })();
