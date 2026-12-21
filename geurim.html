@@ -2634,6 +2634,7 @@ html body #pkRoot .pv-svl{display:block;color:#555}
       if (bestC) own.forEach(function (a, j) { if (bestC.pick[j] !== 'keep') return; var alt = RS[a.id].ways.filter(function (w) { return !w.base && !w.ref; })[0]; if (!alt) return; var it = []; bestC.pick.forEach(function (k, i) { var kk = i === j ? alt.key : k; if (kk !== 'keep') { var q = kk.split('|'); it.push({ a: own[i], k: q[0], side: q[1] }); } }); try { var r = routeB(it); if (!r.na) S._gain[a.id] = { d: r.total - bestC.t, k: alt.key }; } catch (e) {} });
     }
     S.plan = S.plan || {};
+    own.forEach(function (a) { [S._rec && S._rec[a.id], S.plan[a.id]].forEach(function (k) { if (!k || !/^gspm@/.test(k) || RS[a.id].ways.some(function (w) { return w.key === k; })) return; try { var r1 = route(a, k.split('|')[0], 'kids'); if (!r1.na) RS[a.id].ways.push(Object.assign({ key: k }, r1)); } catch (e) {} }); }); /* 묶음에서 찾은 특례 비율 = 고르기 칸에도 */
     A.forEach(function (a) {
       if (!myR(a)) { rows += '<tr class="e"><th scope="row">' + esc(a.name) + '</th><td>' + eok(valOf(a)) + '</td><td colspan="3">' + esc(gnm()) + ' 지분 없음 · 빠짐</td></tr>'; return; }
       var R = RS[a.id], rec = S._rec[a.id], k = S.plan[a.id]; if (!k || !R.ways.some(function (w) { return w.key === k; })) k = rec;
