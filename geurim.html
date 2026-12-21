@@ -1445,7 +1445,7 @@ html body #pkRoot #pvTree .pv-cap{font-size:var(--fs-b)!important}
 </style></head><body><div class="wrap gm-wide" id="pkRoot">
   <h1>자산 흐름 — 그림으로 넣기 <small style="font-size:var(--fs-b);font-weight:400;color:#777777">시안 · 예시 값 · 세액은 기존 계산기 엔진으로 계산</small></h1>
   <div id="gmMain">
-  <div class="gm-bar"><button type="button" id="pvReset">처음부터</button><button type="button" id="pvRand">🎲 랜덤</button><span class="pv-exg">예시 고객<button type="button" data-exs="apt">아파트 1채</button><button type="button" data-exs="corp">법인 대표</button><button type="button" data-exs="shop">상가 보유</button></span><button type="button" id="pvRpPdf" title="크레탑 보고서 양식 PDF">PDF</button><button type="button" id="pvRpPpt" title="크레탑 보고서 양식 PPT">PPT</button><button type="button" id="pvRpXls" title="근거 엑셀">엑셀</button><button type="button" id="pvRptPdf" class="pv-rptb" hidden style="display:none">보고서 PDF</button><button type="button" id="pvRptPpt" class="pv-rptb" hidden style="display:none">보고서 PPT</button></div>
+  <div class="gm-bar"><button type="button" id="pvReset">처음부터</button><button type="button" id="pvRand">🎲 랜덤</button><span class="pv-exg"><button type="button" data-exs="all" title="아파트·상가·비상장주식·현금 보유 1인 예시">예시 고객</button></span><button type="button" id="pvRpPdf" title="크레탑 보고서 양식 PDF">PDF</button><button type="button" id="pvRpPpt" title="크레탑 보고서 양식 PPT">PPT</button><button type="button" id="pvRpXls" title="근거 엑셀">엑셀</button><button type="button" id="pvRptPdf" class="pv-rptb" hidden style="display:none">보고서 PDF</button><button type="button" id="pvRptPpt" class="pv-rptb" hidden style="display:none">보고서 PPT</button></div>
   <div class="pv-rpo" id="pvRpo"><label>고객명 <input id="pvRpName" type="text" maxlength="20" placeholder="표지 고객명" autocomplete="off"></label><label><input type="checkbox" id="pvRpApx"> 부록(계산 가정, 근거 법령)</label><span id="pvRpMsg" aria-live="polite"></span></div>
   <div class="gm-gd"><details><summary>입력 순서 : ① 가족 · 수증자 → ② 현재 자산 → ③ 이전 플랜 비교</summary><ol>
     <li data-gd2><button type="button"><b>② 현재 자산</b> <span>「＋ 재산 입력」 · 「명의」로 공동명의 · 「이전」로 이전 대상 재산 고르기</span></button></li>
@@ -1484,7 +1484,7 @@ html body #pkRoot #pvTree .pv-cap{font-size:var(--fs-b)!important}
   function init() {
     /* 기본값(2026-12-21 홍님 「아파트1채 20억 현금 10억 상가 100억 비상장주식 50억 … 아버지 어머니 나 배우자 자녀 2명 사위 며느리 손자녀 각 가정당 2명씩」) — 취득가·취득일 등 = 예시 가정치 */
     return {
-      n: 20, sel: 'a2', who: 'all', ex: 'sample',
+      n: 20, sel: 'a2', who: 'all', ex: '예시 고객 · 아파트·상가·비상장주식·현금',
       fam: { meS: '65세', sp: true, spS: '62세', fa: true, faS: '90세', mo: true, moS: '87세',
         sibs: [],
         kids: [{ s: '38세', inl: true, kids: [{ s: '10세 · 미성년' }, { s: '7세 · 미성년' }] }, { s: '35세', inl: true, kids: [{ s: '6세 · 미성년' }, { s: '3세 · 미성년' }] }],
@@ -3005,24 +3005,8 @@ html body #pkRoot #pvTree .pv-cap{font-size:var(--fs-b)!important}
   }
   $('pvReset').onclick = function () { S = blank(); draw(); };
   if ($('pvRand')) $('pvRand').onclick = function () { S = randomS(); S.ex = 'rand'; draw(); };
-  /* 예시 고객 3종(2026-12-21 홍님 「1,2,3,4 다 좋은데」) — 값 = 예시 가정치 */
-  function exS(k) {
-    var b = blank(), F = b.fam; F.sp = true; b.n = 20; b.sel = 'a1'; b.picks = ['a1'];
-    if (k === 'apt') { F.meS = '62세'; F.spS = '60세'; F.kids = [{ s: '34세', inl: true, kids: [] }, { s: '31세', inl: false, kids: [] }];
-      b.inc = { me: { wage: 12000, fin: 800 }, k1: { wage: 6500 }, k2: { wage: 5200 } }; b.fund = { k1: { now: 1.5 }, k2: { now: 0.8 } };
-      b.assets = [{ id: 'a1', t: 'house', sub: 'apt', name: '아파트 A', val: 22, pub: 15.4, own: { me: 100 }, ad: '2012.05', ap: 9, loan: 0, dep: 0, rent: 0, est: false, ovc: true, adj: false }, { id: 'a2', t: 'cash', name: '예금', val: 4, own: { me: 100 } }];
-      b.recv = { k1: 50, k2: 50 }; b.ex = '예시 고객 · 아파트 1채'; }
-    else if (k === 'corp') { F.meS = '65세'; F.spS = '62세'; F.kids = [{ s: '38세', inl: true, kids: [] }, { s: '35세', inl: false, kids: [] }];
-      b.inc = { me: { wage: 30000, fin: 2000 }, k1: { wage: 9000 }, k2: { wage: 7000 } }; b.fund = { k1: { now: 3 }, k2: { now: 2 } };
-      b.assets = [{ id: 'a1', t: 'co', name: '(주)가나 주식', price: 50000, qty: 80000, ratio: 80, own: { me: 100 }, ad: '2005.03', ap: 0.4, est: false, biz: { yrs: 25, age: 65, sz: null, ratio: 85, inh: null } },
-        { id: 'a2', t: 'house', sub: 'apt', name: '아파트 A', val: 18, pub: 12.6, own: { me: 50, sp: 50 }, ad: '2010.08', ap: 7, loan: 0, dep: 0, rent: 0, est: false, ovc: true, adj: false }, { id: 'a3', t: 'cash', name: '예금', val: 10, own: { me: 100 } }];
-      b.recv = { k1: 50, k2: 50 }; b.ex = '예시 고객 · 법인 대표'; }
-    else { F.meS = '70세'; F.spS = '67세'; F.kids = [{ s: '42세', inl: true, kids: [] }, { s: '39세', inl: true, kids: [] }]; F.corps = [{ id: 'kco', n: '자녀법인', own: [['k1', 50], ['k2', 50]], est: null, hq: true }];
-      b.inc = { me: { fin: 1500 }, k1: { wage: 8000 }, k2: { wage: 6000 } }; b.fund = { k1: { now: 2 }, k2: { now: 1.5 } };
-      b.assets = [{ id: 'a1', t: 'bldg', name: '상가 A', val: 30, pub: 18, own: { me: 100 }, ad: '2008.06', ap: 9, loan: 6, dep: 3, rent: 1500, est: false, ovc: true }, { id: 'a2', t: 'house', sub: 'apt', name: '아파트 B', val: 12, pub: 8.4, own: { me: 50, sp: 50 }, ad: '2003.04', ap: 4, loan: 0, dep: 0, rent: 0, est: false, ovc: true, adj: false }, { id: 'a3', t: 'cash', name: '예금', val: 5, own: { me: 100 } }];
-      b.recv = { k1: 50, k2: 50, kco: 100 }; b.ex = '예시 고객 · 상가 보유'; }
-    return b;
-  }
+  /* 예시 고객 1인(2026-12-21 홍님 「아파트 상가 비상장주식 현금을 다 가진사람으로」) = 기본값 init() 그대로 · 값 = 예시 가정치 */
+  function exS() { return init(); }
   [].forEach.call(document.querySelectorAll('[data-exs]'), function (x) { x.onclick = function () { S = exS(x.getAttribute('data-exs')); draw(); }; });
   /* 보고서 PDF·PPT·엑셀(크레탑 보고서 양식2 · 2026-12-20 아빠 「응」 · 일꾼 그림판크레탑덱) — 누를 때만 geurim-report.js + 라이브러리(/taxcalc/lib/) 읽음 · 숫자 = __GM.report() 화면 함수 값 그대로 */
   (function () {
