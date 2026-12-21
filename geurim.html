@@ -1442,6 +1442,25 @@ html body #pkRoot #pvTree .gm-b,html body #pkRoot #pvTree .gm-b.inl,html body #p
 html body #pkRoot #pvTree .gm-b small,html body #pkRoot #pvTree .gm-tag,html body #pkRoot #pvTree .pv-cw small,html body #pkRoot #pvTree .pv-cw span{font-size:var(--fs-b)!important}
 html body #pkRoot #pvTree .pv-gvt{font-size:var(--fs-s)!important}html body #pkRoot #pvTree .pv-cw .pv-cn{font-size:var(--fs-l)!important}html body #pkRoot #pvTree .pv-cw .pv-sh b{font-size:var(--fs-b)!important}
 html body #pkRoot #pvTree .pv-cap{font-size:var(--fs-b)!important}
+/* 초보 탭 (2026-12-22) */
+html body #pkRoot .pv-tabs{display:flex;gap:0;margin:0 0 12px;border:1.5px solid #2B2B2B;border-radius:999px;padding:3px;width:max-content;max-width:100%;background:#fff}
+html body #pkRoot .pv-tabs button{font:inherit;font-size:var(--fs-l);font-weight:800;border:0;background:none;padding:8px 22px;border-radius:999px;cursor:pointer;color:#2B2B2B}
+html body #pkRoot .pv-tabs button small{font-size:var(--fs-s);font-weight:500;margin-left:6px;opacity:.75}
+html body #pkRoot .pv-tabs button[aria-selected="true"]{background:#2B2B2B;color:#fff}
+html body #pkRoot .pv-ez .pv-ezg{display:flex;flex-direction:column}
+html body #pkRoot .pv-ezr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-top:1px dashed #E4DFD6}
+html body #pkRoot .pv-ezr small{font-size:var(--fs-s);color:#777}
+html body #pkRoot .pv-ezn{font-size:var(--fs-l);font-weight:800;min-width:190px}
+html body #pkRoot .pv-ezi{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-b);margin-left:4px}
+html body #pkRoot .pv-ezi input{width:96px;font:inherit;padding:7px 10px;border:1px solid #C9C3B8;border-radius:8px;text-align:right}
+html body #pkRoot .pv-ezf{display:flex;align-items:center;gap:12px;padding-top:12px;border-top:1px dashed #E4DFD6}
+html body #pkRoot .pv-ezm{color:#B4472F;font-weight:700}
+html body #pkRoot .pv-ezw{margin:6px 0 4px;padding:8px 12px;border-left:4px solid #E3A82B;background:#FFF8E6;font-size:var(--fs-b)}
+html body #pkRoot .pv-ezo{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0;padding:10px 14px;border-radius:12px;background:#F6F3EE;font-size:var(--fs-b)}
+html body #pkRoot.pv-easy .gm-bar,html body #pkRoot.pv-easy #pvRpo,html body #pkRoot.pv-easy .gm-gd,html body #pkRoot.pv-easy .pv-stage,
+html body #pkRoot.pv-easy #pvOut .pv-lowg,html body #pkRoot.pv-easy #pvOut .pv-fundbox,html body #pkRoot.pv-easy #pvOut .pv-tbd,html body #pkRoot.pv-easy #pvOut .pv-perw,
+html body #pkRoot.pv-easy #pvOut .pv-gr,html body #pkRoot.pv-easy #pvOut .pv-asm,html body #pkRoot.pv-easy #pvOut details.pv-more:not(.pv-keep),html body #pkRoot.pv-easy #nbSec,html body #pkRoot.pv-easy #pvOut .pv-one{display:none!important}
+@media (max-width:760px){html body #pkRoot .pv-ezn{min-width:0;width:100%}html body #pkRoot .pv-tabs{width:100%}html body #pkRoot .pv-tabs button{flex:1;padding:8px 10px}html body #pkRoot .pv-tabs button small{display:block;margin:0}}
 </style></head><body><div class="wrap gm-wide" id="pkRoot">
   <h1>자산 흐름 — 그림으로 넣기 <small style="font-size:var(--fs-b);font-weight:400;color:#777777">시안 · 예시 값 · 세액은 기존 계산기 엔진으로 계산</small></h1>
   <div id="gmMain">
@@ -3507,6 +3526,92 @@ html body #pkRoot #pvTree .pv-cap{font-size:var(--fs-b)!important}
     S.assets.push(a); S.picks = [a.id]; S.sel = a.id; S.d0 = QS.d; S.qsOff = true; draw();
     if (t !== 'cash') popAsset(a);
   }
+  /* ---------- 초보 탭 (2026-12-22 홍님 「지금 버전 = 전문가 · 입력 최소 초보용 · 탭으로 왔다갔다」) ----------
+     입력 6가지 → 같은 S 로 채움 → 같은 엔진 · 같은 draw() · 전문가 탭에서 그대로 이어서 고침 */
+  var EZK = 'ghfo.geurim.mode', EZ = null;
+  function ezMode() { try { return localStorage.getItem(EZK) === 'easy' ? 'easy' : 'pro'; } catch (e) { return 'pro'; } }
+  function ezSig() { try { return JSON.stringify([S.fam, S.assets, S.recv, S.picks, S.fund]); } catch (e) { return ''; } }
+  function ezNum(v) { v = String(v == null ? '' : v).replace(/,/g, '').trim(); return v === '' || isNaN(+v) ? null : +v; }
+  function ezRead() {
+    var F = S.fam, A = picks(), a = A[0] || null, oth = 0;
+    S.assets.forEach(function (x) { if (a && x.id === a.id) return; var r = sh(x, 'me'); if (r) oth += (valOf(x) - debtOf(x)) * r; });
+    var k1 = F.kids[0] ? 'k1' : null, fn = k1 && S.fund && S.fund[k1] && S.fund[k1].now != null ? S.fund[k1].now : '';
+    return { age: parseInt(F.meS, 10) || 60, sp: !!F.sp, k: Math.min(3, F.kids.length) || 2, corp: F.corps.length > 0,
+      t: a ? (a.t === 'off' || a.t === 'right' ? 'house' : a.t === 'list' ? 'co' : a.t) : 'bldg', v: a ? Math.round(valOf(a) * 100) / 100 : '', ap: a && a.ap != null && !a.ezAp ? a.ap : '', d: a ? Math.round(debtOf(a) * 100) / 100 || '' : '',
+      o: Math.round(Math.max(0, oth) * 100) / 100 || '', f: fn };
+  }
+  function ezChip(f, v, lab) { var on = EZ[f] === v; return '<button type="button" class="pv-chip" data-ez="' + f + '" data-ezv="' + v + '" aria-pressed="' + on + '">' + esc(lab) + '</button>'; }
+  function ezHtml() {
+    var ed = S.ezSig && S.ezSig !== ezSig(), exm = !S.ezSig && S.ex;
+    var inp = function (id, f, ph, u) { return '<label class="pv-ezi"><input id="' + id + '" data-ezf="' + f + '" inputmode="decimal" placeholder="' + ph + '" value="' + esc(EZ[f] == null ? '' : EZ[f]) + '"> ' + u + '</label>'; };
+    return '<div class="gm-h">간단 입력 <small class="pv-hs">6가지만 넣으면 결과까지 · 나머지는 기본값(공시가격 = 시가 × 69% · 취득가액 = 환산 · 자녀 소득 = 기본 가정) · 더 고치려면 「전문가」 탭</small></div>' +
+      (ed ? '<div class="pv-ezw">전문가 탭에서 고친 값으로 계산 중이에요 · 「결과 보기」를 누르면 아래 6가지로 다시 만들어요</div>' : exm ? '<div class="pv-ezw">지금 결과 = 예시 고객 값 · 아래 6가지를 넣고 「결과 보기」</div>' : '') +
+      '<div class="pv-ezg">' +
+      '<div class="pv-ezr"><span class="pv-ezn">① 증여자(본인) 나이</span>' + inp('pvEzAge', 'age', '예 62', '세') + '</div>' +
+      '<div class="pv-ezr"><span class="pv-ezn">② 배우자</span>' + ezChip('sp', true, '있음') + ezChip('sp', false, '없음') + '<small>상속공제 · 배우자는 받는 사람에서 빠져요</small></div>' +
+      '<div class="pv-ezr"><span class="pv-ezn">③ 자녀(받는 사람)</span>' + ezChip('k', 1, '1명') + ezChip('k', 2, '2명') + ezChip('k', 3, '3명') + inp('pvEzF', 'f', '모르면 0', '억 · 1명당 지금 모아 둔 돈(자금출처)') + '</div>' +
+      '<div class="pv-ezr"><span class="pv-ezn">④ 자녀법인도 비교</span>' + ezChip('corp', true, '넣기') + ezChip('corp', false, '빼기') + '<small>자녀가 주주인 법인 · 주택은 법인 비교에서 빠져요</small></div>' +
+      '<div class="pv-ezr"><span class="pv-ezn">⑤ 넘길 재산</span>' + [['house', '아파트'], ['bldg', '상가·건물'], ['land', '토지'], ['co', '비상장주식'], ['cash', '예금']].map(function (x) { return ezChip('t', x[0], x[1]); }).join('') + inp('pvEzV', 'v', '예 20', '억 시가') + (EZ.t === 'cash' ? '' : inp('pvEzA', 'ap', '모르면 비움', '억 산 값')) + (EZ.t === 'co' || EZ.t === 'cash' ? '' : inp('pvEzD', 'd', '없으면 비움', '억 대출·보증금')) + (EZ.t === 'cash' ? '' : '<small>산 값을 모르면 시가의 50% · 10년 전 취득으로 봐요(양도세용 가정)</small>') + '</div>' +
+      '<div class="pv-ezr"><span class="pv-ezn">⑥ 그 밖의 재산</span>' + inp('pvEzO', 'o', '예 15', '억 · 예금·다른 집 등 순재산 합계(상속세 계산용)') + '</div>' +
+      '</div><div class="pv-ezf"><button type="button" class="pv-nxb" id="pvEzGo">결과 보기 ▸</button><span id="pvEzMsg" class="pv-ezm" aria-live="polite"></span></div>';
+  }
+  function ezGo() {
+    var age = ezNum(EZ.age), v = ezNum(EZ.v), ap = ezNum(EZ.ap), d = ezNum(EZ.d) || 0, o = ezNum(EZ.o) || 0, fn = ezNum(EZ.f) || 0, m = $('pvEzMsg');
+    var bad = !(age >= 20 && age <= 110) ? ['pvEzAge', '① 나이를 넣어 주세요'] : !(v > 0) ? ['pvEzV', '⑤ 시가(억)를 넣어 주세요'] : d >= v ? ['pvEzD', '⑤ 대출·보증금이 시가보다 커요'] : null;
+    if (bad) { if (m) m.textContent = bad[1]; var e = $(bad[0]); if (e) e.focus(); return; }
+    var iy = S.iy, gr = S.gr, b = blank(), F = b.fam, ks = [], i;
+    F.meS = age + '세'; F.sp = !!EZ.sp; F.spS = EZ.sp ? (age - 3) + '세' : '';
+    for (i = 0; i < EZ.k; i++) { var ka = Math.max(20, age - 28 - 3 * i); F.kids.push({ s: ka + '세', inl: false, kids: [] }); ks.push('k' + (i + 1)); b.fund['k' + (i + 1)] = { now: fn }; }
+    var q = eqShare(ks); ks.forEach(function (k) { b.recv[k] = q[k]; });
+    if (EZ.corp) { F.corps.push({ id: 'kco', n: '자녀법인', own: ks.map(function (k) { return [k, q[k]]; }), est: null, hq: false }); b.recv.kco = 100; }
+    var t = EZ.t, a = { id: 'a1', t: t, own: { me: 100 } };
+    if (t === 'house') { a.sub = 'apt'; a.use = 'res'; a.name = '아파트'; a.val = v; a.loan = d; }
+    else if (t === 'co') { a.name = '비상장주식'; a.qty = 10000; a.price = Math.round(v * 1e8 / 1e4); a.ratio = null; }
+    else if (t === 'cash') { a.name = '예금'; a.val = v; }
+    else { a.name = t === 'bldg' ? '상가·건물' : '토지'; a.val = v; a.loan = d; }
+    if (t !== 'cash') { var y0 = +String(D0).slice(0, 4) || 2027; a.ad = (y0 - 10) + '.' + String(D0).slice(5, 7); a.ap = ap > 0 ? ap : Math.round(v * 50) / 100; if (!(ap > 0)) a.ezAp = true; }
+    b.assets.push(a);
+    if (o > 0) b.assets.push({ id: 'a2', t: 'cash', name: '그 밖의 재산(합계)', val: o, own: { me: 100 } });
+    b.n = 10; b.picks = ['a1']; b.sel = 'a1'; b.qsOff = true; if (iy) b.iy = iy; if (gr != null) b.gr = gr;
+    S = b; draw(); S.ezSig = ezSig();
+    var r = document.querySelector('#pvOut .pv-hero'); if (r && r.scrollIntoView) r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function ezWire() {
+    [].forEach.call(document.querySelectorAll('[data-ez]'), function (b) { b.onclick = function () { var f = b.getAttribute('data-ez'), v = b.getAttribute('data-ezv'); EZ[f] = f === 'k' ? +v : v === 'true' ? true : v === 'false' ? false : v; ezDraw(); }; });
+    [].forEach.call(document.querySelectorAll('[data-ezf]'), function (e) { e.oninput = function () { EZ[e.getAttribute('data-ezf')] = e.value.trim(); }; e.onkeydown = function (ev) { if (ev.key === 'Enter') ezGo(); }; });
+    if ($('pvEzGo')) $('pvEzGo').onclick = ezGo;
+  }
+  /* 초보 결과 : 자금출처 한 줄 + 자세히(전문가 탭) */
+  function ezOut() {
+    var o = $('pvOut'); if (!o) return; var old = $('pvEzFund'); if (old) old.parentNode.removeChild(old);
+    var hero = o.querySelector('.pv-hero'); if (!hero) return;
+    var fb = o.querySelector('.pv-fundbox'), T = function (x) { return x ? x.textContent.replace(/\s+/g, ' ').trim() : ''; }, line = '';
+    if (fb) { var nl = T(fb.querySelector('.pv-nal')), un = [].filter.call(fb.querySelectorAll('tr'), function (r) { return /미이전/.test(T(r)); })[0];
+      line = (/부족/.test(nl) ? '자금출처가 모자라 나눠서 넘기는 걸로 계산했어요' : '자금출처 안에서 한 번에 넘길 수 있어요') + (un ? ' · ' + T(un).replace(/^미이전 지분\s*/, '남는 몫 : ') : ''); }
+    var d = document.createElement('div'); d.id = 'pvEzFund'; d.className = 'pv-ezo';
+    d.innerHTML = (line ? '<span>💰 ' + esc(line) + '</span>' : '') + '<button type="button" class="pv-nxb lt" id="pvEzPro">세목 표·자금출처 자세히 → 전문가 탭</button>';
+    hero.parentNode.insertBefore(d, hero.nextSibling.nextSibling || null);
+    $('pvEzPro').onclick = function () { ezSetMode('pro'); var t = document.querySelector('#pvOut .pv-fundbox') || document.querySelector('#pvOut .pv-tbd'); if (t && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  }
+  function ezDraw() {
+    var root = $('pkRoot'), easy = ezMode() === 'easy'; if (!root) return;
+    root.classList.toggle('pv-easy', easy);
+    [].forEach.call(document.querySelectorAll('[data-ezmode]'), function (b) { var on = b.getAttribute('data-ezmode') === (easy ? 'easy' : 'pro'); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
+    var sec = $('pvEz');
+    if (!easy) { if (sec) sec.hidden = true; var f0 = $('pvEzFund'); if (f0) f0.parentNode.removeChild(f0); return; }
+    if (!sec) { sec = document.createElement('section'); sec.id = 'pvEz'; sec.className = 'gm-sec pv-ez'; sec.setAttribute('aria-label', '간단 입력'); var k = $('pvKpi'); k.parentNode.insertBefore(sec, k); }
+    sec.hidden = false; if (!EZ) EZ = ezRead();
+    sec.innerHTML = ezHtml(); ezWire(); ezOut();
+  }
+  function ezSetMode(m) { try { localStorage.setItem(EZK, m); } catch (e) {} if (m === 'easy') EZ = ezRead(); ezDraw(); }
+  (function () {
+    var main = $('gmMain'); if (!main || $('pvTabs')) return;
+    var t = document.createElement('div'); t.id = 'pvTabs'; t.className = 'pv-tabs'; t.setAttribute('role', 'tablist'); t.setAttribute('aria-label', '화면');
+    t.innerHTML = '<button type="button" role="tab" data-ezmode="easy">초보 <small>6가지만 입력</small></button><button type="button" role="tab" data-ezmode="pro">전문가 <small>모든 입력·세목 표</small></button>';
+    main.insertBefore(t, main.firstChild);
+    [].forEach.call(t.querySelectorAll('[data-ezmode]'), function (b) { b.onclick = function () { ezSetMode(b.getAttribute('data-ezmode')); }; b.onkeydown = function (e) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); var n = b.getAttribute('data-ezmode') === 'easy' ? 'pro' : 'easy'; ezSetMode(n); var nb = t.querySelector('[data-ezmode="' + n + '"]'); if (nb) nb.focus(); } }; });
+  })();
+  var draw0 = draw; draw = function () { draw0(); try { ezDraw(); } catch (e) {} };
   /* 산출 근거 : 세목 칸 숫자 누르기 → 상증세 엔진 산출 줄(과세가액 − 공제 = 과세표준 × 세율 − 누진공제 = 산출세액 − 신고세액공제) 또는 계산 줄 */
   var EVW = {}, EVN = 0;
   function evK(n) { n = String(n); if (/상속세/.test(n)) return 'inh'; if (/주주 증여세/.test(n)) return 'cgift'; if (/가산금/.test(n)) return 'yint'; if (/^증여세/.test(n)) return 'gift'; if (/^취득세/.test(n)) return 'acq'; if (/양도소득세/.test(n)) return 'cgt'; if (/증권거래세/.test(n)) return 'stx'; if (/^법인세/.test(n)) return 'ctax'; if (/소득세·보유세|종합소득세|재산세|종부세|건강보험료|받는 쪽/.test(n)) return 'hold'; return null; }
