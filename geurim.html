@@ -2707,8 +2707,8 @@ html body #pkRoot .pv-mx tr.pv-pr:hover th,html body #pkRoot .pv-mx tr.pv-pr:hov
     pop('재산 입력', h, function () { [].forEach.call(document.querySelectorAll('[data-nt]'), function (b) { b.onclick = function () { var t = b.getAttribute('data-nt'); popAsset({ id: 'a' + (++S.n), t: t, sub: 'apt', use: 'res', name: TN[t] + ' ' + (S.assets.filter(function (x) { return x.t === t; }).length + 1), own: (function () { var o = {}; o[NEWOWN || 'me'] = 100; NEWOWN = null; return o; })(), isNew: true }); }; }); });
   }
   function fld(id, lab, v, ph, unit, help) { return '<div class="pv-f"><label for="' + id + '">' + lab + '</label>' + inp(id, v == null ? '' : v, ph, unit) + (help ? '<small>' + help + '</small>' : '') + '</div>'; }
-  /* ---------- 공시가격 찾기(브이월드 · 공개 계산기 gsgJs와 같은 키·방식) · 2026-12-20 시험 주소 ?gsg=1 에서만 보임 ---------- */
-  var GSG = /[?&]gsg=1(&|$)/.test(location.search), GSGK = '66360EF1-780E-4AB9-A5AA-A119D3364B46', gsgSeq = 0;
+  /* ---------- 공시가격 찾기(브이월드 · 공개 계산기 gsgJs와 같은 키·방식) · 2026-12-21 홍님 PC 실조회 확인 → 기본 화면 ---------- */
+  var GSG = true, GSGK = '66360EF1-780E-4AB9-A5AA-A119D3364B46', gsgSeq = 0;
   function gsgJsonp(url) {
     return new Promise(function (ok, no) {
       var cb = '__gmg' + (++gsgSeq) + '_' + Date.now(), sc = document.createElement('script'), done = false;
