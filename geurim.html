@@ -2707,6 +2707,98 @@ html body #pkRoot .pv-mx tr.pv-pr:hover th,html body #pkRoot .pv-mx tr.pv-pr:hov
     pop('재산 입력', h, function () { [].forEach.call(document.querySelectorAll('[data-nt]'), function (b) { b.onclick = function () { var t = b.getAttribute('data-nt'); popAsset({ id: 'a' + (++S.n), t: t, sub: 'apt', use: 'res', name: TN[t] + ' ' + (S.assets.filter(function (x) { return x.t === t; }).length + 1), own: (function () { var o = {}; o[NEWOWN || 'me'] = 100; NEWOWN = null; return o; })(), isNew: true }); }; }); });
   }
   function fld(id, lab, v, ph, unit, help) { return '<div class="pv-f"><label for="' + id + '">' + lab + '</label>' + inp(id, v == null ? '' : v, ph, unit) + (help ? '<small>' + help + '</small>' : '') + '</div>'; }
+  /* ---------- 공시가격 찾기(브이월드 · 공개 계산기 gsgJs와 같은 키·방식) · 2026-12-20 시험 주소 ?gsg=1 에서만 보임 ---------- */
+  var GSG = /[?&]gsg=1(&|$)/.test(location.search), GSGK = '66360EF1-780E-4AB9-A5AA-A119D3364B46', gsgSeq = 0;
+  function gsgJsonp(url) {
+    return new Promise(function (ok, no) {
+      var cb = '__gmg' + (++gsgSeq) + '_' + Date.now(), sc = document.createElement('script'), done = false;
+      var end = function () { done = true; try { delete window[cb]; } catch (e) { window[cb] = undefined; } if (sc.parentNode) sc.parentNode.removeChild(sc); };
+      window[cb] = function (d) { if (done) return; end(); ok(d); };
+      sc.onerror = function () { if (done) return; end(); no(new Error('연결 실패')); };
+      setTimeout(function () { if (done) return; end(); no(new Error('응답 없음(15초)')); }, 15000);
+      sc.referrerPolicy = 'origin';
+      sc.src = url + '&callback=' + cb + '&key=' + GSGK + (/\.github\.io$/.test(location.hostname) ? '&domain=' + encodeURIComponent(location.origin) : '');
+      document.head.appendChild(sc);
+    });
+  }
+  function gsgQs(o) { return Object.keys(o).map(function (k) { return k + '=' + encodeURIComponent(o[k]); }).join('&'); }
+  function gsgSearch(q) {
+    var one = function (cat) { return gsgJsonp('https://api.vworld.kr/req/search?' + gsgQs({ service: 'search', request: 'search', version: '2.0', size: 5, page: 1, query: q, type: 'address', category: cat, format: 'json', errorformat: 'json' }))
+      .then(function (d) { var r = (d && d.response) || {}; if (r.status === 'ERROR') throw new Error((r.error && r.error.text) || '검색 오류'); return ((r.result || {}).items) || []; }); };
+    var jb = /(동|리|가)\s*(산\s*)?\d+(-\d+)?\s*$/.test(q) && !/(로|길)\s*\d+(-\d+)?\s*$/.test(q);
+    return one(jb ? 'parcel' : 'road').then(function (L) { return L.length ? L : one(jb ? 'road' : 'parcel'); });
+  }
+  function gsgNed(ep, p) {
+    return gsgJsonp('https://api.vworld.kr/ned/data/' + ep + '?' + gsgQs(Object.assign({ format: 'json', numOfRows: 50, pageNo: 1 }, p))).then(function (d) {
+      var b = d ? d[Object.keys(d)[0]] : null; if (!b) return { rows: [], n: 0 };
+      if (b.resultCode && b.resultCode !== 'INFO-000' && !b.field) { if (/NOT_FOUND|INFO-200/.test(b.resultCode)) return { rows: [], n: 0 }; throw new Error(b.resultMsg || b.resultCode); }
+      return { rows: b.field || [], n: +b.totalCount || (b.field || []).length };
+    });
+  }
+  function gsgLatest(rows) { return rows.slice().sort(function (x, y) { return String(y.lastUpdtDt || '').localeCompare(String(x.lastUpdtDt || '')); })[0]; }
+  /* 공시 기준일: 개별공시지가 5.31 · 주택가격 4.30 — 그 전이면 전년도 값 */
+  function gsgYear(land) { var t = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), y = +t.slice(0, 4); return t.slice(5) < (land ? '05-31' : '04-30') ? y - 1 : y; }
+  function gsgKind(a) { if (a.t === 'land') return 'land'; if (a.t === 'bldg') return 'bldg'; if (a.t === 'off') return 'off'; if (a.t === 'right') return 'right';
+    var e = document.querySelector('input[name="fSub"]:checked'), sub = e ? e.value : a.sub; return sub === 'apt' ? 'apt' : 'house'; }
+  function gsgEok(v) { return Math.floor(v / 1e4) / 1e4; }   /* 원 → 억원(만원 아래 버림) */
+  function gsgHtml(a) {
+    if (!GSG || a.t === 'right') return '';
+    if (!document.getElementById('gmGsgCss')) { var st = document.createElement('style'); st.id = 'gmGsgCss';
+      st.textContent = '#pkRoot .gm-gsg{margin:-4px 0 12px}#pkRoot .gm-gsg .gm-gsg-p{margin-top:8px;padding:10px;border:1px solid #D9D9D9;border-radius:6px;background:#FAFAFA}#pkRoot .gm-gsg .gm-gsg-r{display:flex;gap:6px;margin:0 0 6px}#pkRoot .gm-gsg input{font:inherit;font-size:15px;padding:7px 9px;border:1px solid #BDBDBD;border-radius:4px;min-width:0;flex:1}#pkRoot .gm-gsg input.dh{flex:0 0 72px}#pkRoot .gm-gsg button.go{font:inherit;font-size:14px;font-weight:700;color:#fff;background:#343434;border:0;border-radius:4px;padding:7px 12px;cursor:pointer;white-space:nowrap}#pkRoot .gm-gsg .gm-gsg-o>div{margin:6px 0 0;font-size:14px;line-height:1.5}#pkRoot .gm-gsg .gm-gsg-o .e{color:#B3261E}#pkRoot .gm-gsg .gm-gsg-o .n{color:#6B6B6B}#pkRoot .gm-gsg .gm-gsg-o .v{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid #E5E5E5}#pkRoot .gm-gsg .gm-gsg-o .v b{white-space:nowrap}#pkRoot .gm-gsg .gm-gsg-o button.pick,#pkRoot .gm-gsg .gm-gsg-o button.put{font:inherit;font-size:13px;font-weight:700;color:#343434;background:#fff;border:1px solid #343434;border-radius:4px;padding:4px 8px;cursor:pointer;white-space:nowrap;text-align:left}#pkRoot .gm-gsg .gm-gsg-o button.pick{display:block;width:100%;margin:4px 0 0;font-weight:500}#pkRoot .gm-gsg button.pv-oadd{font-size:13px;font-weight:700;color:#343434;background:#FFFFFF;border:1px dashed #343434;border-radius:4px;padding:5px 9px}';
+      document.head.appendChild(st); }
+    return '<div class="gm-gsg"><button type="button" class="pv-oadd" id="fGsg">주소로 공시가격 찾기</button><div class="gm-gsg-p" id="fGsgP" hidden>' +
+      '<div class="gm-gsg-r"><input id="fGsgA" type="text" enterkeyhint="search" placeholder="도로명 또는 지번 주소"><button type="button" class="go" id="fGsgGo">찾기</button></div>' +
+      '<div class="gm-gsg-r" id="fGsgDH"><input class="dh" id="fGsgD" type="text" inputmode="numeric" placeholder="동"><input class="dh" id="fGsgH" type="text" inputmode="numeric" placeholder="호"></div>' +
+      '<div class="gm-gsg-o" id="fGsgO"></div></div></div>';
+  }
+  function gsgWire(a) {
+    var b = $('fGsg'); if (!b) return; var P = $('fGsgP'), O = $('fGsgO'), out = function (h) { O.innerHTML = h; };
+    var dh = function () { $('fGsgDH').hidden = gsgKind(a) !== 'apt'; }; dh();
+    [].forEach.call(document.querySelectorAll('input[name="fSub"]'), function (r) { r.addEventListener('change', dh); });
+    b.onclick = function () { P.hidden = !P.hidden; if (!P.hidden) { dh(); $('fGsgA').focus(); } };
+    var look = function (it) {
+      var k = gsgKind(a), pnu = it.id, d = $('fGsgD').value.trim().replace(/동$/, ''), h = $('fGsgH').value.trim().replace(/호$/, '');
+      var tag = esc((it.address && (it.address.road || it.address.parcel)) || '');
+      if (k === 'off') { out('<div class="n">' + tag + '</div><div class="e">오피스텔 기준시가 = 국세청 고시 · 브이월드 제공 안 함 → 직접 입력</div>'); return; }
+      if (k === 'apt' && !h) { out('<div class="n">' + tag + '</div><div class="e">공동주택가격 = 동·호 필요 → 동·호 넣고 다시 찾기</div>'); return; }
+      out('<div class="n">찾는 중…</div>');
+      var one = function (y) {
+        if (k === 'apt') return gsgNed('getApartHousingPriceAttr', Object.assign({ pnu: pnu, stdrYear: y, numOfRows: 20, hoNm: h }, d ? { dongNm: d } : {})).then(function (A) {
+          var ds = {}; A.rows.forEach(function (r) { var q = r.dongNm + '|' + r.hoNm; if (!ds[q] || String(r.lastUpdtDt) > String(ds[q].lastUpdtDt)) ds[q] = r; });
+          return Object.keys(ds).map(function (q) { var r = ds[q]; return { v: +r.pblntfPc, t: y + '년 공동주택가격 · ' + esc(r.aphusNm || '') + ' ' + (r.dongNm ? esc(r.dongNm) + '동 ' : '') + esc(r.hoNm) + '호' + (r.prvuseAr ? ' · 전용 ' + r.prvuseAr + '㎡' : '') }; }); });
+        if (k === 'house') return gsgNed('getIndvdHousingPriceAttr', { pnu: pnu, stdrYear: y }).then(function (H) {
+          var hs = {}; H.rows.forEach(function (r) { var q = (r.bildRegstrEsntlNo || '') + '|' + (r.dongCode || ''); if (!hs[q] || String(r.lastUpdtDt) > String(hs[q].lastUpdtDt)) hs[q] = r; });
+          var K = Object.keys(hs); return K.map(function (q, i) { var r = hs[q]; return { v: +r.housePc, t: y + '년 개별주택가격(토지 + 건물)' + (K.length > 1 ? ' · ' + (i + 1) + '번째 주택 · 연면적 ' + r.buldAllTotAr + '㎡' : '') }; }); });
+        return Promise.all([gsgNed('getIndvdLandPriceAttr', { pnu: pnu, stdrYear: y }), gsgNed('getLandCharacteristics', { pnu: pnu, stdrYear: y }).catch(function () { return null; })]).then(function (R) {
+          if (!R[0].rows.length) return [];
+          var lr = gsgLatest(R[0].rows), up = +lr.pblntfPclnd, ar = R[1] && R[1].rows.length ? +gsgLatest(R[1].rows).lndpclAr : 0;
+          if (!(ar > 0)) return [{ v: 0, t: y + '년 개별공시지가 ' + up.toLocaleString('ko-KR') + '원/㎡ · 면적 미확인 → 개별공시지가 × 면적 직접 입력' }];
+          return [{ v: Math.floor(up * ar), t: y + '년 개별공시지가 ' + up.toLocaleString('ko-KR') + '원/㎡ × 면적 ' + ar.toLocaleString('ko-KR') + '㎡' + (lr.pblntfDe ? ' · 공시일 ' + esc(lr.pblntfDe) : '') + (k === 'bldg' ? ' · 토지분만(건물 기준시가 = 국세청 고시, 직접 가산)' : '') }];
+        });
+      };
+      var y0 = gsgYear(k === 'land' || k === 'bldg');
+      one(y0).then(function (V) { return V.length ? V : one(y0 - 1); }).then(function (V) {
+        if (!V.length) { out('<div class="n">' + tag + '</div><div class="e">' + (k === 'apt' ? '해당 동·호 공동주택가격 없음 → 동·호 번호 확인(예 101, 1203)' : k === 'house' ? '개별주택가격 없음 → 공동주택이면 주택 종류 「아파트」 선택' : '개별공시지가 없음') + '</div>'); return; }
+        out('<div class="n">' + tag + '</div>' + V.map(function (x, i) { return '<div class="v"><span>' + x.t + (x.v ? '<br><b>' + gsgEok(x.v) + '억원</b>' : '') + '</span>' + (x.v ? '<button type="button" class="put" data-gsgv="' + i + '">이 값 넣기</button>' : '') + '</div>'; }).join('') +
+          '<div class="n">물건 전체 가액 · 지분율은 「명의·지분」에서 따로 반영</div>');
+        [].forEach.call(O.querySelectorAll('[data-gsgv]'), function (e) { e.onclick = function () { var f = $('fPub'); f.value = gsgEok(V[+e.getAttribute('data-gsgv')].v); f.dispatchEvent(new Event('input', { bubbles: true })); P.hidden = true; }; });
+      }).catch(function (e) { out('<div class="e">불러오기 실패 — ' + esc(e.message) + ' · 잠시 뒤 다시 찾기</div>'); });
+    };
+    var go = function () {
+      var q = $('fGsgA').value.trim(), m = q.match(/\s(\d+)\s*동\s*(\d+)\s*호\s*$/) || q.match(/\s(\d+)\s*호\s*$/);
+      if (m) { if (m.length === 3) { $('fGsgD').value = $('fGsgD').value || m[1]; $('fGsgH').value = $('fGsgH').value || m[2]; } else $('fGsgH').value = $('fGsgH').value || m[1]; q = q.slice(0, m.index).trim(); $('fGsgA').value = q; }
+      if (!q) { out('<div class="e">주소 입력 필요</div>'); return; }
+      out('<div class="n">찾는 중…</div>');
+      gsgSearch(q).then(function (L) {
+        if (!L.length) { out('<div class="e">주소 검색 결과 없음 → 도로명(예 ○○로 12) 또는 지번(예 ○○동 123-4)으로 입력</div>'); return; }
+        if (L.length === 1) { look(L[0]); return; }
+        out('<div class="n">해당 필지 선택</div>' + L.map(function (x, i) { return '<button type="button" class="pick" data-gsgi="' + i + '">' + esc(x.address.road || '') + (x.address.parcel ? ' · ' + esc(x.address.parcel) : '') + (x.address.bldnm ? ' (' + esc(x.address.bldnm) + ')' : '') + '</button>'; }).join(''));
+        [].forEach.call(O.querySelectorAll('[data-gsgi]'), function (e) { e.onclick = function () { look(L[+e.getAttribute('data-gsgi')]); }; });
+      }).catch(function (e) { out('<div class="e">불러오기 실패 — ' + esc(e.message) + ' · 잠시 뒤 다시 찾기</div>'); });
+    };
+    $('fGsgGo').onclick = go;
+    $('fGsgA').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } };
+  }
   function popAsset(a) {
     var re = isRE(a.t), st = isStock(a.t), o = ownOf(a), h = '<div class="pv-form">';
     h += fld('fN', '이름', a.name, '', '');
@@ -2718,7 +2810,7 @@ html body #pkRoot .pv-mx tr.pv-pr:hover th,html body #pkRoot .pv-mx tr.pv-pr:hov
         fld('fBr', '사업용자산 비율', bz.ratio, '80 (가정)', '%', '사업무관자산(비율 밖)은 특례·공제 대상에서 뺌 — 그 몫은 일반 증여·일반 상속') +
         '<div class="pv-f"><label><input type="checkbox" id="fBi"' + (bz.inh ? ' checked' : '') + '> 가업상속공제 적용 가능</label><small>기본 꺼짐 = 가업상속공제 적용 안 함 — 「증여특례 후 가업상속공제」「증여특례 미사용 → 상속 때 가업상속공제」는 참고 값만(순위 제외), 다른 길 상속세 = 가업상속공제 0 · 켜면 순위에 넣음(업종·심사위원회·상속인 종사·사후관리 요건 충족 때)</small></div>'; } }
     else h += fld('fV', re ? '시가' : '금액', a.val, '10', '억원', re ? '매매사례가액·감정가액 등 · 모르면 추정치' : '');
-    if (re) h += fld('fPub', a.t === 'land' || a.t === 'bldg' ? '기준시가(개별공시지가 + 건물 기준시가)' : '공시가격', a.pub, '모르면 비움', '억원', '모르면 시가 × 69%로 추정');
+    if (re) h += fld('fPub', a.t === 'land' || a.t === 'bldg' ? '기준시가(개별공시지가 + 건물 기준시가)' : '공시가격', a.pub, '모르면 비움', '억원', '모르면 시가 × 69%로 추정') + (GSG ? gsgHtml(a) : '');
     if (re || st) { h += fld('fAd', '취득일', a.ad, '2015.03', '', '연.월') + fld('fAp', '취득가액(실지거래가액)', a.ap, '모르면 비움', '억원') + (re ? fld('fCv', '환산취득가액(취득가액을 모를 때)', a.conv, '', '억원', '양도가액 × 취득 당시 기준시가 ÷ 양도 당시 기준시가') : ''); }
     if (a.t === 'house' || a.t === 'off' || a.t === 'right') h += '<label class="gm-li" style="display:flex;align-items:center;gap:8px;margin:6px 0"><input type="checkbox" id="fAdj"' + (a.adj ? ' checked' : '') + ' style="width:18px;height:18px;accent-color:#343434"> 조정대상지역 안 · 다주택·증여 취득세 중과 판정용(지방세법 §13의2)</label>';
     if (re) h += '<label class="gm-li" style="display:flex;align-items:center;gap:8px;margin:6px 0"><input type="checkbox" id="fOvc"' + (a.ovc ? ' checked' : '') + ' style="width:18px;height:18px;accent-color:#343434"> 수도권 과밀억제권역 안(서울 등 · 산업단지 제외) · 자녀법인 취득세 중과 판정용</label>';
@@ -2742,6 +2834,7 @@ html body #pkRoot .pv-mx tr.pv-pr:hover th,html body #pkRoot .pv-mx tr.pv-pr:hov
       };
       var ok = $('pvOk').onclick; $('pvOk').onclick = function () { ok(); close(); };
       $('fOwn').onclick = function () { ok(); popOwn(a); };
+      if (GSG) gsgWire(a);
     });
   }
 
