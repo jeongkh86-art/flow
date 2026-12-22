@@ -2313,7 +2313,7 @@ html body #pkRoot details.pv-sch{width:100%;flex:1 1 100%;box-sizing:border-box}
       h += '<line x1="' + LW + '" y1="' + yb + '" x2="' + (LW + PW) + '" y2="' + yb + '" class="ax"/>';
       for (var y = Y0; y <= Y1; y++) { var r = by[y]; if (!r) continue; var x = LW + (y - Y0) * cw, pay = r.up + r.ins, av = Math.max(0, r.bal + pay), ah = Math.min(av, dom) / dom * BH, ph = Math.min(pay, dom) / dom * BH, bad = r.bal < -0.5;
         var tip = y + '년 · 낼 돈 ' + W(pay) + ' · 쓸 수 있는 자금 ' + W(av) + ' · 남는 자금 ' + W(r.bal);
-        h += '<g><title>' + esc(tip) + '</title><rect x="' + (x + 1) + '" y="' + (yb - ah) + '" width="' + Math.max(1, cw - 2) + '" height="' + ah + '" class="av"/>' + (av > dom ? '<text x="' + (x + cw / 2) + '" y="' + (yb - BH - 2) + '" class="up">▲</text>' : '');
+        h += '<g><title>' + esc(tip) + '</title><rect x="' + (x + 1) + '" y="' + (yb - ah) + '" width="' + Math.max(1, cw - 2) + '" height="' + ah + '" class="av"/>' + (av > dom && pay < 0.5 ? '<text x="' + (x + cw / 2) + '" y="' + (yb - BH - 2) + '" class="up">▲</text>' : '');
         if (pay > 0.5) { var bw = Math.max(3, cw * 0.56), bx = x + (cw - bw) / 2, lab = r.up > 0.5 ? (r.rnd ? r.rnd + '차 신고' : '신고') : (r.il && r.il.length ? r.il.map(function (z) { return (rows1 ? '' : z.r + '차 ') + z.k + '/' + z.of; }).join(',') : '');
           h += '<rect x="' + bx + '" y="' + (yb - ph) + '" width="' + bw + '" height="' + Math.max(1, ph) + '" class="' + (bad ? 'bad' : r.up > 0.5 ? 'up1' : 'ins') + '"/>';
           if (r.up > 0.5 || cw >= 26) h += '<text x="' + (x + cw / 2) + '" y="' + (yb - Math.max(ph, ah) - 4) + '" class="lb' + (bad ? ' r' : '') + '">' + esc(lab) + '</text>';
