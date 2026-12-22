@@ -1527,7 +1527,7 @@ html body #pkRoot .pv-svl{display:block;color:#555}
         sibs: [],
         kids: [{ s: '38세', inl: true, kids: [{ s: '10세 · 미성년' }, { s: '7세 · 미성년' }] }, { s: '35세', inl: true, kids: [{ s: '6세 · 미성년' }, { s: '3세 · 미성년' }] }],
         corps: [{ id: 'kco', n: '자녀법인', own: [['k1', 50], ['k2', 50]], est: null, hq: true }] },
-      names: { k1i: '사위', k2i: '며느리' },
+      names: {},   /* 자녀 배우자 = 「자녀 1의 배우자」(2026-12-22 홍님 「며느리 사위로 적지말고 자녀1의 배우자로」) */
       inc: { me: { wage: 12000, fin: 2500 }, fa: { pen: 2400 }, k1: { wage: 7200 }, k2: { wage: 6000 }, k1i: { wage: 6500 }, k2i: { wage: 4800 } },
       spend: { pct: 50, amt: null },
       assets: [
@@ -1554,11 +1554,11 @@ html body #pkRoot .pv-svl{display:block;color:#555}
     L.push({ id: 'me', n: '본인', s: F.meS, g: 1 });
     if (F.sp) L.push({ id: 'sp', n: '배우자', s: F.spS, g: 1, spOf: 'me' });
     /* 형제자매(본인 형제) — 부모가 증여자이면 공동상속인(자녀)으로 셈 */
-    (F.sibs || []).forEach(function (b, i) { var bid = 'b' + (i + 1); L.push({ id: bid, n: '형제자매 ' + (i + 1), s: b.s, g: 1, sib: i }); if (b.inl) L.push({ id: bid + 'i', n: '형제자매 ' + (i + 1) + ' 배우자', s: '', g: 1, spOf: bid, sinl: i }); (b.kids || []).forEach(function (g, j) { L.push({ id: bid + 'g' + (j + 1), n: '조카 ' + (i + 1) + '-' + (j + 1), s: g.s, g: 2, sk: i, sj: j }); }); });
+    (F.sibs || []).forEach(function (b, i) { var bid = 'b' + (i + 1); L.push({ id: bid, n: '형제자매 ' + (i + 1), s: b.s, g: 1, sib: i }); if (b.inl) L.push({ id: bid + 'i', n: '형제자매 ' + (i + 1) + '의 배우자', s: '', g: 1, spOf: bid, sinl: i }); (b.kids || []).forEach(function (g, j) { L.push({ id: bid + 'g' + (j + 1), n: '조카 ' + (i + 1) + '-' + (j + 1), s: g.s, g: 2, sk: i, sj: j }); }); });
     F.kids.forEach(function (k, i) {
       var id = 'k' + (i + 1);
       L.push({ id: id, n: '자녀 ' + (i + 1), s: k.s, g: 2, kid: i });
-      if (k.inl) L.push({ id: id + 'i', n: '자녀 ' + (i + 1) + ' 배우자', s: '', g: 2, spOf: id, inl: i });
+      if (k.inl) L.push({ id: id + 'i', n: '자녀 ' + (i + 1) + '의 배우자', s: '', g: 2, spOf: id, inl: i });
       k.kids.forEach(function (g, j) { L.push({ id: id + 'g' + (j + 1), n: '손자녀 ' + (i + 1) + '-' + (j + 1), s: g.s, g: 3, gr: i, gj: j }); });
     });
     F.corps.forEach(function (c) { L.push({ id: c.id, n: c.n, corp: true, own: c.own }); });
@@ -2591,7 +2591,7 @@ html body #pkRoot .pv-svl{display:block;color:#555}
     h += '<div class="pv-who3">수증자 ' + ks.map(function (x) { return esc(x.p.n) + ' ' + Math.round(x.s * 100) + '%'; }).join(' · ') + (c ? ' · ' + esc(c.n) : '') + ' │ 이전일 <input type="date" id="pvD0" class="pv-d0" value="' + D0 + '" min="2026-01-01" max="2060-12-31" aria-label="첫 이전일(증여일)"> │ 저가양도 대가 <button type="button" class="pv-lowb" id="pvLow">' + (S.low || 70) + '%</button> │ 상속개시 <span class="pv-iyb">' + [5, 10, 20, 30].map(function (n) { return '<button type="button" data-iy="' + n + '" aria-pressed="' + (GY === n) + '">' + n + '년</button>'; }).join('') + '</span> 뒤 <span class="pv-iyn' + (GY < 10 ? '' : ' ok') + '">' + (GY < 5 ? '사전증여 전부 합산' : GY < 10 ? '자녀·배우자분만 합산' : '사전증여 합산 제외') + '</span></div>' + lowGuide(A);
     S.open = S.open || {};
     A.filter(function (x) { return x.t === 'co' && myR(x); }).forEach(function (x) { var L = bizAsm(x); if (L.length) h += '<div class="gm-hint">' + esc(x.name) + ' 가정 : ' + L.join(' · ') + ' — 주식 칸에서 고침 · 가업 길 3개(증여특례 → 자녀, 증여특례 후 가업상속공제, 증여특례 미사용 → 상속 때 가업상속공제)에 씀</div>'; });
-    var foot = '<details class="pv-more"><summary>계산 가정</summary><div class="gm-hint">이전일 ' + D0.replace(/-/g, '.') + ' · 상속개시 = 증여일부터 ' + GY + '년 + 1일 뒤 · 사전증여 합산 = 상속인 10년·그 밖(손자녀·사위·며느리·법인) 5년 안이면 증여 당시 가액을 더하고 낸 증여세 공제(법인 지분 법인세는 공제 안 함) · 부동산·주식 시가 연 ' + GR * 100 + '% 상승, 현금 그대로 · 연간 순저축액 = 세후 소득 − 생활비·지출(' + esc(spendTxt()) + ') · 소득·월세는 지금 수준 · 세금 단순 합산(현재가치 할인 없음) · 상속공제 = 일괄공제 5억 · 배우자상속공제(법정상속분) · 금융재산상속공제(동거주택 상속공제는 넣지 않음) · 취득세 중과·감면은 기본 조건 · 법인 = 설립 5년 지난 과밀억제권역 밖, 임대업 주업 소규모 법인 19% · 묶음은 수증자마다 증여세 한 번에 합산 · 같은 해 양도 여러 건 = 양도소득금액 합산(기본공제 한 번, §104⑤ 큰 쪽)</div></details></section>';
+    var foot = '<details class="pv-more"><summary>계산 가정</summary><div class="gm-hint">이전일 ' + D0.replace(/-/g, '.') + ' · 상속개시 = 증여일부터 ' + GY + '년 + 1일 뒤 · 사전증여 합산 = 상속인 10년·그 밖(손자녀·자녀의 배우자·법인) 5년 안이면 증여 당시 가액을 더하고 낸 증여세 공제(법인 지분 법인세는 공제 안 함) · 부동산·주식 시가 연 ' + GR * 100 + '% 상승, 현금 그대로 · 연간 순저축액 = 세후 소득 − 생활비·지출(' + esc(spendTxt()) + ') · 소득·월세는 지금 수준 · 세금 단순 합산(현재가치 할인 없음) · 상속공제 = 일괄공제 5억 · 배우자상속공제(법정상속분) · 금융재산상속공제(동거주택 상속공제는 넣지 않음) · 취득세 중과·감면은 기본 조건 · 법인 = 설립 5년 지난 과밀억제권역 밖, 임대업 주업 소규모 법인 19% · 묶음은 수증자마다 증여세 한 번에 합산 · 같은 해 양도 여러 건 = 양도소득금액 합산(기본공제 한 번, §104⑤ 큰 쪽)</div></details></section>';
     if (A.length === 1) {
       var a = A[0];
       if (!myR(a)) { el.innerHTML = h + '<div class="gm-hint">' + esc(gnm()) + ' 지분 없는 재산 — 증여자(명의자) 미지정 · ① 가족 상단 명의자에서 증여자 선택 ' + nxBtn('gv') + '</div></section>'; return; }
@@ -3103,7 +3103,7 @@ html body #pkRoot .pv-svl{display:block;color:#555}
     function loadJs(u) { return new Promise(function (ok, no) { var x = document.createElement('script'); x.src = u; x.onload = ok; x.onerror = function () { no(new Error(u + ' 못 읽음')); }; document.head.appendChild(x); }); }
     function go(kind) {
       if (busy) return; busy = true; var t0 = Date.now(), lab = { pdf: 'PDF', pptx: 'PPT', xlsx: '엑셀' }[kind]; msg.textContent = lab + ' 만드는 중…';
-      (window.GMRP ? Promise.resolve() : loadJs('geurim-report.js?v=1')).then(function () { return window.GMRP.make(kind, { apx: !!(ap && ap.checked) }); })
+      (window.GMRP ? Promise.resolve() : loadJs('geurim-report.js?v=2')).then(function () { return window.GMRP.make(kind, { apx: !!(ap && ap.checked) }); })
         .then(function (o) { window.GMRP.save(o); msg.textContent = lab + ' 받음 — ' + o.name + ' (' + Math.round((Date.now() - t0) / 100) / 10 + '초)' + (o.info && o.info.over && o.info.over.length ? ' · ⚠ ' + o.info.over.join(', ') + '쪽 넘침' : ''); },
           function (e) { msg.textContent = lab + ' 못 만듦 : ' + (e && e.message || e); }).then(function () { busy = false; });
     }
@@ -3670,7 +3670,7 @@ html body #pkRoot .pv-svl{display:block;color:#555}
     if (bad) { if (m) m.textContent = bad[1]; var e = $(bad[0]); if (e) e.focus(); return; }
     var gr = S.gr, b = blank(), F = b.fam, ks = [], gs = [], i, rate = EZ.rs === 'etc' ? 0.03 : 0.025, k = Math.max(1, Math.min(4, +EZ.k || 1));
     F.meS = age + '세'; F.sp = !!EZ.sp; F.spS = EZ.sp ? (age - 3) + '세' : '';
-    for (i = 0; i < k; i++) { F.kids.push({ s: Math.max(20, age - 28 - 3 * i) + '세', inl: false, kids: [] }); ks.push('k' + (i + 1)); }
+    for (i = 0; i < k; i++) { F.kids.push({ s: Math.max(20, age - 28 - 3 * i) + '세', inl: true, kids: [] });   /* 자녀마다 배우자 있음으로 봄(2026-12-22 홍님) · 수증자 아님 */ ks.push('k' + (i + 1)); }
     for (i = 0; i < g; i++) { var ki = i % k, kk = F.kids[ki], j = kk.kids.length; kk.kids.push({ s: Math.max(0, parseInt(kk.s, 10) - 30 - 3 * j) + '세' }); gs.push('k' + (ki + 1) + 'g' + (j + 1)); }
     var rc = ks.concat(EZ.gr ? gs : []), q = eqShare(rc), fn = N(EZ.fn), fy = N(EZ.fy), rentY = hasR && EZ.rT ? rv * 1e4 * rate : 0; /* 만원 */
     rc.forEach(function (id) { b.recv[id] = q[id]; b.fund[id] = { now: fn != null ? fn : 2, yr: Math.round((fy != null ? fy : 5000) + rentY * q[id] / 100 * 0.5) }; });
