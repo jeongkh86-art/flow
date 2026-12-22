@@ -668,6 +668,7 @@ body #qfxBar button{border-color:var(--pd-acc)!important;color:var(--pd-acc)!imp
 #pkRoot .pv-mt .pv-go{white-space:nowrap}
 .pv-on{display:inline-block;margin:0 6px 3px 0;padding:1px 6px;border-radius:4px;background:#F4F4F4;color:#2C2C2C;font-size:var(--fs-s);white-space:nowrap}
 .pv-on b{color:#343434}
+#pkRoot .pv-hl{display:flex;flex-direction:column;gap:6px;margin:2px 0 6px}#pkRoot .pv-hr{display:flex;align-items:center;gap:6px}#pkRoot .pv-hr select{font:inherit;font-size:var(--fs-b);padding:6px 8px;border:1px solid #D9D9D9;border-radius:4px;background:#FFF;min-width:110px}#pkRoot .pv-hr input{flex:1 1 auto;min-width:0;font:inherit;font-size:var(--fs-b);padding:6px 8px;border:1px solid #D9D9D9;border-radius:4px;text-align:right}#pkRoot .pv-hr input.pv-bad{border-color:#B3261E}#pkRoot .pv-hx{font:inherit;font-size:16px;line-height:1;border:0;background:none;color:#8A8A8A;cursor:pointer;padding:4px 6px}#pkRoot .pv-hx:hover{color:#B3261E}#pkRoot .pv-hro{margin-top:8px;padding:6px 8px;background:#F4F4F4;border-radius:4px;justify-content:space-between;font-size:var(--fs-s)}#pkRoot details.pv-lowd{margin:-4px 0 12px}#pkRoot details.pv-lowd>summary{cursor:pointer;font-size:var(--fs-s);font-weight:700;color:#343434}#pkRoot details.pv-lowd>summary small{font-weight:400;color:#6B6B6B}#pkRoot details.pv-lowd .pv-lowg{margin:6px 0 0}
 #pkRoot .pv-mt .pv-oadd,.pv-oadd{font:inherit;font-size:var(--fs-s);font-weight:700;color:#343434;background:#FFFFFF;border:1px dashed #343434;border-radius:4px;padding:2px 7px;cursor:pointer;white-space:nowrap}
 .pv-ownl{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
 .pv-mt tfoot .pv-tot td,.pv-mt tfoot .pv-tot th{border-top:2px solid #343434;background:#F8F8F8;font-size:var(--fs-s)}
@@ -1458,7 +1459,7 @@ html body #pkRoot .pv-ezm{color:#B4472F;font-weight:700}
 html body #pkRoot .pv-ezw{margin:6px 0 4px;padding:8px 12px;border-left:4px solid #E3A82B;background:#FFF8E6;font-size:var(--fs-b)}
 html body #pkRoot .pv-ezo{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0;padding:10px 14px;border-radius:12px;background:#F6F3EE;font-size:var(--fs-b)}
 html body #pkRoot.pv-easy #pvReset,html body #pkRoot.pv-easy #pvRand,html body #pkRoot.pv-easy .gm-bar .pv-exg,html body #pkRoot.pv-easy .gm-gd,html body #pkRoot.pv-easy .pv-stage,
-html body #pkRoot.pv-easy #pvOut .pv-lowg,html body #pkRoot.pv-easy #pvOut .pv-fundbox,html body #pkRoot.pv-easy #pvOut .pv-tbd,html body #pkRoot.pv-easy #pvOut .pv-perw,
+html body #pkRoot.pv-easy #pvOut .pv-lowg,html body #pkRoot.pv-easy #pvOut .pv-lowd,html body #pkRoot.pv-easy #pvOut .pv-fundbox,html body #pkRoot.pv-easy #pvOut .pv-tbd,html body #pkRoot.pv-easy #pvOut .pv-perw,
 html body #pkRoot.pv-easy #pvOut .pv-gr,html body #pkRoot.pv-easy #pvOut .pv-asm,html body #pkRoot.pv-easy #pvOut details.pv-more:not(.pv-keep),html body #pkRoot.pv-easy #nbSec,html body #pkRoot.pv-easy #pvOut .pv-one{display:none!important}
 @media (max-width:760px){html body #pkRoot .pv-ezn{min-width:0;width:100%}html body #pkRoot .pv-tabs{width:100%}html body #pkRoot .pv-tabs button{flex:1;padding:8px 10px}html body #pkRoot .pv-tabs button small{display:block;margin:0}}
 #pkRoot #gmMain>#pvEz{grid-column:1/-1}
@@ -1485,7 +1486,7 @@ html body #pkRoot details.pv-sch{width:100%;flex:1 1 100%;box-sizing:border-box}
 </style></head><body><div class="wrap gm-wide" id="pkRoot">
   <h1>자산 흐름 — 그림으로 넣기 <small style="font-size:var(--fs-b);font-weight:400;color:#777777">시안 · 예시 값 · 세액은 기존 계산기 엔진으로 계산</small></h1>
   <div id="gmMain">
-  <div class="gm-bar"><button type="button" id="pvReset">처음부터</button><button type="button" id="pvRand">🎲 랜덤</button><span class="pv-exg"><button type="button" data-exs="all" title="아파트·상가·비상장주식·현금 보유 1인 예시">예시 고객</button></span><button type="button" id="pvRpPdf" title="크레탑 보고서 양식 PDF">PDF</button><button type="button" id="pvRpPpt" title="크레탑 보고서 양식 PPT">PPT</button><button type="button" id="pvRpXls" title="근거 엑셀">엑셀</button><button type="button" id="pvRptPdf" class="pv-rptb" hidden style="display:none">보고서 PDF</button><button type="button" id="pvRptPpt" class="pv-rptb" hidden style="display:none">보고서 PPT</button></div>
+  <div class="gm-bar"><button type="button" id="pvReset">처음부터</button><span class="pv-exg"><button type="button" data-exs="all" title="아파트·상가·비상장주식·현금 보유 1인 예시">예시 고객</button></span><button type="button" id="pvRand">🎲 랜덤</button><button type="button" id="pvRpPdf" title="크레탑 보고서 양식 PDF">PDF</button><button type="button" id="pvRpPpt" title="크레탑 보고서 양식 PPT">PPT</button><button type="button" id="pvRpXls" title="근거 엑셀">엑셀</button><button type="button" id="pvRptPdf" class="pv-rptb" hidden style="display:none">보고서 PDF</button><button type="button" id="pvRptPpt" class="pv-rptb" hidden style="display:none">보고서 PPT</button></div>
   <div class="pv-rpo" id="pvRpo"><label>고객명 <input id="pvRpName" type="text" maxlength="20" placeholder="표지 고객명" autocomplete="off"></label><label><input type="checkbox" id="pvRpApx"> 부록(계산 가정, 근거 법령)</label><span id="pvRpMsg" aria-live="polite"></span></div>
   <div class="gm-gd"><details><summary>입력 순서 : ① 가족 · 수증자 → ② 현재 자산 → ③ 이전 플랜 비교</summary><ol>
     <li data-gd2><button type="button"><b>② 현재 자산</b> <span>「＋ 재산 입력」 · 「명의」로 공동명의 · 「이전」로 이전 대상 재산 고르기</span></button></li>
@@ -1989,7 +1990,7 @@ html body #pkRoot details.pv-sch{width:100%;flex:1 1 100%;box-sizing:border-box}
   }
   /* 주식 양도 (2026-12-20 아빠 「비상장주식도 법인 증여나 양도가 가능한데」) — 양도세 엔진 HTX.calc kind stock 그대로
      대주주 = 엔진 판정(YS.majorAt · 비상장 = 지분 4% 또는 보유 시가 10억 시행령 §167의8①2호 · 상장 = 코스피 기준 가정 · 보유 시가 = 1주당 가액 × 보유 주식 수) · 중소기업 = 주식 카드 기업 규모(비상장 · 비우면 중소) · 상장주식은 중소기업 아님 가정 */
-  function stkSec(a) { var o = { market: a.t === 'co' ? 'unlisted' : 'kospi', value: Math.round((+a.price || 0) * (+a.qty || 0)), sme: a.t === 'co' ? bizOf(a).sz === 'sme' : false }; if (a.ratio != null && a.ratio !== '') o.pct = +a.ratio; return o; }
+  function stkSec(a) { var o = { market: a.t === 'co' ? 'unlisted' : 'kospi', value: Math.round((+a.price || 0) * (+a.qty || 0)), sme: a.t === 'co' ? bizOf(a).sz === 'sme' : false }; if (a.ratio != null && a.ratio !== '') o.pct = +a.ratio; var T = a.sv && +a.sv.st; if (T > 0 && (a.holders || []).length) o.pct = Math.round(((+a.qty || 0) + a.holders.reduce(function (t, r) { return t + (+r.q || 0); }, 0)) / T * 1000) / 10; return o; }   /* 대주주 판정 = 본인 + 특수관계인(가족 주주) 합산(소득세법 시행령 §157④) */
   /* 증권거래세 : 엔진에 없음 → 계산기(양도세 탭 주식) 화면과 같은 세율 — 장외(증권사 거치지 않는 가족·법인 양도) 0.35%(증권거래세법 §8①) · 과세표준 = 양도가액, 특수관계인 저가양도로 부당행위계산 되면 시가(§7①2호 단서 · 확인 필요 표시) */
   var STXR = 0.35;
   function stxOf(sale, fmv, hit) { var b = Math.round(hit ? fmv : sale); return { base: b, tax: Math.floor(b * STXR / 100) }; }
@@ -2607,14 +2608,14 @@ html body #pkRoot details.pv-sch{width:100%;flex:1 1 100%;box-sizing:border-box}
   }
   function lowGuide(A) {
     var R = A.map(lowLine).filter(Boolean); if (!R.length) return '';
-    return '<div class="pv-lowg">' + R.map(function (o) {
+    return '<details class="pv-more pv-lowd"><summary>저가양도 기준선 펼치기 <small>부당행위계산 · 자녀 저가양수 · 법인 매입 · ' + R.length + '건</small></summary><div class="pv-lowg">' + R.map(function (o) {
       var a = o.a, ok = function (b) { return b ? '<b class="ng">걸림</b>' : '<b class="ok">안 걸림</b>'; };
       var h = '<div class="pv-lgh">저가양도 기준선 · ' + esc(a.name) + ' <small>시가 ' + W(o.V) + ' · 지금 대가 ' + o.LR + '% = ' + W(o.P) + '</small></div><ul>';
       h += '<li><span class="n">①</span> 부당행위계산 안 걸리는 선 : ' + (o.lst ? '<b>시가 그대로</b>(' + W(o.V) + ') — 상장주식은 3억·5% 단서 없음(소득세법 시행령 §167⑦ · 시가 = 법인세법 시행령 §89① 종가) → 1원이라도 낮으면 시가로 양도소득세' : '<b>' + W(o.L1) + ' 초과</b>(시가 ' + o.pc(o.L1) + ') = 시가 − MIN(3억, 5%) ' + W(o.th1) + ' · 소득세법 §101') + ' · 지금 ' + ok(o.uf) + '</li>';
       if (o.kOK && o.K.length) h += '<li><span class="n">②</span> 자녀 저가양수 증여 0인 선 : <b>' + W(o.L2) + ' 이상</b>(시가 ' + o.pc(o.L2) + ') = 몫 시가 − MIN(3억, 30%)' + (o.K.length > 1 && o.K.some(function (x) { return Math.abs(x.m - o.K[0].m) > 1; }) ? ' · ' + o.K.map(function (x) { return esc(x.n) + ' ' + W(x.v) + ' → ' + W(x.m); }).join(' · ') : '') + ' · 상증법 §35① · 지금 ' + (o.k35 ? '<b class="ng">증여 생김</b>' : '<b class="ok">증여 0</b>') + '</li>';
       if (o.cOK) h += '<li><span class="n">법인</span> 자녀법인 매입 : 저가매입 부당행위 아님(법인세법 §52) · ' + (isStock(a.t) ? '주식 = 차액 익금 → 법인세(§15②1)' : '부동산 = 처분 때 과세') + ' · 차액 ' + W(o.V - o.L3) + ' 이상(대가 ' + W(o.L3) + ' 이하) = 주주 증여의제(상증법 §45의5) · 지금 ' + (o.h45 ? '<b class="ng">주주 증여의제</b>' : '<b class="ok">주주 증여의제 없음</b>') + '</li>';
       return h + '</ul>';
-    }).join('') + '</div>';
+    }).join('') + '</div></details>';
   }
 
   /* ---------- ③ 이전 플랜 ---------- */
@@ -3008,8 +3009,10 @@ html body #pkRoot details.pv-sch{width:100%;flex:1 1 100%;box-sizing:border-box}
     h += '<div class="pv-f"><label>명의·지분</label><div class="pv-ownl">' + Object.keys(o).filter(function (k) { return +o[k]; }).map(function (k) { return '<span class="pv-on">' + esc(nameOf(k)) + ' <b>' + o[k] + '%</b></span>'; }).join('') + '<button type="button" class="pv-oadd" id="fOwn">명의 ＋</button></div><small>아버지·어머니·자녀·사위·며느리·손자녀까지 공동명의 입력 가능</small></div>';
     if (a.t === 'house') h += '<div class="pv-f"><label>주택 종류</label><div class="pv-seg">' + Object.keys(HSUB).map(function (k) { return '<label><input type="radio" name="fSub" value="' + k + '"' + (a.sub === k ? ' checked' : '') + '> ' + HSUB[k] + '</label>'; }).join('') + '</div></div>';
     if (a.t === 'off') h += '<div class="pv-f"><label>사용 용도</label><div class="pv-seg"><label><input type="radio" name="fUse" value="res"' + (a.use !== 'biz' ? ' checked' : '') + '> 주거용(주택 수 포함)</label><label><input type="radio" name="fUse" value="biz"' + (a.use === 'biz' ? ' checked' : '') + '> 업무용</label></div></div>';
-    if (st) { h += fld('fP', '1주당 가액', a.price, '12000', '원', '비상장주식은 보충적 평가액(상증법 §63) 또는 아는 값') + fld('fQ', '보유 주식 수', a.qty, '70000', '주') + fld('fR', '지분율', a.ratio, '70', '%', '최대주주 할증·과점주주 판정용');
-      if (a.t === 'co') h += svHtml(a);
+    if (st) { h += fld('fP', '1주당 가액', a.price, '12000', '원', '비상장주식은 보충적 평가액(상증법 §63) 또는 아는 값');
+      if (a.t === 'co') h += fld('fSt', '발행주식 총수', (a.sv || {}).st, '100000', '주', '회사 전체 주식 수') + fld('fQ', '대표(명의자) 보유 주식 수', a.qty, '70000', '주', '발행주식 총수보다 많을 수 없음') + hldHtml(a) + fld('fR', '대표 지분율', a.ratio, '자동', '%', '발행주식 총수를 넣으면 자동 · 대주주 판정 = 가족 합계 지분율');   /* 2026-12-22 홍님 「전체주식수 밑에 대표 주식수 · 주주 추가 · 마지막은 기타」 */
+      else h += fld('fQ', '보유 주식 수', a.qty, '70000', '주') + fld('fR', '지분율', a.ratio, '70', '%', '최대주주 할증·과점주주 판정용');
+      if (a.t === 'co') h += svHtml(a, true);
       if (a.t === 'co') { var bz = a.biz || {}; h += '<div class="pv-cap" style="margin:12px 0 4px">가업승계 증여특례·가업상속공제 <small>비우면 요건 충족으로 계산</small></div>' + fld('fBy', '가업 경영기간(증여자)', bz.yrs, '20 (가정)', '년', '증여특례 한도 = 증여일 기준 — 2027.7.1. 전 증여 = 10년 이상 300억, 20년 400억, 30년 600억 / 2027.7.1. 이후 증여 = 부모 경영 20년 이상, 경영연수 × 20억(50년 이상 1,000억) · 가업상속공제 한도 = 상속개시일 기준 같은 식(2027.7.1. 이후 상속 = 경영 20년 이상, 경영연수 × 20억, 최대 1,000억) · 상속 때 경영기간 = 지금 + 상속까지 햇수') + fld('fBa', '증여자 나이', bz.age, '60 (가정 · 60세 이상)', '세', '증여특례 = 60세 이상 부모에게 받을 때만') +
         '<div class="pv-f"><label>기업 규모</label><div class="pv-seg">' + [['sme', '중소기업'], ['mid', '중견기업'], ['big', '대기업(대상 아님)']].map(function (x) { return '<label><input type="radio" name="fBs" value="' + x[0] + '"' + ((bz.sz || 'sme') === x[0] ? ' checked' : '') + '> ' + x[1] + '</label>'; }).join('') + '</div><small>비우면 중소기업 · 중견 = 매출 5천억원 미만</small></div>' +
         fld('fBr', '사업용자산 비율', bz.ratio, '80 (가정)', '%', '사업무관자산(비율 밖)은 특례·공제 대상에서 뺌 — 그 몫은 일반 증여·일반 상속') +
@@ -3033,7 +3036,10 @@ html body #pkRoot details.pv-sch{width:100%;flex:1 1 100%;box-sizing:border-box}
         var miss = ordUp(); if (miss) { var me = $(miss); me.classList.add('pv-bad'); me.focus(); var lb = REQ.filter(function (r) { return r[0] === miss; })[0][1]; tipAt(me, '필수 입력', lb + (miss === 'fAd' ? ' — 연.월(2015.03) 또는 연월일(20150301)' : '') + ' 입력 후 확정', true); return false; }
         var g = function (id) { var e = $(id); return e ? e.value.trim() : ''; }, n = function (id) { var v = g(id); return v === '' ? null : +v; }, rv = function (nm) { var e = document.querySelector('input[name="' + nm + '"]:checked'); return e ? e.value : null; };
         if ((re || st) && $('fAd') && g('fAd') && !normAd(g('fAd'))) { var fa = $('fAd'), fs = fa.closest('.pv-f').querySelector('small'); if (fs) { fs.textContent = '취득일 형식 오류 → 연.월(2015.03) 또는 연월일(20150301 · 2015-03-01) 입력'; fs.style.color = '#B3261E'; } fa.focus(); return false; }
+        var bad = astChk(a, re, st); if (bad) { var be = bad[0]; be.classList.add('pv-bad'); be.focus(); tipAt(be, bad[2] ? '확인' : '입력 오류', bad[1], true); if (!bad[2]) return false; if (a._warn !== bad[1]) { a._warn = bad[1]; return false; } }   /* 2026-12-22 홍님 「입력할 수 없는 건 못 하도록」 · bad[2] = 경고(한 번 더 확정하면 저장) */
+        delete a._warn;
         a.name = g('fN') || a.name;
+        if (a.t === 'co' && $('fHl')) { var HH = hldRead().filter(function (r) { return r.q > 0 && r.id; }).map(function (r) { return { id: r.id, q: r.q }; }); if (HH.length) a.holders = HH; else delete a.holders; }
         if (st) { a.price = n('fP') || 0; a.qty = n('fQ') || 0; a.ratio = n('fR'); } else a.val = n('fV') || 0;
         if (a.t === 'co' && $('fSt')) { var sv = svRead(); a.sv = sv.n1 || sv.n2 || sv.n3 || sv.na || sv.st ? sv : null; }
         if (a.t === 'co' && $('fBy')) { var bs = rv('fBs'); a.biz = { yrs: n('fBy'), age: n('fBa'), sz: bs && bs !== 'sme' ? bs : ((a.biz || {}).sz && bs === 'sme' ? 'sme' : null), ratio: n('fBr'), inh: $('fBi') && $('fBi').checked ? 1 : null }; }
@@ -3048,6 +3054,7 @@ html body #pkRoot details.pv-sch{width:100%;flex:1 1 100%;box-sizing:border-box}
       $('fOwn').onclick = function () { if (ok() === false) return; popOwn(a); };
       if (GSG) gsgWire(a);
       if (a.t === 'co' && $('fSt')) svWire();
+      if (a.t === 'co') hldWire(a);
     });
   }
 
@@ -3652,12 +3659,56 @@ html body #pkRoot details.pv-sch{width:100%;flex:1 1 100%;box-sizing:border-box}
   }
   function wonS(v) { return v == null ? '—' : Math.round(v).toLocaleString('ko-KR') + '원'; }
   function svLine(r) { return !r ? '' : '1주당 <b>' + wonS(r.p) + '</b> · 순손익가치 ' + wonS(r.ve) + ' · 순자산가치 ' + wonS(r.vn) + ' · ' + esc(r.w) + (r.fl ? ' · <b>순자산가치 80% 하한 적용</b>' : ''); }
+  /* 재산 입력 검증 (2026-12-22 홍님 「너가 훑어보고 입력할 수 없는건 못하도록」) → [칸, 문구, 경고여부] 또는 null */
+  function astChk(a, re, st) {
+    var bad = null, put = function (id, msg, w) { if (bad) return; var e = typeof id === 'string' ? $(id) : id; if (e) bad = [e, msg, !!w]; }, lb = function (e) { var l = e.closest('.pv-f'); l = l && l.querySelector('label'); return l ? l.textContent.replace(/\s+/g, ' ').trim().split(' (')[0] : '값'; }, nv = function (id) { return hldNum(id); };
+    var SG = { fS1: 1, fS2: 1, fS3: 1, fSn: 1 }, IN = { fQ: 1, fSt: 1 }, PC = { fR: 1, fBr: 1 };
+    ['fV', 'fPub', 'fAp', 'fCv', 'fLoan', 'fDep', 'fRent', 'fP', 'fQ', 'fR', 'fSt', 'fS1', 'fS2', 'fS3', 'fSn', 'fBy', 'fBa', 'fBr'].forEach(function (id) { var e = $(id); if (!e) return; var r = e.value.trim().replace(/,/g, ''); if (r === '') return; var v = +r, L = lb(e);
+      if (isNaN(v)) put(e, L + ' = 숫자만 넣어 주세요'); else if (v < 0 && !SG[id]) put(e, L + ' = 0보다 작을 수 없어요'); else if (IN[id] && v !== Math.floor(v)) put(e, L + ' = 정수로 넣어 주세요'); else if (PC[id] && v > 100) put(e, L + ' = 0~100% 안으로 넣어 주세요'); });
+    if (bad) return bad;
+    if (nv('fAp') === 0) put('fAp', '취득가액 = 0원일 수 없어요 · 모르면 비워 주세요'); if (nv('fCv') === 0) put('fCv', '환산취득가액 = 0원일 수 없어요 · 모르면 비워 주세요');
+    var ad = $('fAd') ? normAd($('fAd').value) : null; if (ad) { var td = new Date(), now = td.getFullYear() + '.' + ('0' + (td.getMonth() + 1)).slice(-2) + '.' + ('0' + td.getDate()).slice(-2); if (ad.length === 7 ? ad > now.slice(0, 7) : ad > now) put('fAd', '취득일 = 오늘보다 뒤일 수 없어요'); }
+    if (re) { var V = nv('fV'), Lo = nv('fLoan') || 0, De = nv('fDep') || 0, Pu = nv('fPub');
+      if (V > 0 && Lo + De > V) put(Lo >= De ? 'fLoan' : 'fDep', '담보대출 + 임대보증금 = ' + (Math.round((Lo + De) * 100) / 100) + '억 → 시가 ' + V + '억보다 많아요');
+      if (V > 0 && Pu > V) put('fPub', '공시가격(기준시가) ' + Pu + '억이 시가 ' + V + '억보다 높아요 · 맞으면 확정 한 번 더', true);
+      var Ap = nv('fAp'); if (V > 0 && Ap > V * 10) put('fAp', '취득가액이 시가의 10배를 넘어요 · 단위(억원) 확인 후 확정 한 번 더', true); }
+    if (st) { var Q = nv('fQ'), T = nv('fSt'), R = nv('fR');
+      if (T > 0 && Q > T) put('fQ', '대표 보유 주식 수 ' + Q.toLocaleString('ko-KR') + '주 → 발행주식 총수 ' + T.toLocaleString('ko-KR') + '주보다 많아요');
+      if (a.t === 'co' && $('fHl')) { var H = hldRead(), seen = {}, fam = 0, ow = ownOf(a);
+        H.forEach(function (r) { if (r.q == null) return put(r.el, '주주 주식 수를 넣거나 × 로 빼 주세요'); if (isNaN(r.q) || r.q <= 0 || r.q !== Math.floor(r.q)) return put(r.el, '주주 주식 수 = 1주 이상 정수'); if (!r.id) return put(r.el, '주주를 골라 주세요'); if (seen[r.id] || +ow[r.id]) return put(r.el, nameOf(r.id) + ' = 이미 들어 있어요(대표 명의 또는 위 줄)'); seen[r.id] = 1; fam += r.q; });
+        if (T > 0 && (Q || 0) + fam > T) put(H.length ? H[H.length - 1].el : 'fQ', '대표 + 가족 주주 = ' + ((Q || 0) + fam).toLocaleString('ko-KR') + '주 → 발행주식 총수 ' + T.toLocaleString('ko-KR') + '주보다 많아요');
+        if (!(T > 0) && fam > 0) put('fSt', '가족 주주를 넣으려면 발행주식 총수를 넣어 주세요'); }
+      if (a.t === 'co' && $('fBy')) { var By = nv('fBy'), Ba = nv('fBa'); if (Ba != null && (Ba < 19 || Ba > 120)) put('fBa', '증여자 나이 = 19~120세'); if (By != null && By > 100) put('fBy', '가업 경영기간 = 100년 이하'); if (By != null && Ba != null && By > Ba) put('fBy', '가업 경영기간 ' + By + '년이 증여자 나이 ' + Ba + '세보다 길어요'); } }
+    return bad;
+  }
+  /* 주주 구성 (2026-12-22 홍님) : 대표 외 우리 가족 한 줄씩 · 마지막 줄 기타 = 총 − 대표 − 가족 · 대표 + 가족 > 총 이면 확정 막음 */
+  function hldOpts(a, sel) { var ow = ownOf(a); return people().filter(function (p) { return !+ow[p.id]; }).map(function (p) { return '<option value="' + p.id + '"' + (p.id === sel ? ' selected' : '') + '>' + esc(p.n) + '</option>'; }).join(''); }
+  function hldRow(a, r) { return '<div class="pv-hr"><select data-hid aria-label="주주">' + hldOpts(a, r.id) + '</select><input type="text" inputmode="numeric" data-hq value="' + (r.q != null ? r.q : '') + '" placeholder="주식 수" aria-label="주식 수"><span>주</span><button type="button" class="pv-hx" title="이 주주 빼기" aria-label="이 주주 빼기">×</button></div>'; }
+  function hldHtml(a) { return '<div class="pv-f"><label>주주 구성 <small>대표 외 우리 가족 · 마지막 줄 기타 = 자동</small></label><div id="fHl" class="pv-hl">' + (a.holders || []).map(function (r) { return hldRow(a, r); }).join('') + '</div><button type="button" class="pv-oadd" id="fHadd">＋ 주주 추가</button><div class="pv-hr pv-hro"><span>기타(가족 밖)</span><b id="fHe">—</b></div><small id="fHs" class="pv-svl"></small></div>'; }
+  function hldRead() { return [].map.call(document.querySelectorAll('#fHl .pv-hr'), function (r) { var q = r.querySelector('[data-hq]').value.trim().replace(/,/g, ''); return { id: r.querySelector('[data-hid]').value, q: q === '' ? null : +q, el: r.querySelector('[data-hq]') }; }); }
+  function hldNum(id) { var e = $(id); if (!e) return null; var v = e.value.trim().replace(/,/g, ''); return v === '' || isNaN(+v) ? null : +v; }
+  function hldUp() {
+    var st = hldNum('fSt'), q = hldNum('fQ') || 0, H = hldRead(), fam = H.reduce(function (t, r) { return t + (r.q > 0 ? r.q : 0); }, 0), e = $('fHe'), s = $('fHs'), R = $('fR'), pc = function (x) { return Math.round(x / st * 1000) / 10 + '%'; }, K = function (x) { return Math.round(x).toLocaleString('ko-KR') + '주'; };
+    if (!e || !s) return;
+    if (!(st > 0)) { e.textContent = '—'; s.textContent = '발행주식 총수를 넣으면 기타·지분율이 자동으로 나와요'; s.style.color = ''; return; }
+    if (R && q >= 0) R.value = Math.round(q / st * 1000) / 10;
+    var ot = st - q - fam; e.textContent = ot >= 0 ? K(ot) + ' (' + pc(ot) + ')' : '초과';
+    if (ot < 0) { s.innerHTML = '<b>대표 ' + K(q) + ' + 가족 ' + K(fam) + ' = ' + K(q + fam) + '</b> → 발행주식 총수 ' + K(st) + '보다 많아요'; s.style.color = '#B3261E'; }
+    else { s.innerHTML = '우리 가족 합계 <b>' + K(q + fam) + ' (' + pc(q + fam) + ')</b> · 대표 ' + K(q) + ' (' + pc(q) + ')' + (fam ? ' · 가족 주주 ' + K(fam) + ' (' + pc(fam) + ')' : ''); s.style.color = ''; }
+  }
+  function hldWire(a) {
+    var L = $('fHl'); if (!L) return;
+    var bind = function (r) { r.querySelector('.pv-hx').onclick = function () { r.parentNode.removeChild(r); hldUp(); }; r.querySelector('[data-hq]').addEventListener('input', function (ev) { ev.target.classList.remove('pv-bad'); hldUp(); }); r.querySelector('[data-hid]').addEventListener('change', hldUp); };
+    [].forEach.call(L.querySelectorAll('.pv-hr'), bind);
+    $('fHadd').onclick = function () { var used = hldRead().map(function (r) { return r.id; }), ow = ownOf(a), c = people().filter(function (p) { return !+ow[p.id] && used.indexOf(p.id) < 0; })[0]; L.insertAdjacentHTML('beforeend', hldRow(a, { id: c ? c.id : null, q: null })); var r = L.lastElementChild; bind(r); r.querySelector('[data-hq]').focus(); hldUp(); };
+    ['fSt', 'fQ'].forEach(function (id) { var e = $(id); if (e) e.addEventListener('input', hldUp); }); hldUp();
+  }
   /* 전문가 탭 주식 칸 : 순이익 3년 · 순자산 · 발행주식 총수 · 부동산 비율 3단계 → 1주당 가액·지분율 자동 */
-  function svHtml(a) {
+  function svHtml(a, noSt) {
     var v = a.sv || {};
     return '<div class="pv-cap" style="margin:12px 0 4px">보충적 평가로 1주당 가액 계산 <small>넣으면 1주당 가액·지분율이 자동으로 채워짐 · 순자산가치 80% 하한 반영 · 비우면 위 1주당 가액 그대로</small></div>' +
       fld('fS1', '당기순이익 · 직전 1년', v.n1, '예 12', '억원') + fld('fS2', '당기순이익 · 직전 2년', v.n2, '예 10', '억원') + fld('fS3', '당기순이익 · 직전 3년', v.n3, '예 8', '억원') +
-      fld('fSn', '순자산(자산 − 부채)', v.na, '예 80', '억원') + fld('fSt', '발행주식 총수', v.st, '예 100000', '주') +
+      fld('fSn', '순자산(자산 − 부채)', v.na, '예 80', '억원') + (noSt ? '' : fld('fSt', '발행주식 총수', v.st, '예 100000', '주')) +
       '<div class="pv-f"><label>부동산 비율</label><div class="pv-seg">' + [[0, '50% 미만'], [50, '50% 이상'], [80, '80% 이상']].map(function (x) { return '<label><input type="radio" name="fSr" value="' + x[0] + '"' + ((+v.rr || 0) === x[0] ? ' checked' : '') + '> ' + x[1] + '</label>'; }).join('') +
       '</div><small>회사 자산 중 토지·건물·부동산 권리 비율 · 50% 미만 = 순손익 3 : 순자산 2 · 50% 이상 = 2 : 3 · 80% 이상 = 순자산가치만</small></div><div class="pv-f"><small id="fSv" class="pv-svl"></small></div>';
   }
@@ -3703,7 +3754,12 @@ html body #pkRoot details.pv-sch{width:100%;flex:1 1 100%;box-sizing:border-box}
   function ezGo() {
     var N = ezNum, m = $('pvEzMsg'), age = N(EZ.age), rv = N(EZ.rv), rd = N(EZ.rd) || 0, cv = N(EZ.cv), my = N(EZ.my), st = N(EZ.st), sv = ezSv(), g = Math.max(0, Math.min(12, Math.floor(N(EZ.g) || 0)));
     var stAny = [EZ.n1, EZ.n2, EZ.n3, EZ.na, EZ.st, EZ.my].some(function (x) { return String(x == null ? '' : x).trim() !== ''; }), hasR = rv > 0, hasS = !!sv && my > 0, hasC = cv > 0;
-    var bad = !(age >= 20 && age <= 110) ? ['pvEzAge', '① 나이를 넣어 주세요'] : hasR && rd >= rv ? ['pvEzRd', '⑥ 대출·보증금이 시가보다 커요'] :
+    var EZL = { age: ['pvEzAge', '① 나이'], g: ['pvEzG', '② 손자녀 수'], fn: ['pvEzFn', '④ 현재 자금출처'], fy: ['pvEzFy', '④ 매년 추가 자금출처'], rv: ['pvEzRv', '⑥ 부동산 시가'], rd: ['pvEzRd', '⑥ 대출·보증금'], cv: ['pvEzCv', '⑥ 현금'], n1: ['pvEzN1', '⑥ 순이익 1년'], n2: ['pvEzN2', '⑥ 순이익 2년'], n3: ['pvEzN3', '⑥ 순이익 3년'], na: ['pvEzNa', '⑥ 순자산'], st: ['pvEzSt', '⑥ 총 주식 수'], my: ['pvEzMy', '⑥ 내 주식 수'] }, SGN = { n1: 1, n2: 1, n3: 1, na: 1 }, INT = { g: 1, st: 1, my: 1 };   /* 2026-12-22 홍님 「입력할 수 없는 건 못 하도록」 */
+    var b0 = null; Object.keys(EZL).some(function (f) { var raw = String(EZ[f] == null ? '' : EZ[f]).replace(/,/g, '').trim(); if (raw === '') return false; var v = +raw, L = EZL[f];
+      b0 = isNaN(v) ? [L[0], L[1] + ' = 숫자만 넣어 주세요'] : v < 0 && !SGN[f] ? [L[0], L[1] + ' = 0보다 작을 수 없어요'] : INT[f] && v !== Math.floor(v) ? [L[0], L[1] + ' = 정수로 넣어 주세요'] : null; return !!b0; });
+    if (!b0 && N(EZ.g) > 12) b0 = ['pvEzG', '② 손자녀 수 = 12명까지'];
+    if (!b0 && rd > 0 && !(rv > 0)) b0 = ['pvEzRv', '⑥ 대출·보증금을 넣었으면 부동산 시가도 넣어 주세요'];
+    var bad = b0 ? b0 : !(age >= 20 && age <= 110) ? ['pvEzAge', '① 나이를 넣어 주세요(20~110세)'] : hasR && rd >= rv ? ['pvEzRd', '⑥ 대출·보증금이 시가보다 커요'] :
       stAny && !hasS ? [!(st > 0) ? 'pvEzSt' : !(my > 0) ? 'pvEzMy' : 'pvEzN1', '⑥ 비상장주식 = 순이익 또는 순자산, 총 주식 수, 내 주식 수를 넣어 주세요'] : hasS && my > st ? ['pvEzMy', '⑥ 내 주식 수가 총 주식 수보다 많아요'] :
       !((hasR && EZ.rT) || (hasS && EZ.sT) || (hasC && EZ.cT)) ? ['pvEzRv', '⑥ 넘길 재산을 하나 이상 넣고 「넘기기」를 켜 주세요'] : null;
     if (bad) { if (m) m.textContent = bad[1]; var e = $(bad[0]); if (e) e.focus(); return; }
