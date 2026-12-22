@@ -1457,7 +1457,7 @@ html body #pkRoot .pv-ezf{display:flex;align-items:center;gap:12px;padding-top:1
 html body #pkRoot .pv-ezm{color:#B4472F;font-weight:700}
 html body #pkRoot .pv-ezw{margin:6px 0 4px;padding:8px 12px;border-left:4px solid #E3A82B;background:#FFF8E6;font-size:var(--fs-b)}
 html body #pkRoot .pv-ezo{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0;padding:10px 14px;border-radius:12px;background:#F6F3EE;font-size:var(--fs-b)}
-html body #pkRoot.pv-easy .gm-bar,html body #pkRoot.pv-easy #pvRpo,html body #pkRoot.pv-easy .gm-gd,html body #pkRoot.pv-easy .pv-stage,
+html body #pkRoot.pv-easy #pvReset,html body #pkRoot.pv-easy #pvRand,html body #pkRoot.pv-easy .gm-bar .pv-exg,html body #pkRoot.pv-easy .gm-gd,html body #pkRoot.pv-easy .pv-stage,
 html body #pkRoot.pv-easy #pvOut .pv-lowg,html body #pkRoot.pv-easy #pvOut .pv-fundbox,html body #pkRoot.pv-easy #pvOut .pv-tbd,html body #pkRoot.pv-easy #pvOut .pv-perw,
 html body #pkRoot.pv-easy #pvOut .pv-gr,html body #pkRoot.pv-easy #pvOut .pv-asm,html body #pkRoot.pv-easy #pvOut details.pv-more:not(.pv-keep),html body #pkRoot.pv-easy #nbSec,html body #pkRoot.pv-easy #pvOut .pv-one{display:none!important}
 @media (max-width:760px){html body #pkRoot .pv-ezn{min-width:0;width:100%}html body #pkRoot .pv-tabs{width:100%}html body #pkRoot .pv-tabs button{flex:1;padding:8px 10px}html body #pkRoot .pv-tabs button small{display:block;margin:0}}
@@ -3711,12 +3711,14 @@ html body #pkRoot .pv-svl{display:block;color:#555}
     }
     h += '<div class="pv-ezo pv-ezas2"><small>가정 : 공시가격 = 시가 × 69% · 임대료 = 시가 × 2.5%(서울) / 3%(그 외) · 산 값 = 시가 50%·10년 전 취득 · 가업승계 증여특례·가업상속공제 요건 충족 · 사업용자산 비율 80%(나머지 20%는 일반 증여·상속) · 연부연납(증여특례 15년 · 일반 증여 5년 · 상속 10년) 가산금 포함 · 손자녀 세대생략 할증 30%</small></div>';
     var d = document.createElement('div'); d.id = 'pvEzFund'; d.className = 'pv-ezx';
-    d.innerHTML = h + '<details class="pv-ezd"><summary>방법별 비교 펼치기</summary></details><div class="pv-ezo"><button type="button" class="pv-nxb lt" id="pvEzPro">세목 표·자금출처 자세히 → 전문가 탭</button></div>';
+    d.innerHTML = h + '<details class="pv-ezd"><summary>방법별 비교 펼치기</summary></details><div class="pv-ezo"><button type="button" class="pv-nxb" id="pvEzPdf">PDF 내려받기</button><button type="button" class="pv-nxb" id="pvEzPpt">PPT 내려받기</button><button type="button" class="pv-nxb lt" id="pvEzPro">세목 표·자금출처 자세히 → 전문가 탭</button></div>';
     hero.parentNode.insertBefore(d, hero.nextSibling);
     var dt = d.querySelector('details'); if (pl) { var nx = pl.nextElementSibling; dt.appendChild(pl); if (nx && nx.classList.contains('pv-nal')) dt.appendChild(nx); }
     var rk = o.querySelector('.pv-rk'); if (rk) dt.appendChild(rk);
     [].forEach.call(hero.parentNode.querySelectorAll('.pv-bkh'), function (k) { if (k.parentNode !== hero.parentNode || !/세목별/.test(k.textContent)) return; var nx = k.nextElementSibling; dt.appendChild(k); if (nx && !nx.classList.contains('pv-bkh') && !nx.classList.contains('pv-perw')) dt.appendChild(nx); });
     [].forEach.call(d.querySelectorAll('.pv-ezfb [data-fb]'), function (b) { b.onclick = function () { S.fundBase = b.getAttribute('data-fb') || null; var y = window.scrollY; draw(); try { window.scrollTo(0, y); } catch (e) {} }; });
+    /* 초보 탭 PDF·PPT = 전문가 탭과 같은 보고서(같은 엔진 · 2026-12-22 홍님 「그림버전 초보도 pdf, ppt 만들수 있게」) · 진행 문구는 위 고객명 줄 */
+    ['Pdf', 'Ppt'].forEach(function (k) { var b = $('pvEz' + k); if (b) b.onclick = function () { var t = $('pvRp' + k); if (t) t.click(); var m = $('pvRpo'); if (m && m.scrollIntoView) m.scrollIntoView({ behavior: 'smooth', block: 'center' }); }; });
     $('pvEzPro').onclick = function () { ezSetMode('pro'); var t = document.querySelector('#pvOut .pv-fundbox') || document.querySelector('#pvOut .pv-tbd'); if (t && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   }
   function ezDraw() {
