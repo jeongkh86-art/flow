@@ -677,12 +677,15 @@
     var C = [], yy0 = Y0; while (yy0 <= Y1) { if (ev[yy0]) { C.push({ y: yy0 }); yy0++; continue; } var z0 = yy0; while (z0 <= Y1 && !ev[z0]) z0++; if (z0 - yy0 > 3) C.push({ gap: true, a: yy0, b: z0 - 1 }); else for (var k0 = yy0; k0 < z0; k0++) C.push({ y: k0 }); yy0 = z0; }
     var ix = {}; C.forEach(function (c, i) { if (!c.gap) ix[c.y] = i; });
     var NR = P.length + (IH ? 1 : 0), n = C.length, lw = 1.5, pw = w - lw, cw = pw / n, lh = Math.min(1.3, 3.4 / Math.max(1, NR)), bh = lh - 0.5, dom = mp * 1.6, lab = cw >= 0.45, st = cw >= 0.42 ? 1 : 2;
+    /* 회분 금액 = 칸이 좁아도 매 회차 표시(2026-12-22 홍님 「결국은 다 보여달라고 매회차」) : 좁으면 글자 작게·쉼표 뺌·홀수 칸 한 줄 위 · 상속개시 해 = 점선 오른쪽에서 시작 */
+    var nw = cw < 0.62, fsI = nw ? 8 : 12, stg = nw, am = function (v) { var s0 = ek(v).replace('원', ''); return nw ? s0.replace(/,/g, '') : s0; }, yDf = IH ? +IH.date.slice(0, 4) : null;
     return { h: NR * lh + 0.34, draw: function (x, y) {
-      var X = function (yy) { return x + lw + ix[yy] * cw; }, o = IH ? 1 : 0;
-      if (IH) { var GX = IH.gx || 0, ybI = y + 0.36 + bh, mI = Math.max.apply(null, IH.L.map(function (z) { return z.v + (z.k ? 0 : GX); })) * 1.25;
+      var X = function (yy) { return x + lw + ix[yy] * cw; }, o = IH ? 1 : 0, xDf = IH && ix[yDf] != null ? X(yDf) + cw * ((+IH.date.slice(5, 7) - 1) / 12) : null;
+      var TT = function (yy, s1, ty, f, b, col) { var up = stg && ix[yy] % 2 ? 0.36 : 0, cx = X(yy) + cw / 2, hw = K.w(s1, f) / 2; if (xDf != null && yy === yDf && cx - hw < xDf + 0.04) cx = xDf + 0.04 + hw; K.t(s1, cx, ty - up, f, b, col, 'center'); };
+      if (IH) { var GX = IH.gx || 0, ybI = y + 0.36 + bh, mI = Math.max.apply(null, IH.L.map(function (z) { return z.v + (z.k ? 0 : GX); })) * (IH.L.length > 1 ? 2 : 1.25);
         K.rect(x, y + 0.30, w, bh + 0.14, 'F1F3F5'); K.t('상속세', x + 0.06, ybI - bh / 2 - 0.30, 12.5, true, RDC.red); K.t('상속인 공동 ' + ek(IH.tax), x + 0.06, ybI - bh / 2 - 0.08, 12, false, RDC.sub); if (GX > 0.5) K.t('+ 남은 증여세 ' + ek(GX), x + 0.06, ybI - bh / 2 + 0.12, 12, false, RDC.sub); K.line(x + lw, ybI, x + w, ybI, RDC.line, 0.9);
         IH.L.forEach(function (z) { if (ix[z.y] == null) return; var g = z.k ? 0 : GX, bx = X(z.y), ph = z.v > 0.5 ? Math.max(0.012, z.v / mI * bh) : 0, gh = g > 0.5 ? Math.max(0.012, g / mI * bh) : 0, ww = Math.max(0.04, cw * 0.56); if (ph) K.rect(bx + (cw - ww) / 2, ybI - ph, ww, ph, '7C8C99'); if (gh) K.rect(bx + (cw - ww) / 2, ybI - ph - gh, ww, gh, RDC.ink); ph += gh;
-          if (!z.k) { K.t((z.v > 0.5 ? '신고' : '') + (g > 0.5 ? (z.v > 0.5 ? ' + ' : '') + '남은 증여세' : ''), bx + cw / 2, ybI - ph - 0.22, 12, true, RDC.ink, 'center'); if (lab) K.t(ek(z.v + g), bx + cw / 2, ybI - ph - 0.40, 12, false, RDC.body, 'center'); } else if (lab) K.t(z.k + '/' + z.of, bx + cw / 2, ybI - ph - 0.22, 12, false, RDC.sub, 'center'); }); }
+          if (!z.k) { TT(z.y, (z.v > 0.5 ? '신고' : '') + (g > 0.5 ? (z.v > 0.5 ? ' + ' : '') + '남은 증여세' : ''), ybI - ph - 0.22, nw ? 9 : 12, true, RDC.ink); TT(z.y, nw ? am(z.v + g) : ek(z.v + g), ybI - ph - 0.40, nw ? 9 : 12, false, RDC.body); } else { TT(z.y, z.k + '/' + z.of, ybI - ph - 0.22, fsI, false, RDC.sub); TT(z.y, am(z.v), ybI - ph - 0.40, fsI, false, RDC.body); } }); }
       P.forEach(function (p, i0) { var i = i0 + o, yb = y + 0.36 + i * lh + bh, by = {}; (p.sch || []).forEach(function (r) { by[r.y] = r; });
         K.t(rp(p.n), x, yb - bh / 2 - 0.30, 12.5, true, RDC.ink); if (!easy && !(F.corp && !(p.now > 0.5))) { K.t('현재 ' + ek(p.now || 0), x, yb - bh / 2 - 0.08, 12, false, RDC.sub); K.t('매년 ' + ek(p.yr), x, yb - bh / 2 + 0.12, 12, false, RDC.sub); }
         K.line(x + lw, yb, x + w, yb, RDC.line, 0.9);
@@ -690,11 +693,11 @@
           if (ah > 0.005) K.rect(bx + 0.015, yb - ah, Math.max(0.01, cw - 0.03), ah, 'EDE6DA');
           if (pay > 0.5) { var ww = Math.max(0.04, cw * 0.56); K.rect(bx + (cw - ww) / 2, yb - Math.max(0.012, ph), ww, Math.max(0.012, ph), bad ? RDC.red : r.up > 0.5 ? RDC.mid : RDC.ink);
             var top = yb - Math.max(ph, ah);
-            if (r.up > 0.5) { K.t(r.lab ? r.lab : (r.rnd ? r.rnd + '차 ' : '') + '신고', bx + cw / 2, top - 0.22, 12, true, bad ? RDC.red : RDC.ink, 'center'); if (lab) K.t(ek(r.up), bx + cw / 2, top - 0.40, 12, false, RDC.body, 'center'); }
-            else if (lab && r.il && r.il.length) { K.t(r.il.map(function (z) { return (r1 ? '' : z.r + '차 ') + z.k + '/' + z.of; }).join(','), bx + cw / 2, top - 0.22, 12, false, bad ? RDC.red : RDC.sub, 'center'); if (cw >= 0.62) K.t(ek(r.ins).replace('원', ''), bx + cw / 2, top - 0.40, 12, false, bad ? RDC.red : RDC.body, 'center'); } } }); });
+            if (r.up > 0.5) { TT(c.y, r.lab ? r.lab : (r.rnd ? r.rnd + '차 ' : '') + '신고', top - 0.22, nw ? 9 : 12, true, bad ? RDC.red : RDC.ink); TT(c.y, nw ? am(r.up) : ek(r.up), top - 0.40, nw ? 9 : 12, false, RDC.body); }
+            else if (r.il && r.il.length) { TT(c.y, r.il.map(function (z) { return (r1 ? '' : z.r + '차 ') + z.k + '/' + z.of; }).join(','), top - 0.22, fsI, false, bad ? RDC.red : RDC.sub); TT(c.y, am(r.ins), top - 0.40, fsI, false, bad ? RDC.red : RDC.body); } } }); });
       var ya = y + 0.36 + (NR - 1) * lh + bh + 0.04;
       C.forEach(function (c, k) { var cx = x + lw + (k + 0.5) * cw; if (c.gap) { K.t('≈', cx, y + 0.36 + (NR * lh - 0.5) / 2 - 0.1, 16, true, RDC.sub, 'center'); K.t("'" + String(c.a).slice(2) + '~' + "'" + String(c.b).slice(2), cx, ya, 12, false, RDC.sub, 'center'); return; } if (k % st === 0 || k === n - 1 || c.y === yD) K.t(st === 1 && cw >= 0.6 ? c.y + '년' : String(c.y), cx, ya, 12, c.y === yD, c.y === yD ? RDC.red : RDC.sub, 'center'); });
-      if (IH && yD && ix[yD] != null) { var xD = X(yD) + cw * ((+IH.date.slice(5, 7) - 1) / 12); K.line(xD, y + 0.16, xD, y + 0.36 + (NR - 1) * lh + bh, RDC.red, 1); var rt = xD > x + w * 0.6; K.t('상속개시 ' + IH.date.replace(/-/g, '.') + '(' + (F.gy || '') + '년 뒤)', rt ? xD - 0.05 : xD + 0.05, y - 0.02, 12, true, RDC.red, rt ? 'right' : 'left'); }
+      if (IH && yD && ix[yD] != null) { var xD = X(yD) + cw * ((+IH.date.slice(5, 7) - 1) / 12); K.line(xD, y + 0.16, xD, y + 0.36 + (NR - 1) * lh + bh, RDC.red, 1); var rt = xD > x + w * 0.6 || IH.L.length > 1;   /* 상속세 분납 회분 글이 점선 오른쪽 위를 쓰므로 상속개시 글은 점선 왼쪽 */ K.t('상속개시 ' + IH.date.replace(/-/g, '.') + '(' + (F.gy || '') + '년 뒤)', rt ? xD - 0.05 : xD + 0.05, y - 0.02, 12, true, RDC.red, rt ? 'right' : 'left'); }
     } };
   }
   function legend(K, w, items) { return { h: 0.26, draw: function (x, y) { var lx = x; items.forEach(function (it) { if (it[2] === 'line') K.rect(lx, y + 0.05, 0.22, 0.16, RDC.w, it[0], 1.2); else K.rect(lx, y + 0.05, 0.22, 0.16, it[0]); K.t(rp(it[1]), lx + 0.30, y, 12, false, RDC.sub); lx += 0.30 + K.w(rp(it[1]), 12) + 0.36; }); } }; }
