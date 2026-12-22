@@ -3732,6 +3732,7 @@ html body #pkRoot .pv-svl{display:block;color:#555}
     var d = document.createElement('div'); d.id = 'pvEzFund'; d.className = 'pv-ezx';
     d.innerHTML = h + '<details class="pv-ezd"><summary>방법별 비교 펼치기</summary></details><div class="pv-ezo"><button type="button" class="pv-nxb" id="pvEzPdf">PDF 내려받기</button><button type="button" class="pv-nxb" id="pvEzPpt">PPT 내려받기</button><button type="button" class="pv-nxb lt" id="pvEzPro">세목 표·자금출처 자세히 → 전문가 탭</button></div>';
     hero.parentNode.insertBefore(d, hero.nextSibling);
+    var sc0 = o.querySelector('details.pv-sch'), fz0 = d.querySelector('.pv-ezfd'); if (sc0 && fz0) fz0.appendChild(sc0);   /* 연도별 납부 일정 = 💰 자금출처 상자 안 */
     var dt = d.querySelector('details'); if (pl) { var nx = pl.nextElementSibling; dt.appendChild(pl); if (nx && nx.classList.contains('pv-nal')) dt.appendChild(nx); }
     var rk = o.querySelector('.pv-rk'); if (rk) dt.appendChild(rk);
     [].forEach.call(hero.parentNode.querySelectorAll('.pv-bkh'), function (k) { if (k.parentNode !== hero.parentNode || !/세목별/.test(k.textContent)) return; var nx = k.nextElementSibling; dt.appendChild(k); if (nx && !nx.classList.contains('pv-bkh') && !nx.classList.contains('pv-perw')) dt.appendChild(nx); });
