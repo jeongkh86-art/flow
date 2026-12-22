@@ -679,18 +679,18 @@
     var NR = P.length + (IH ? 1 : 0), n = C.length, lw = 1.5, pw = w - lw, cw = pw / n, lh = Math.min(1.3, 3.4 / Math.max(1, NR)), bh = lh - 0.5, dom = mp * 1.6, lab = cw >= 0.45, st = cw >= 0.42 ? 1 : 2;
     return { h: NR * lh + 0.34, draw: function (x, y) {
       var X = function (yy) { return x + lw + ix[yy] * cw; }, o = IH ? 1 : 0;
-      if (IH) { var ybI = y + 0.36 + bh, mI = Math.max.apply(null, IH.L.map(function (z) { return z.v; })) * 1.25;
-        K.rect(x, y + 0.30, w, bh + 0.14, 'F1F3F5'); K.t('상속세', x + 0.06, ybI - bh / 2 - 0.30, 12.5, true, RDC.red); K.t('상속인 공동 ' + ek(IH.tax), x + 0.06, ybI - bh / 2 - 0.08, 12, false, RDC.sub); K.line(x + lw, ybI, x + w, ybI, RDC.line, 0.9);
-        IH.L.forEach(function (z) { if (ix[z.y] == null) return; var bx = X(z.y), ph = Math.max(0.012, z.v / mI * bh), ww = Math.max(0.04, cw * 0.56); K.rect(bx + (cw - ww) / 2, ybI - ph, ww, ph, '7C8C99');
-          if (!z.k) { K.t('신고', bx + cw / 2, ybI - ph - 0.22, 12, true, RDC.ink, 'center'); if (lab) K.t(ek(z.v), bx + cw / 2, ybI - ph - 0.40, 12, false, RDC.body, 'center'); } else if (lab) K.t(z.k + '/' + z.of, bx + cw / 2, ybI - ph - 0.22, 12, false, RDC.sub, 'center'); }); }
+      if (IH) { var GX = IH.gx || 0, ybI = y + 0.36 + bh, mI = Math.max.apply(null, IH.L.map(function (z) { return z.v + (z.k ? 0 : GX); })) * 1.25;
+        K.rect(x, y + 0.30, w, bh + 0.14, 'F1F3F5'); K.t('상속세', x + 0.06, ybI - bh / 2 - 0.30, 12.5, true, RDC.red); K.t('상속인 공동 ' + ek(IH.tax), x + 0.06, ybI - bh / 2 - 0.08, 12, false, RDC.sub); if (GX > 0.5) K.t('+ 남은 증여세 ' + ek(GX), x + 0.06, ybI - bh / 2 + 0.12, 12, false, RDC.sub); K.line(x + lw, ybI, x + w, ybI, RDC.line, 0.9);
+        IH.L.forEach(function (z) { if (ix[z.y] == null) return; var g = z.k ? 0 : GX, bx = X(z.y), ph = z.v > 0.5 ? Math.max(0.012, z.v / mI * bh) : 0, gh = g > 0.5 ? Math.max(0.012, g / mI * bh) : 0, ww = Math.max(0.04, cw * 0.56); if (ph) K.rect(bx + (cw - ww) / 2, ybI - ph, ww, ph, '7C8C99'); if (gh) K.rect(bx + (cw - ww) / 2, ybI - ph - gh, ww, gh, RDC.ink); ph += gh;
+          if (!z.k) { K.t((z.v > 0.5 ? '신고' : '') + (g > 0.5 ? (z.v > 0.5 ? ' + ' : '') + '남은 증여세' : ''), bx + cw / 2, ybI - ph - 0.22, 12, true, RDC.ink, 'center'); if (lab) K.t(ek(z.v + g), bx + cw / 2, ybI - ph - 0.40, 12, false, RDC.body, 'center'); } else if (lab) K.t(z.k + '/' + z.of, bx + cw / 2, ybI - ph - 0.22, 12, false, RDC.sub, 'center'); }); }
       P.forEach(function (p, i0) { var i = i0 + o, yb = y + 0.36 + i * lh + bh, by = {}; (p.sch || []).forEach(function (r) { by[r.y] = r; });
-        K.t(rp(p.n), x, yb - bh / 2 - 0.30, 12.5, true, RDC.ink); if (!easy) { K.t('현재 ' + ek(p.now || 0), x, yb - bh / 2 - 0.08, 12, false, RDC.sub); K.t('매년 ' + ek(p.yr), x, yb - bh / 2 + 0.12, 12, false, RDC.sub); }
+        K.t(rp(p.n), x, yb - bh / 2 - 0.30, 12.5, true, RDC.ink); if (!easy && !(F.corp && !(p.now > 0.5))) { K.t('현재 ' + ek(p.now || 0), x, yb - bh / 2 - 0.08, 12, false, RDC.sub); K.t('매년 ' + ek(p.yr), x, yb - bh / 2 + 0.12, 12, false, RDC.sub); }
         K.line(x + lw, yb, x + w, yb, RDC.line, 0.9);
         C.forEach(function (c) { if (c.gap) return; var r = by[c.y]; if (!r) return; var bx = X(c.y), pay = r.up + r.ins, av = Math.max(0, r.bal + pay), ah = Math.min(av, dom) / dom * bh, ph = Math.min(pay, dom) / dom * bh, bad = r.bal < -0.5;
           if (ah > 0.005) K.rect(bx + 0.015, yb - ah, Math.max(0.01, cw - 0.03), ah, 'EDE6DA');
           if (pay > 0.5) { var ww = Math.max(0.04, cw * 0.56); K.rect(bx + (cw - ww) / 2, yb - Math.max(0.012, ph), ww, Math.max(0.012, ph), bad ? RDC.red : r.up > 0.5 ? RDC.mid : RDC.ink);
             var top = yb - Math.max(ph, ah);
-            if (r.up > 0.5) { K.t((r.rnd ? r.rnd + '차 ' : '') + '신고', bx + cw / 2, top - 0.22, 12, true, bad ? RDC.red : RDC.ink, 'center'); if (lab) K.t(ek(r.up), bx + cw / 2, top - 0.40, 12, false, RDC.body, 'center'); }
+            if (r.up > 0.5) { K.t(r.lab ? r.lab : (r.rnd ? r.rnd + '차 ' : '') + '신고', bx + cw / 2, top - 0.22, 12, true, bad ? RDC.red : RDC.ink, 'center'); if (lab) K.t(ek(r.up), bx + cw / 2, top - 0.40, 12, false, RDC.body, 'center'); }
             else if (lab && r.il && r.il.length) { K.t(r.il.map(function (z) { return (r1 ? '' : z.r + '차 ') + z.k + '/' + z.of; }).join(','), bx + cw / 2, top - 0.22, 12, false, bad ? RDC.red : RDC.sub, 'center'); if (cw >= 0.62) K.t(ek(r.ins).replace('원', ''), bx + cw / 2, top - 0.40, 12, false, bad ? RDC.red : RDC.body, 'center'); } } }); });
       var ya = y + 0.36 + (NR - 1) * lh + bh + 0.04;
       C.forEach(function (c, k) { var cx = x + lw + (k + 0.5) * cw; if (c.gap) { K.t('≈', cx, y + 0.36 + (NR * lh - 0.5) / 2 - 0.1, 16, true, RDC.sub, 'center'); K.t("'" + String(c.a).slice(2) + '~' + "'" + String(c.b).slice(2), cx, ya, 12, false, RDC.sub, 'center'); return; } if (k % st === 0 || k === n - 1 || c.y === yD) K.t(st === 1 && cw >= 0.6 ? c.y + '년' : String(c.y), cx, ya, 12, c.y === yD, c.y === yD ? RDC.red : RDC.sub, 'center'); });
@@ -871,7 +871,7 @@
           blocks: [table(K, CW, { head: ['방법(현상유지 대비)', '5년 후', '10년 후', '20년 후', '30년 후'], rows: [[{ t: '현상유지 세액 합계', b: true }].concat(PN.map(function (n, c) { var t = N('04 시점 현상유지 ' + n, kb.t[n]); return bI[c] < 0 ? EMC(t) : { t: t, b: true }; }))].concat(pk.map(function (r, ri) { return [tx(r.lab) + (r.ref && !/참고/.test(r.lab) ? '(참고)' : '')].concat(PN.map(function (n, c) { var t = r.d[n] == null ? '—' : Nd('04 시점 ' + r.lab + ' ' + n, r.d[n]); return bI[c] === ri ? EMC(t) : t; })); })), sum: { 0: 1 }, fs: 12, py: 0.04 }),
             legend(K, CW, [[RDC.hot, '붉은 칸 = 그 상속개시 시점에 세액 가장 적은 방법']])] }); }
       if (P.fund) { var F = P.fund;
-        pg4.push({ title: '자금출처 검토 및 분할 이전 계획 — ' + tx(F.lab), concl: fundConcl(F),
+        if (!F.corp) pg4.push({ title: '자금출처 검토 및 분할 이전 계획 — ' + tx(F.lab), concl: fundConcl(F),
           blocks: [fundFig(K, CW, F, F.rows.map(function (r) { return N('04 자금출처 ' + (r.t + 1) + '차 세액', r.tax); })), legend(K, CW, [[RDC.ink, '납부 소요액'], [RDC.mid, '보유자금 초과분'], [RDC.bar2, '보유자금']])] });
         /* 받는 사람별 연도별 납부 일정(2026-12-22 홍님 「각 수증자마다 개별로 언제 어떻게 납부할껀지가 매년 보이는게」) · 앞 쪽 그림 아래 글(잘리던 2/2 쪽)도 여기로 */
         var SY = {}; F.people.forEach(function (p) { (p.sch || []).forEach(function (r) { if (r.up > 0.5 || r.ins > 0.5) SY[r.y] = 1; }); }); var SYL = Object.keys(SY).map(Number).sort(function (a, b) { return a - b; });
