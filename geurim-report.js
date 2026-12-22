@@ -596,7 +596,7 @@
         else {
           L1 = '이전 ' + pc1(q.f) + (q.f < 0.9995 && q.done < 0.9995 ? '(누적 ' + pc1(q.done) + ')' : '');
           if (sh < 0.5) L3 = K.wrap(rp('→ 보유자금으로 납부 가능'), fs, true, ww);
-          else if (q.yrs > 0) { bad = true; L3 = K.wrap(rp('→ 부족 ' + ek(sh) + ' = 증여세 연부연납 ' + q.yrs + '년(신고 때 ' + ek(q.up) + ', 해마다 약 ' + ek(q.ins) + ', 가산금 ' + ek(q.intr) + ')'), fs, true, ww); }
+          else if (q.yrs > 0) { bad = true; L3 = K.wrap(rp('→ 부족 ' + ek(sh) + ' = 연부연납 ' + q.yrs + '년(신고 때 ' + ek(q.up) + ')'), fs, true, ww); }
           else { bad = true; L3 = K.wrap(rp('→ 부족 ' + ek(sh)), fs, true, ww); }
         }
         return { on: on, q: q, sh: sh, bad: bad, L1: L1, L3: L3 };
@@ -791,7 +791,10 @@
     pg2.push({ title: '사람별 소득 및 세액, 연간 자금 흐름', concl: M.giver + ' 세후 소득 ' + ek(KP.after) + ' − 생활비 ' + ek(KP.spend) + ' = 연간 순저축 ' + N('02 연간 순저축', KP.sv) + ' → ' + gy + '년 누적 ' + ek(KP.sv * gy) + ' 상속재산 가산',
       /* 2026-12-20 아빠 : 「(임대 포함)」 다음 줄, 연 소득 열 굵기·색 통일, 아래 계산 상자(결론 줄과 겹침) 뺌 · 산식은 설명 한 줄 */
       blocks: [table(K, CW, { head: ['사람', '순자산', '재산세 등', '종부세 등', '연 소득\n(임대 포함)', '종합소득세', '건강보험료', '세후 소득'], rows: prow, sum: { 0: 1 }, fs: 12, cols: [{ f: 1.5 }].concat([1, 2, 3, 4, 5, 6, 7].map(function () { return { f: 1.2, al: 'right', b: true }; })) }),
-        note(K, CW, ['세후 소득 = 연 소득 − 종합소득세 − 보유세 − 건강보험료 − 대출이자, 생활비, 지출 = ' + tx(M.spendTxt) + (M.spendEst ? '(가정)' : '')])] });
+        ].concat(M.fsrc && M.fsrc.length ? [] : [note(K, CW, ['세후 소득 = 연 소득 − 종합소득세 − 보유세 − 건강보험료 − 대출이자, 생활비, 지출 = ' + tx(M.spendTxt) + (M.spendEst ? '(가정)' : '')])])
+        /* 받는 사람 자금출처(2026-12-22 홍님) : 증여세·취득세 납부 재원 = 현재 자금출처 + 매년 추가 · 설명 두 줄은 한 상자로(쪽 넘침 막기) */
+        .concat(M.fsrc && M.fsrc.length ? [table(K, CW, { head: ['받는 사람', '수증 비율', '현재 자금출처', '매년 추가 자금출처'], rows: M.fsrc.map(function (f) { return [{ t: f.n, b: true }, pc1(f.s), N('02 자금출처 ' + f.n + ' 현재', f.now), N('02 자금출처 ' + f.n + ' 매년', f.yr) + (f.est ? '(추정)' : '')]; }), fs: 12, cols: [{ f: 1.5 }, { f: 1, al: 'right' }, { f: 1.4, al: 'right', b: true }, { f: 1.6, al: 'right', b: true }] }),
+          note(K, CW, ['세후 소득 = 연 소득 − 종합소득세 − 보유세 − 건강보험료 − 대출이자, 생활비, 지출 = ' + tx(M.spendTxt) + (M.spendEst ? '(가정)' : ''), '자금출처 = 받는 사람이 증여세, 취득세를 낼 돈(증여자 대납 = 추가 증여) · 매년 추가 = 입력값' + (M.fsrc.some(function (f) { return f.est; }) ? ', 입력 없으면 세후 소득의 50%(추정)' : '') + ' · 받은 부동산 임대료 절반 포함'])] : []) });
     C.push({ no: '02', title: '현황', pages: pg2 });
 
     /* 03 상속세 */
@@ -837,8 +840,13 @@
             legend(K, CW, [[RDC.hot, '붉은 칸 = 그 상속개시 시점에 세액 가장 적은 방법']])] }); }
       if (P.fund) { var F = P.fund;
         pg4.push({ title: '자금출처 검토 및 분할 이전 계획 — ' + tx(F.lab), concl: fundConcl(F),
-          blocks: [fundFig(K, CW, F, F.rows.map(function (r) { return N('04 자금출처 ' + (r.t + 1) + '차 세액', r.tax); })), legend(K, CW, [[RDC.ink, '납부 소요액'], [RDC.mid, '보유자금 초과분'], [RDC.bar2, '보유자금']]),
-            note(K, CW, ['납부 소요액 = 증여세 + 취득세 + 저가양수 대가 + 인수 채무', '보유자금 = 1차 현재 보유, 2차부터 직전 이전일 + 10년 + 1일까지 축적(연 ' + F.people.map(function (p) { return p.n + ' ' + ek(p.yr) + (p.est ? ' 추정' : ''); }).join(', ') + ')'].concat(F.rows.some(function (r) { return r.per.some(function (q) { return q.f > 0 && q.yrs > 0; }); }) ? ['연부연납 = 증여세 2천만원 초과, 납세담보 제공, 일반 5년(과세특례 15년), 가산금 부담(상증법 §71)'] : []).concat([(best.split ? '세액 비교표 = 분할 이전 반영(회차별 세액 = 다음 쪽)' : '세액 비교표 = 일시 이전 기준')]).concat(F.rem > 0.0005 ? ['미이전 지분 잔존 → 연 축적액 또는 수증 지분율 조정 필요'] : []), {})] }); }
+          blocks: [fundFig(K, CW, F, F.rows.map(function (r) { return N('04 자금출처 ' + (r.t + 1) + '차 세액', r.tax); })), legend(K, CW, [[RDC.ink, '납부 소요액'], [RDC.mid, '보유자금 초과분'], [RDC.bar2, '보유자금']])] });
+        /* 받는 사람별 연도별 납부 일정(2026-12-22 홍님 「각 수증자마다 개별로 언제 어떻게 납부할껀지가 매년 보이는게」) · 앞 쪽 그림 아래 글(잘리던 2/2 쪽)도 여기로 */
+        var SY = {}; F.people.forEach(function (p) { (p.sch || []).forEach(function (r) { if (r.up > 0.5 || r.ins > 0.5) SY[r.y] = 1; }); }); var SYL = Object.keys(SY).map(Number).sort(function (a, b) { return a - b; });
+        var sCell = function (p, y) { var r = (p.sch || []).filter(function (x) { return x.y === y; })[0]; if (!r || (r.up < 0.5 && r.ins < 0.5)) return { t: '—', col: RDC.sub }; var k = []; if (r.up > 0.5) k.push((r.rnd ? r.rnd + '차 ' : '') + '신고 납부 ' + ek(r.up)); var r1 = F.rows.filter(function (z) { return z.f > 0; }).length <= 1; (r.il || []).forEach(function (z) { k.push((r1 ? '' : z.r + '차분 ') + '연부연납 ' + z.k + '/' + z.of + '회 ' + ek(z.v)); }); k.push('남는 자금 ' + ek(r.bal)); return { t: k.join('\n'), col: r.bal < -0.5 ? RDC.hot : null }; };
+        pg4.push({ title: '받는 사람별 연도별 납부 일정 — ' + tx(F.lab), concl: F.people.map(function (p) { var L = (p.sch || []).filter(function (r) { return r.up > 0.5 || r.ins > 0.5; }), tot = L.reduce(function (a, r) { return a + r.up + r.ins; }, 0); return p.n + ' ' + L.length + '번 납부, 합계 ' + ek(tot); }).join(', '),
+          blocks: (SYL.length ? [table(K, CW, { head: ['연도'].concat(F.people.map(function (p) { return p.n + '\n현재 ' + ek(p.now || 0) + ', 매년 ' + ek(p.yr) + (p.est ? '(추정)' : ''); })), rows: SYL.map(function (y) { return [{ t: y + '년', b: true }].concat(F.people.map(function (p) { return sCell(p, y); })); }), fs: 12, py: 0.04, cols: [{ f: 0.8 }].concat(F.people.map(function () { return { f: 2 }; })) })] : [])
+            .concat([note(K, CW, ['납부 = 이전할 때 신고 납부(취득세 등 + 증여세 중 보유자금 한도) + 연부연납 회분(가산금 포함) · 남는 자금 = 현재 자금출처 + 매년 추가 − 그해까지 낸 돈'].concat(['납부 소요액 = 증여세 + 취득세 + 저가양수 대가 + 인수 채무', '보유자금 = 1차 현재 보유, 2차부터 직전 이전일 + 10년 + 1일까지 축적(연 ' + F.people.map(function (p) { return p.n + ' ' + ek(p.yr) + (p.est ? ' 추정' : ''); }).join(', ') + ')'].concat(F.rows.some(function (r) { return r.per.some(function (q) { return q.f > 0 && q.yrs > 0; }); }) ? ['연부연납 = 증여세 2천만원 초과, 납세담보 제공, 일반 5년(과세특례 15년), 가산금 부담(상증법 §71)'] : []).concat([(best.split ? '세액 비교표 = 분할 이전 반영(회차별 세액 = 다음 쪽)' : '세액 비교표 = 일시 이전 기준')]).concat(F.rem > 0.0005 ? ['미이전 지분 잔존 → 연 축적액 또는 수증 지분율 조정 필요'] : [])), {})]) }); }
       var SPW = best && !best.base && best.split ? best : null;
       if (SPW) { var SD = SPW.split.det, sdt = { gift: 0, acq: 0, cgt: 0 }; SD.forEach(function (r) { sdt.gift += r.gift; sdt.acq += r.acq; sdt.cgt += r.cgt; });
         pg4.push({ title: '자금출처 분할 이전 반영 세액 — ' + SPW.name, concl: '상속개시 전 ' + SPW.split.n + '회 이전' + (SPW.split.rem > 0.0005 ? '(미이전 ' + pc1(SPW.split.rem) + ' 상속재산)' : '') + ' 반영 세액 합계 ' + N('04 분할 반영 세액 합계', SPW.total) + ' / 일시 이전 가정 ' + ek(SPW.once) + ' 대비 ' + (Math.abs(SPW.total - SPW.once) < 0.5 ? '동일' : (SPW.total > SPW.once ? '+' : '△') + ek(Math.abs(SPW.total - SPW.once))),
