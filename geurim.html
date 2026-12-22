@@ -2294,7 +2294,7 @@ html body #pkRoot .pv-svl{display:block;color:#555}
     var y00 = +String(D0).slice(0, 4), sch = {};
     ids.forEach(function (id) { var mx = -1; Object.keys(ua[id]).concat(Object.keys(cm[id])).forEach(function (k) { mx = Math.max(mx, +k); }); var L = [], bal = 0, n = 0;
       for (var o = 0; o <= mx; o++) { var inF = o === 0 ? av0[id] : ys[id].v, up = ua[id][o] || 0, ins = cm[id][o] || 0; bal += inF - up - ins; if (ins > 0.5) n++;
-        L.push({ o: o, y: y00 + o, inF: inF, up: up, ins: ins, n: ins > 0.5 ? n : 0, il: (ia[id][o] || []).map(function (z) { return { r: z.r, k: z.k, of: z.of, v: z.v }; }), rnd: up > 0.5 ? rows.filter(function (r) { return 10 * r.t === o; }).map(function (r) { return r.t + 1; })[0] || 0 : 0, bal: bal }); }
+        L.push({ o: o, y: y00 + o, inF: inF, up: up, ins: ins, n: ins > 0.5 ? n : 0, il: (ia[id][o] || []).map(function (z) { return { r: z.r, k: z.k, of: z.of, v: z.v }; }), rnd: up > 0.5 ? rows.filter(function (r) { return 10 * r.t === o; }).map(function (r) { return r.t + 1; })[0] || 0 : 0, bal: Math.abs(bal) < 1e4 ? 0 : bal });   /* 1만원 미만 = 0(반올림 찌꺼기) */ }
       sch[id] = L; });
     return { rows: rows, rem: left(), ys: ys, ids: ids, sh: sh, rm: rm, sch: sch, now: av0 };
   }
@@ -3116,7 +3116,7 @@ html body #pkRoot .pv-svl{display:block;color:#555}
     function loadJs(u) { return new Promise(function (ok, no) { var x = document.createElement('script'); x.src = u; x.onload = ok; x.onerror = function () { no(new Error(u + ' 못 읽음')); }; document.head.appendChild(x); }); }
     function go(kind) {
       if (busy) return; busy = true; var t0 = Date.now(), lab = { pdf: 'PDF', pptx: 'PPT', xlsx: '엑셀' }[kind]; msg.textContent = lab + ' 만드는 중…';
-      (window.GMRP ? Promise.resolve() : loadJs('geurim-report.js?v=3')).then(function () { return window.GMRP.make(kind, { apx: !!(ap && ap.checked) }); })
+      (window.GMRP ? Promise.resolve() : loadJs('geurim-report.js?v=4')).then(function () { return window.GMRP.make(kind, { apx: !!(ap && ap.checked) }); })
         .then(function (o) { window.GMRP.save(o); msg.textContent = lab + ' 받음 — ' + o.name + ' (' + Math.round((Date.now() - t0) / 100) / 10 + '초)' + (o.info && o.info.over && o.info.over.length ? ' · ⚠ ' + o.info.over.join(', ') + '쪽 넘침' : ''); },
           function (e) { msg.textContent = lab + ' 못 만듦 : ' + (e && e.message || e); }).then(function () { busy = false; });
     }
