@@ -1491,6 +1491,43 @@ html body #pkRoot .pv-rk .v .pv-kt{margin-left:6px;font-size:var(--fs-b);font-we
 html body #pkRoot .pv-rk .v .pv-kt{white-space:nowrap}@media (min-width:761px){html body #pkRoot .pv-rk-r{grid-template-columns:34px minmax(220px,380px) minmax(0,1fr) 260px}}
 html body #pkRoot .pv-tl .lb.s{font-size:8.6px}
 html body #pkRoot i.pv-auto{font-style:normal;font-size:var(--fs-xs)!important;font-weight:600;color:#2F6F4F;background:#E8F3EC;border-radius:3px;padding:0 4px;margin-left:4px;vertical-align:1px}
+
+/* ③ 이전 플랜 · 납부 타임테이블 정돈(2026-12-22 홍님 「너무 너저분해보이지 않어 정돈되어보여?」 · 「글씨 크기도 좀 너저분해 작아서 보이지도 않고」)
+   글씨 역할 4가지만 : 제목 --fs-h1 · 상자 제목 --fs-h2 · 본문(줄 이름·표 값·펼치기) --fs-l · 단추·선택 칸·표 머리·둘째 줄 --fs-b · 한 줄 설명·범례 --fs-s (--fs-xs 안 씀)
+   왼쪽 시작점 하나 · 단추·선택 칸 높이 44px · 블록 사이 12px */
+html body #pkRoot .gm-h small,html body #pkRoot .gm-h .pv-hs{margin-left:0!important}
+html body #pkRoot .pv-who3{margin:0 0 12px!important}
+html body #pkRoot details.pv-lowd,html body #pkRoot .pv-fwsel,html body #pkRoot .pv-fundbox,html body #pkRoot details.pv-sch{margin:0 0 12px!important}
+html body #pkRoot details.pv-lowd>summary,html body #pkRoot details.pv-sch>summary,html body #pkRoot details.pv-schd>summary,html body #pkRoot details.pv-tbd>summary,html body #pkRoot details.pv-fdet>summary{font-size:var(--fs-l)!important;font-weight:700!important;min-height:44px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:0!important}
+html body #pkRoot details.pv-lowd>summary small,html body #pkRoot details.pv-sch>summary small{font-size:var(--fs-s)!important;font-weight:400!important;color:#6B635A!important;margin:0!important}
+html body #pkRoot .pv-fb{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px!important}
+html body #pkRoot .pv-fb>span{font-size:var(--fs-l)!important;font-weight:700!important;color:#343434!important;margin-right:4px}
+html body #pkRoot .pv-fb>button,html body #pkRoot .pv-fwsel select,html body #pkRoot .pv-who3 input.pv-d0,html body #pkRoot .pv-who3 button.pv-lowb{font-size:var(--fs-b)!important;height:44px!important;min-height:44px!important;box-sizing:border-box!important}
+html body #pkRoot .pv-fwsel select{font-family:inherit!important;padding:0 36px 0 14px!important;border:1px solid #D4D4D4!important;border-radius:22px!important;background-color:#FFFFFF!important;color:#2F3330!important;max-width:100%}
+html body #pkRoot .pv-who3 input.pv-d0{border-radius:22px!important;border:1px solid #D4D4D4!important;padding:0 14px!important}
+html body #pkRoot .pv-fundbox{padding:0 0 12px!important}
+html body #pkRoot .pv-fundbox>.pv-fbh{padding:10px 16px!important}
+html body #pkRoot .pv-fundbox>.pv-fsum,html body #pkRoot .pv-fundbox>.pv-fb,html body #pkRoot .pv-fundbox>.pv-short,html body #pkRoot .pv-fundbox>.pv-tw,html body #pkRoot .pv-fundbox>.pv-nal,html body #pkRoot .pv-fundbox>details{margin-left:16px!important;margin-right:16px!important}
+html body #pkRoot .pv-fundbox>.pv-fsum{font-size:var(--fs-l)!important;margin-top:4px!important;margin-bottom:10px!important}
+html body #pkRoot .pv-fundbox>.pv-fb{margin-bottom:10px!important}
+html body #pkRoot .pv-fundbox .pv-nal{font-size:var(--fs-s)!important;margin-top:8px!important}
+html body #pkRoot .pv-q{width:22px!important;height:22px!important;font-size:var(--fs-s)!important;margin-left:6px!important}
+html body #pkRoot table.pv-fund th,html body #pkRoot table.pv-fund td{padding:8px 12px!important;text-align:center!important;vertical-align:middle!important}
+html body #pkRoot table.pv-fund th:first-child,html body #pkRoot table.pv-fund td:first-child{text-align:left!important}
+html body #pkRoot table.pv-fund thead th{font-size:var(--fs-b)!important}
+html body #pkRoot table.pv-fund tbody th,html body #pkRoot table.pv-fund tbody td{font-size:var(--fs-l)!important}
+html body #pkRoot .pv-fundbox table.pv-fund th small,html body #pkRoot .pv-fundbox table.pv-fund td small,html body #pkRoot table.pv-fund th small,html body #pkRoot table.pv-fund td small{font-size:var(--fs-b)!important;font-weight:400!important;color:#6B635A!important;display:block;margin-top:2px}
+html body #pkRoot table.pv-fund td[colspan]{text-align:left!important}
+html body #pkRoot .pv-tl svg{min-width:0!important;max-width:none!important}
+html body #pkRoot .pv-tl .nm{font-size:var(--fs-l)!important}
+html body #pkRoot .pv-tl .sm{font-size:var(--fs-s)!important}
+html body #pkRoot .pv-tl .lb{font-size:var(--fs-b)!important}
+html body #pkRoot .pv-tl .lb.s{font-size:var(--fs-s)!important}
+html body #pkRoot .pv-tl .lb.r{fill:#B3261E!important}
+html body #pkRoot .pv-tl .yr{font-size:var(--fs-s)!important}
+html body #pkRoot .pv-tl .dtl{font-size:var(--fs-b)!important}
+html body #pkRoot .pv-tl .up{font-size:var(--fs-s)!important}
+html body #pkRoot .pv-tlk{font-size:var(--fs-s)!important;margin-top:6px!important}
 </style></head><body><div class="wrap gm-wide" id="pkRoot">
   <h1>자산 흐름 — 그림으로 넣기 <small style="font-size:var(--fs-b);font-weight:400;color:#777777">시안 · 예시 값 · 세액은 기존 계산기 엔진으로 계산</small></h1>
   <div id="gmMain">
@@ -1701,7 +1738,7 @@ html body #pkRoot i.pv-auto{font-style:normal;font-size:var(--fs-xs)!important;f
     [].slice.call(T.querySelectorAll('.pv-u')).forEach(function (e) { var v = e.children[1] ? pos(e.getAttribute('data-u')) : null; if (v && v.gap) ln('M' + v.cx + ' ' + v.mb + 'V' + v.st); });
     G.innerHTML = o;
   }
-  window.addEventListener('resize', function () { layout(); });
+  window.addEventListener('resize', function () { layout(); clearTimeout(window.__tlT); window.__tlT = setTimeout(tlFit, 150); }); document.addEventListener('toggle', function (e) { if (e.target && e.target.querySelector && e.target.querySelector('.pv-tl')) tlFit(); }, true);
 
   /* ---------- 재산 계산 바탕 ---------- */
   var IR = 0.04, DR = 0.031, CT = 0.19, MEMO = {};
@@ -2351,40 +2388,54 @@ html body #pkRoot i.pv-auto{font-style:normal;font-size:var(--fs-xs)!important;f
   /* 받는 사람별 납부 타임테이블(2026-12-22 홍님 「가로로 쭉 타임테이블 그려서 얼마씩 내는지 각자 그래프」) : 가로 = 연도 · 사람마다 한 줄 · 진한 막대 = 그해 낼 돈 · 옅은 막대 = 그해 쓸 수 있는 자금 · 빨강 = 모자람 */
   /* 연도 칸 만들기(2026-12-22 홍님 「년도를 계속 쭉 넣지 말고 물결처럼 중략」) : 낼 돈·상속이 없는 해가 3년 넘게 이어지면 ≈ 한 칸으로 줄임 */
   function tlCols(Y0, Y1, ev) { var C = [], y = Y0; while (y <= Y1) { if (ev[y]) { C.push({ y: y }); y++; continue; } var z = y; while (z <= Y1 && !ev[z]) z++; if (z - y > 3) { C.push({ gap: true, a: y, b: z - 1 }); } else for (var k = y; k < z; k++) C.push({ y: k }); y = z; } var ix = {}; C.forEach(function (c, i) { if (!c.gap) ix[c.y] = i; }); return { C: C, ix: ix }; }
-  function schedSvg(fp) {
+  /* 타임테이블 글씨 = 화면 글씨 역할 그대로(2026-12-22 홍님 「상속세 숫자부분이 붕뜨는데」 · 「글씨 크기도 좀 너저분해 작아서 보이지도 않고」)
+     그림 1단위 = 화면 1px(칸 너비에 맞춰 다시 그림) · 이름 = 큰 본문(--fs-l) · 금액 = 본문(--fs-b) · 회차·연도·보조 = 작은 글(--fs-s) · 휴대폰 = 최소 너비만큼 옆으로 밀어 봄 */
+  var TLW = 0, TLF = [];
+  function tlFs() { var cs = null; try { cs = getComputedStyle($('pkRoot') || document.documentElement); } catch (e) {} var g = function (k, d) { var v = cs ? parseFloat(cs.getPropertyValue(k)) : NaN; return v > 0 ? v : d; }; return { l: g('--fs-l', 20), b: g('--fs-b', 18), s: g('--fs-s', 15) }; }
+  function tlTw(t, fs) { var w = 0; String(t).split('').forEach(function (ch) { w += /[가-힣]/.test(ch) ? 1 : /[0-9A-Za-z%/]/.test(ch) ? 0.62 : /[.,·\s]/.test(ch) ? 0.3 : 0.7; }); return w * fs; }
+  function tlFit() { [].forEach.call(document.querySelectorAll('.pv-tl[data-tk]'), function (el) { var w = el.clientWidth; if (!(w > 50)) return; TLW = w; if (Math.abs(w - (+el.getAttribute('data-w') || 0)) <= 4) return; var fp = TLF[+el.getAttribute('data-tk')]; if (!fp) return; var d = document.createElement('div'); d.innerHTML = schedSvg(fp, w); if (d.firstChild) el.parentNode.replaceChild(d.firstChild, el); }); }
+  function schedSvg(fp, wAv) {
     var ids = fp.ids, Y0 = Infinity, Y1 = -Infinity, mp = 1, ev = {};
     ids.forEach(function (id) { (fp.sch[id] || []).forEach(function (r) { var q = r.up + r.ins; if (q > 0.5) { Y0 = Math.min(Y0, r.y); Y1 = Math.max(Y1, r.y); mp = Math.max(mp, q); ev[r.y] = 1; } }); });
     var IH = fp.inh; if (IH) IH.L.forEach(function (z) { Y0 = Math.min(Y0, z.y); Y1 = Math.max(Y1, z.y); ev[z.y] = 1; });
     if (!isFinite(Y0)) return '';
     var yD = fp.death ? +fp.death.slice(0, 4) : null; if (yD && yD >= Y0 && yD <= Y1) ev[yD] = 1;
-    var TC = tlCols(Y0, Y1, ev), C = TC.C, ix = TC.ix;
-    var rows1 = fp.rows.filter(function (r) { return r.f > 0; }).length <= 1, n = C.length, LW = 118, PW = 872, cw = PW / n, NW = cw < 50, STG = cw < 34, AM = function (v) { return NW ? W(v).replace(/,/g, '') : W(v); }, LH = 74, BH = 52, TOP = 28, dom = mp * 1.6, h = '', NR = ids.length + (IH ? 1 : 0), X = function (y) { return LW + ix[y] * cw; };
-    /* 막대 위 글 : 좁은 칸 = 홀수 칸 한 줄 위로(겹침 방지) · 상속개시 해 = 점선 오른쪽에서 시작(점선과 안 닿게) */
+    var TC = tlCols(Y0, Y1, ev), C = TC.C, ix = TC.ix, F = tlFs(), fL = F.l, fB = F.b, fS = F.s;
+    var rows1 = fp.rows.filter(function (r) { return r.f > 0; }).length <= 1, n = C.length;
+    /* 금액 글이 칸에 들어가는지 : 안 들어가면 작은 글 + 쉼표 뺌 → 그래도 안 들어가면 홀수 칸 한 줄 위로 */
+    var amtL = [], labL = []; ids.forEach(function (id) { (fp.sch[id] || []).forEach(function (r) { var p = r.up + r.ins; if (p > 0.5) { amtL.push(W(p)); labL.push(r.lab || (r.up > 0.5 ? (r.rnd ? r.rnd + '차 신고' : '신고') : '9/9')); } }); }); if (IH) IH.L.forEach(function (z) { amtL.push(W(z.v + (IH.gx || 0))); labL.push(z.k ? z.k + '/' + z.of : '신고'); });
+    var mxW = function (L, fs, cp) { return Math.max.apply(null, [0].concat(L.map(function (t) { return tlTw(cp ? String(t).replace(/,/g, '') : t, fs); }))); };
+    /* 휴대폰(좁은 화면) = 금액이 작은 글로 칸에 들어갈 만큼 그림을 넓혀 옆으로 밀어 봄 · PC = 화면 너비 그대로, 안 들어가면 홀수 칸을 한 단 위로 */
+    var avW = wAv > 50 ? wAv : TLW > 50 ? TLW : 994, LW = Math.round(fL * 7.8), need = LW + 4 + n * (Math.max(mxW(amtL, fS, true), mxW(labL, fS)) + 10), TW = Math.round(Math.max(avW, fB * 50, avW < 1000 ? need : 0)), PW = TW - LW - 4;
+    var cw = PW / n, X = function (y) { return LW + ix[y] * cw; };
+    var NW = mxW(amtL, fB) > cw - 6, fA = NW ? fS : fB, STG = NW && mxW(amtL, fS, true) > cw - 4, AM = function (v) { return NW ? W(v).replace(/,/g, '') : W(v); };
+    var BH = Math.round(fB * 2), STK = (fA + fS + 9) * (STG ? 2 : 1), LH = BH + STK + 14, TOP = Math.round(fB + 12), dom = mp * 1.6, h = '', NR = ids.length + (IH ? 1 : 0);
+    var ybOf = function (i) { return TOP + i * LH + LH - 8; };
     var xDl = yD && ix[yD] != null ? X(yD) + cw * ((+fp.death.slice(5, 7) - 1) / 12) : null;
-    var TX = function (x0, y, ty, cls, t) { var up = STG && ix[y] % 2 ? 12 : 0, cx = x0 + cw / 2, st = ''; if (xDl != null && y === yD) { var hw = String(t).length * 3.6; if (cx - hw < xDl + 3) { cx = xDl + 4; st = ' style="text-anchor:start"'; } } return '<text x="' + cx + '" y="' + (ty - up) + '" class="' + cls + '"' + st + '>' + esc(t) + '</text>'; };
-    /* 상속세 = 맨 위 줄(2026-12-22 홍님 「상속세를 좀 앞으로 당겨와 … 안보이고」) */
-    if (IH) { var GX = IH.gx || 0, ybI = TOP + BH, mI = Math.max.apply(null, IH.L.map(function (z) { return z.v + (z.k ? 0 : GX); })) * (IH.L.length > 1 ? 2 : 1.25);   /* 회분 금액·회차 글이 띠 안에 들도록 막대 낮춤 */
-      h += '<rect x="0" y="' + (TOP - 6) + '" width="' + (LW + PW) + '" height="' + (BH + 12) + '" class="ihb"/><text x="6" y="' + (ybI - BH / 2) + '" class="nm r">상속세</text><text x="6" y="' + (ybI - BH / 2 + 16) + '" class="sm">상속인 공동</text><text x="6" y="' + (ybI - BH / 2 + 30) + '" class="sm b">' + W(IH.tax) + (IH.intr ? ' + 가산금' : '') + (GX > 0.5 ? ' + 남은 증여세 ' + W(GX) : '') + '</text><line x1="' + LW + '" y1="' + ybI + '" x2="' + (LW + PW) + '" y2="' + ybI + '" class="ax"/>';
+    var TX = function (x0, y, ty, cls, t, fs) { var up = STG && ix[y] % 2 ? fA + fS + 9 : 0, cx = x0 + cw / 2, st = ''; if (xDl != null && y === yD) { var hw = tlTw(t, fs) / 2; if (cx - hw < xDl + 4) { cx = xDl + 5; st = ' style="text-anchor:start"'; } } return '<text x="' + cx + '" y="' + (ty - up) + '" class="' + cls + '"' + st + '>' + esc(t) + '</text>'; };
+    var LT = function (yb, cls1, t1, cls2, t2, cls3, t3) { var b3 = yb - 4, b2 = b3 - fS - 5, b1 = b2 - fS - 6; return '<text x="6" y="' + b1 + '" class="' + cls1 + '">' + esc(t1) + '</text><text x="6" y="' + b2 + '" class="' + cls2 + '">' + esc(t2) + '</text>' + (t3 ? '<text x="6" y="' + b3 + '" class="' + cls3 + '">' + esc(t3) + '</text>' : ''); };
+    var labs = function (x, y, top, lab, amt, bold, cl2) { return TX(x, y, top - 4, 'lb s' + (cl2 || ''), lab, fS) + TX(x, y, top - 4 - fS - 5, 'lb' + (NW ? ' s' : '') + (bold ? ' b' : '') + (cl2 || ''), amt, fA); };
+    /* 상속세 = 맨 위 줄 · 회색 띠 안에 이름·합계·막대·금액 모두 들게(2026-12-22 홍님 「상속세 숫자부분이 붕뜨는데」) */
+    if (IH) { var GX = IH.gx || 0, ybI = ybOf(0), mI = Math.max.apply(null, IH.L.map(function (z) { return z.v + (z.k ? 0 : GX); })) / 0.85;
+      h += '<rect x="0" y="' + (ybI - LH + 10) + '" width="' + (LW + PW) + '" height="' + (LH - 2) + '" class="ihb"/>' + LT(ybI, 'nm r', '상속세', 'sm', '상속인 공동', 'sm b', W(IH.tax) + (IH.intr ? ' + 가산금' : '') + (GX > 0.5 ? ' + 남은 증여세 ' + W(GX) : '')) + '<line x1="' + LW + '" y1="' + ybI + '" x2="' + (LW + PW) + '" y2="' + ybI + '" class="ax"/>';
       IH.L.forEach(function (z) { if (ix[z.y] == null) return; var g = z.k ? 0 : GX, x = X(z.y), ph = z.v / mI * BH, gh = g / mI * BH, bw = Math.max(3, cw * 0.56), bx = x + (cw - bw) / 2, lab = z.k ? z.k + '/' + z.of : (z.v > 0.5 ? '신고' : '') + (g > 0.5 ? (z.v > 0.5 ? ' + ' : '') + '남은 증여세' : '');
-        h += '<g><title>' + esc(z.y + '년 · ' + (z.k ? '상속세 연부연납 ' + z.k + '/' + z.of + '회 ' + W(z.v) : (z.v > 0.5 ? '상속세 신고 납부 ' + W(z.v) : '') + (g > 0.5 ? ' · 상속개시 뒤 남은 증여세 연부연납 원금 ' + W(g) + ' 함께 냄(상속받은 재산에서)' : ''))) + '</title>' + (ph > 0 ? '<rect x="' + bx + '" y="' + (ybI - ph) + '" width="' + bw + '" height="' + Math.max(1, ph) + '" class="ih"/>' : '') + (gh > 0 ? '<rect x="' + bx + '" y="' + (ybI - ph - gh) + '" width="' + bw + '" height="' + Math.max(1, gh) + '" class="ins"/>' : '') + TX(x, z.y, ybI - ph - gh - 4, 'lb' + (NW && z.k ? ' s' : ''), lab) + TX(x, z.y, ybI - ph - gh - 16, z.k ? 'lb' + (NW ? ' s' : '') : 'lb b', z.k ? AM(z.v + g) : W(z.v + g)) + '</g>'; }); }
+        h += '<g><title>' + esc(z.y + '년 · ' + (z.k ? '상속세 연부연납 ' + z.k + '/' + z.of + '회 ' + W(z.v) : (z.v > 0.5 ? '상속세 신고 납부 ' + W(z.v) : '') + (g > 0.5 ? ' · 상속개시 뒤 남은 증여세 연부연납 원금 ' + W(g) + ' 함께 냄(상속받은 재산에서)' : ''))) + '</title>' + (ph > 0 ? '<rect x="' + bx + '" y="' + (ybI - ph) + '" width="' + bw + '" height="' + Math.max(1, ph) + '" class="ih"/>' : '') + (gh > 0 ? '<rect x="' + bx + '" y="' + (ybI - ph - gh) + '" width="' + bw + '" height="' + Math.max(1, gh) + '" class="ins"/>' : '') + labs(x, z.y, ybI - ph - gh, lab, z.k ? AM(z.v + g) : W(z.v + g), !z.k) + '</g>'; }); }
     ids.forEach(function (id, i0) {
-      var i = i0 + (IH ? 1 : 0), yb = TOP + i * LH + BH, by = {}; (fp.sch[id] || []).forEach(function (r) { by[r.y] = r; });
-      var SB = fp.sub && fp.sub[id]; h += '<text x="0" y="' + (yb - BH / 2) + '" class="nm">' + esc(nameOf(id)) + '</text><text x="0" y="' + (yb - BH / 2 + 16) + '" class="sm">' + esc(SB ? SB[0] : '현재 ' + W(fp.now[id])) + '</text><text x="0" y="' + (yb - BH / 2 + 30) + '" class="sm">' + esc(SB ? SB[1] || '' : '매년 ' + W(fp.ys[id].v) + (fp.rent ? ' + 임대' : '')) + '</text>';
+      var yb = ybOf(i0 + (IH ? 1 : 0)), by = {}; (fp.sch[id] || []).forEach(function (r) { by[r.y] = r; });
+      var SB = fp.sub && fp.sub[id]; h += LT(yb, 'nm', nameOf(id), 'sm', SB ? SB[0] : '현재 ' + W(fp.now[id]), 'sm', SB ? SB[1] || '' : '매년 ' + W(fp.ys[id].v) + (fp.rent ? ' + 임대' : ''));
       h += '<line x1="' + LW + '" y1="' + yb + '" x2="' + (LW + PW) + '" y2="' + yb + '" class="ax"/>';
       C.forEach(function (c) { if (c.gap) return; var y = c.y, r = by[y]; if (!r) return; var x = X(y), pay = r.up + r.ins, av = Math.max(0, r.bal + pay), ah = Math.min(av, dom) / dom * BH, ph = Math.min(pay, dom) / dom * BH, bad = r.bal < -0.5;
         var tip = y + '년 · ' + (r.tip ? r.tip + ' · ' : '') + '낼 돈 ' + W(pay) + ' · 쓸 수 있는 자금 ' + W(av) + ' · 남는 자금 ' + W(r.bal) + (r.rnt ? ' · 그해 들어온 임대 순수익 몫 ' + W(r.rnt) : '');
-        h += '<g><title>' + esc(tip) + '</title><rect x="' + (x + 1) + '" y="' + (yb - ah) + '" width="' + Math.max(1, cw - 2) + '" height="' + ah + '" class="av"/>' + (av > dom && pay < 0.5 ? '<text x="' + (x + cw / 2) + '" y="' + (yb - BH - 2) + '" class="up">▲</text>' : '');
+        h += '<g><title>' + esc(tip) + '</title><rect x="' + (x + 1) + '" y="' + (yb - ah) + '" width="' + Math.max(1, cw - 2) + '" height="' + ah + '" class="av"/>' + (av > dom && pay < 0.5 ? '<text x="' + (x + cw / 2) + '" y="' + (yb - BH - 3) + '" class="up">▲</text>' : '');
         if (pay > 0.5) { var bw = Math.max(3, cw * 0.56), bx = x + (cw - bw) / 2, lab = r.lab ? r.lab : r.up > 0.5 ? (r.rnd ? r.rnd + '차 신고' : '신고') : (r.il && r.il.length ? r.il.map(function (z) { return (rows1 ? '' : z.r + '차 ') + z.k + '/' + z.of; }).join(',') : '');
           h += '<rect x="' + bx + '" y="' + (yb - ph) + '" width="' + bw + '" height="' + Math.max(1, ph) + '" class="' + (bad ? 'bad' : r.up > 0.5 ? 'up1' : 'ins') + '"/>';
-          var sm = NW && !(r.up > 0.5) ? ' s' : '';   /* 회분 금액 = 칸이 좁아도 늘 표시(2026-12-22 홍님 「결국은 다 보여달라고 매회차」) */
-          h += TX(x, c.y, yb - Math.max(ph, ah) - 4, 'lb' + sm + (bad ? ' r' : ''), lab);
-          h += TX(x, c.y, yb - Math.max(ph, ah) - 16, 'lb' + sm + (r.up > 0.5 ? ' b' : ''), r.up > 0.5 ? W(pay) : AM(pay)); }
+          h += labs(x, c.y, yb - Math.max(ph, ah), lab, r.up > 0.5 ? W(pay) : AM(pay), r.up > 0.5, bad ? ' r' : ''); }   /* 회분 금액 = 칸이 좁아도 늘 표시(2026-12-22 홍님 「결국은 다 보여달라고 매회차」) */
         h += '</g>'; }); });
-    var yA = TOP + NR * LH - LH + BH + 16, st = cw >= 30 ? 1 : cw >= 14 ? 2 : 5;
-    C.forEach(function (c, k) { var cx = LW + (k + 0.5) * cw; if (c.gap) { h += '<text x="' + cx + '" y="' + (TOP + (NR * LH - LH + BH) / 2) + '" class="gp">≈</text><text x="' + cx + '" y="' + yA + '" class="yr gp2">' + "'" + String(c.a).slice(2) + '~' + "'" + String(c.b).slice(2) + '</text>'; return; } if (k % st === 0 || k === n - 1 || c.y === yD) h += '<text x="' + cx + '" y="' + yA + '" class="yr' + (c.y === yD ? ' d' : '') + '">' + (cw >= 30 ? c.y : "'" + String(c.y).slice(2)) + '</text>'; });
-    if (yD && ix[yD] != null) { var xD = X(yD) + cw * ((+fp.death.slice(5, 7) - 1) / 12); var rt0 = xD > LW + PW * 0.6; h += '<line x1="' + xD + '" y1="' + (TOP - 16) + '" x2="' + xD + '" y2="' + (TOP + NR * LH - LH + BH) + '" class="dth"/><text x="' + (rt0 ? xD - 4 : xD + 4) + '" y="' + (TOP - 8) + '" class="dtl"' + (rt0 ? ' text-anchor="end"' : '') + '>상속개시 ' + fp.death.replace(/-/g, '.') + ' (' + fp.gy + '년 뒤)</text>'; }
-    var H = yA + 8;
-    return '<div class="pv-tl"><svg viewBox="0 0 ' + (LW + PW + 4) + ' ' + H + '" role="img" aria-label="받는 사람별 연도별 납부 타임테이블">' + h + '</svg><div class="pv-tlk">' + (IH ? '<span><i class="ih"></i>상속세(상속받은 재산에서 · 연부연납 10년)</span>' + (IH.gx > 0.5 ? '<span><i class="ins"></i>상속 뒤 남은 증여세 분납 = 상속 때 함께 냄</span>' : '') : '') + (fp.debt && Object.keys(fp.debt).length ? '<span>넘겨받은 대출 원금 = 상속 때 상속재산으로 정리(이자만 냄)</span>' : '') + '<span><i class="up1"></i>이전 때 신고 납부</span><span><i class="ins"></i>연부연납 회분</span><span><i class="av"></i>그해 쓸 수 있는 자금(▲ = 위로 넘침)</span><span><i class="bad"></i>자금 모자람</span><span>≈ = 낼 돈 없는 해 줄임</span></div></div>';
+    var yL = ybOf(NR - 1), yA = yL + fS + 8, st = cw >= fS * 3 ? 1 : cw >= fS * 1.6 ? 2 : 5;
+    C.forEach(function (c, k) { var cx = LW + (k + 0.5) * cw; if (c.gap) { h += '<text x="' + cx + '" y="' + (yL - 6) + '" class="gp">≈</text><text x="' + cx + '" y="' + yA + '" class="yr gp2">' + "'" + String(c.a).slice(2) + '~' + "'" + String(c.b).slice(2) + '</text>'; return; } if (k % st === 0 || k === n - 1 || c.y === yD) h += '<text x="' + cx + '" y="' + yA + '" class="yr' + (c.y === yD ? ' d' : '') + '">' + (cw >= fS * 3 ? c.y : "'" + String(c.y).slice(2)) + '</text>'; });
+    if (yD && ix[yD] != null) { var xD = X(yD) + cw * ((+fp.death.slice(5, 7) - 1) / 12); var rt0 = xD > LW + PW * 0.6; h += '<line x1="' + xD + '" y1="' + (TOP - fB - 4) + '" x2="' + xD + '" y2="' + yL + '" class="dth"/><text x="' + (rt0 ? xD - 5 : xD + 5) + '" y="' + (TOP - 6) + '" class="dtl"' + (rt0 ? ' text-anchor="end"' : '') + '>상속개시 ' + fp.death.replace(/-/g, '.') + ' (' + fp.gy + '년 뒤)</text>'; }
+    var H = Math.round(yA + 8), k0 = TLF.indexOf(fp); if (k0 < 0) { TLF.push(fp); k0 = TLF.length - 1; if (TLF.length > 60) TLF.splice(0, 20); k0 = TLF.indexOf(fp); }
+    return '<div class="pv-tl" data-tk="' + k0 + '" data-w="' + Math.round(avW) + '"><svg viewBox="0 0 ' + TW + ' ' + H + '" width="' + TW + '" height="' + H + '" style="width:' + TW + 'px;height:' + H + 'px" role="img" aria-label="받는 사람별 연도별 납부 타임테이블">' + h + '</svg><div class="pv-tlk">' + (IH ? '<span><i class="ih"></i>상속세(상속받은 재산에서 · 연부연납 10년)</span>' + (IH.gx > 0.5 ? '<span><i class="ins"></i>상속 뒤 남은 증여세 분납 = 상속 때 함께 냄</span>' : '') : '') + (fp.debt && Object.keys(fp.debt).length ? '<span>넘겨받은 대출 원금 = 상속 때 상속재산으로 정리(이자만 냄)</span>' : '') + '<span><i class="up1"></i>이전 때 신고 납부</span><span><i class="ins"></i>연부연납 회분</span><span><i class="av"></i>그해 쓸 수 있는 자금(▲ = 위로 넘침)</span><span><i class="bad"></i>자금 모자람</span><span>≈ = 낼 돈 없는 해 줄임</span></div></div>';
   }
   function EZP(fp) { return fp.ids.filter(function (id) { return !(fp.sub && fp.sub[id]); })[0] || fp.ids[0]; }   /* 자녀법인 길 = 법인·증여자 줄 빼고 첫 받는 사람(2026-12-22 「현재 0원」 표시 고침) */
   function schedHtml(fp) {
@@ -3290,7 +3341,7 @@ html body #pkRoot i.pv-auto{font-style:normal;font-size:var(--fs-xs)!important;f
   function bindGr() { [].forEach.call(document.querySelectorAll('[data-ir]'), function (e) { e.oninput = function () { [].forEach.call(document.querySelectorAll('.pv-irv'), function (o) { o.textContent = '연 ' + e.value + '%'; }); }; e.onchange = function () { S.ir = +this.value; var y = window.scrollY; draw(); window.scrollTo(0, y); if ($('pvIr')) $('pvIr').focus({ preventScroll: true }); }; });
     [].forEach.call(document.querySelectorAll('[data-gr]'), function (e) { e.oninput = function () { var t = this.value; [].forEach.call(document.querySelectorAll('[data-gr]'), function (o) { if (o !== e) o.value = t; }); [].forEach.call(document.querySelectorAll('.pv-grv'), function (o) { o.textContent = '연 ' + t + '%'; }); }; e.onchange = function () { var id = e.id; S.gr = +this.value; var y = window.scrollY; draw(); window.scrollTo(0, y); if ($(id)) $(id).focus({ preventScroll: true }); }; }); /* 위 · 신규 취득 상승률 같이 움직임(2026-12-20 아빠 「누가 어떤돈으로 밑에도 똑같이 … 위와 연동되게」) */ }
   function applyGR() { var g = (S.gr != null ? +S.gr : 3) / 100; if (g !== GR) { GR = g; GF = Math.pow(1 + GR, GY); MEMO = {}; } var ir = (S.ir != null ? +S.ir : 4) / 100; if (ir !== IR) { IR = ir; MEMO = {}; } }
-  function draw() { SPC = {}; applyGR(); D0 = /^\d{4}-\d{2}-\d{2}$/.test(S.d0 || '') ? S.d0 : '2027-03-02'; var iy = +S.iy || 10; if (iy !== GY) setGY(iy); syncCorp(); syncFund(); drawKpi(); drawTree(); drawAssets(); drawCmp(); drawNx(); bind(); bindNx(); decoQ($('pvTree')); decoQ($('pvAssets')); }
+  function draw() { SPC = {}; applyGR(); D0 = /^\d{4}-\d{2}-\d{2}$/.test(S.d0 || '') ? S.d0 : '2027-03-02'; var iy = +S.iy || 10; if (iy !== GY) setGY(iy); syncCorp(); syncFund(); drawKpi(); drawTree(); drawAssets(); drawCmp(); drawNx(); bind(); bindNx(); decoQ($('pvTree')); decoQ($('pvAssets')); tlFit(); }
   function bind() {
     [].forEach.call(document.querySelectorAll('select[data-fw]'), function (e) { e.onchange = function () { S.fw = S.fw || {}; if (e.value) S.fw[e.getAttribute('data-fw')] = e.value; else delete S.fw[e.getAttribute('data-fw')]; var y = window.scrollY; draw(); window.scrollTo(0, y); }; });
     [].forEach.call(document.querySelectorAll('details.pv-resd'), function (d) { d.addEventListener('toggle', function () { S.resOpen = d.open; }); });
@@ -4115,14 +4166,14 @@ html body #pkRoot i.pv-auto{font-style:normal;font-size:var(--fs-xs)!important;f
     if (!root) return; var seen = {};
     [].forEach.call(root.querySelectorAll('.gm-h,.pv-cap,.pv-rk-r .lb,table.pv-all th[scope=row],table.pv-plan th[scope=row],.pv-f>label,.pv-mx thead th,.pv-hero span,.pv-fbh'), function (el) {
       if (el.closest('.pv-q,button.pv-q') || el.querySelector(':scope>.pv-q')) return; var t = el.textContent;
-      QT.forEach(function (q, i) { if (seen[i] || !q[0].test(t)) return; seen[i] = 1; var b = document.createElement('button'); b.type = 'button'; b.className = 'pv-q'; b.setAttribute('data-q', i); b.setAttribute('aria-label', q[1] + ' 용어 풀이'); b.textContent = '?'; var tn = null, tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), xn; while ((xn = tw.nextNode())) { if (q[0].test(xn.textContent) && !xn.parentNode.closest('button')) { tn = xn; break; } } if (tn) tn.parentNode.insertBefore(b, tn.nextSibling); else el.appendChild(b); });
+      var one = null; QT.forEach(function (q, i) { if (seen[i] || !q[0].test(t)) return; seen[i] = 1; if (one) { one.setAttribute('data-q', one.getAttribute('data-q') + ',' + i); one.setAttribute('aria-label', one.getAttribute('aria-label').replace(/ 용어 풀이$/, '') + ' · ' + q[1] + ' 용어 풀이'); return; } var b = document.createElement('button'); one = b; b.type = 'button'; b.className = 'pv-q'; b.setAttribute('data-q', i); b.setAttribute('aria-label', q[1] + ' 용어 풀이'); b.textContent = '?'; var tn = null, tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), xn; while ((xn = tw.nextNode())) { if (q[0].test(xn.textContent) && !xn.parentNode.closest('button')) { tn = xn; break; } } if (tn) tn.parentNode.insertBefore(b, tn.nextSibling); else el.appendChild(b); });
     });
   }
   function qPop(b) {
-    var q = QT[+b.getAttribute('data-q')], d = $('pvQt'); if (!q) return;
+    var qs = String(b.getAttribute('data-q')).split(',').map(function (i) { return QT[+i]; }).filter(Boolean), q = qs[0], d = $('pvQt'); if (!q) return;   /* 2026-12-22 물음표 하나에 용어 여럿 */
     if (!d) { d = document.createElement('div'); d.id = 'pvQt'; d.setAttribute('role', 'tooltip'); document.body.appendChild(d); }
     if (d.getAttribute('data-for') === b.getAttribute('data-q') && !d.hidden && d._b === b) { d.hidden = true; return; }
-    d.innerHTML = '<b>' + esc(q[1]) + '</b>' + esc(q[2]); d.hidden = false; d._b = b; d.setAttribute('data-for', b.getAttribute('data-q'));
+    d.innerHTML = qs.map(function (x) { return '<b>' + esc(x[1]) + '</b>' + esc(x[2]); }).join('<br><br>'); d.hidden = false; d._b = b; d.setAttribute('data-for', b.getAttribute('data-q'));
     var r = b.getBoundingClientRect(), w = Math.min(320, window.innerWidth - 24); d.style.width = w + 'px';
     var x = Math.max(12, Math.min(window.innerWidth - w - 12, r.left + window.scrollX - w / 2 + 9)); d.style.left = x + 'px'; d.style.top = (r.bottom + window.scrollY + 6) + 'px';
   }
