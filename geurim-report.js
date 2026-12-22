@@ -666,6 +666,26 @@
     return o;
   }
   /* 범례 한 줄(기준표 E3) : items = [[색, 글, 'box'|'line']] */
+  /* 받는 사람별 납부 타임테이블(2026-12-22 홍님 「가로로 쭉 타임테이블 그려서 얼마씩 내는지 각자 그래프」) : 가로 = 연도 · 사람마다 한 줄 · 진한 막대 = 그해 낼 돈 · 옅은 막대 = 그해 쓸 수 있는 자금 · 붉은 막대 = 모자람 */
+  function schedFig(K, w, F, easy) {
+    var P = F.people, Y0 = Infinity, Y1 = -Infinity, mp = 1, r1 = F.rows.filter(function (z) { return z.f > 0; }).length <= 1;
+    P.forEach(function (p) { (p.sch || []).forEach(function (r) { var q = r.up + r.ins; if (q > 0.5) { Y0 = Math.min(Y0, r.y); Y1 = Math.max(Y1, r.y); mp = Math.max(mp, q); } }); });
+    if (!isFinite(Y0)) return null;
+    var n = Y1 - Y0 + 1, lw = 1.5, pw = w - lw, cw = pw / n, lh = Math.min(1.3, 3.4 / Math.max(1, P.length)), bh = lh - 0.5, dom = mp * 1.6, lab = cw >= 0.45, st = cw >= 0.42 ? 1 : 5;
+    return { h: P.length * lh + 0.34, draw: function (x, y) {
+      P.forEach(function (p, i) { var yb = y + 0.36 + i * lh + bh, by = {}; (p.sch || []).forEach(function (r) { by[r.y] = r; });
+        K.t(rp(p.n), x, yb - bh / 2 - 0.30, 12.5, true, RDC.ink); if (!easy) { K.t('현재 ' + ek(p.now || 0), x, yb - bh / 2 - 0.08, 12, false, RDC.sub); K.t('매년 ' + ek(p.yr), x, yb - bh / 2 + 0.12, 12, false, RDC.sub); }
+        K.line(x + lw, yb, x + w, yb, RDC.line, 0.9);
+        for (var yy = Y0; yy <= Y1; yy++) { var r = by[yy]; if (!r) continue; var bx = x + lw + (yy - Y0) * cw, pay = r.up + r.ins, av = Math.max(0, r.bal + pay), ah = Math.min(av, dom) / dom * bh, ph = Math.min(pay, dom) / dom * bh, bad = r.bal < -0.5;
+          if (ah > 0.005) K.rect(bx + 0.015, yb - ah, Math.max(0.01, cw - 0.03), ah, 'EDE6DA');
+          if (pay > 0.5) { var ww = Math.max(0.04, cw * 0.56); K.rect(bx + (cw - ww) / 2, yb - Math.max(0.012, ph), ww, Math.max(0.012, ph), bad ? RDC.red : r.up > 0.5 ? RDC.mid : RDC.ink);
+            var top = yb - Math.max(ph, ah);
+            if (r.up > 0.5) { K.t((r.rnd ? r.rnd + '차 ' : '') + '신고', bx + cw / 2, top - 0.22, 12, true, bad ? RDC.red : RDC.ink, 'center'); if (lab) K.t(ek(r.up), bx + cw / 2, top - 0.40, 12, false, RDC.body, 'center'); }
+            else if (lab && r.il && r.il.length) { K.t(r.il.map(function (z) { return (r1 ? '' : z.r + '차 ') + z.k + '/' + z.of; }).join(','), bx + cw / 2, top - 0.22, 12, false, bad ? RDC.red : RDC.sub, 'center'); if (cw >= 0.62) K.t(ek(r.ins).replace('원', ''), bx + cw / 2, top - 0.40, 12, false, bad ? RDC.red : RDC.body, 'center'); } } } });
+      var ya = y + 0.36 + (P.length - 1) * lh + bh + 0.04;
+      for (var y2 = Y0; y2 <= Y1; y2++) if ((y2 - Y0) % st === 0 || y2 === Y1) K.t(st === 1 && cw >= 0.6 ? y2 + '년' : String(y2), x + lw + (y2 - Y0 + 0.5) * cw, ya, 12, false, RDC.sub, 'center');
+    } };
+  }
   function legend(K, w, items) { return { h: 0.26, draw: function (x, y) { var lx = x; items.forEach(function (it) { if (it[2] === 'line') K.rect(lx, y + 0.05, 0.22, 0.16, RDC.w, it[0], 1.2); else K.rect(lx, y + 0.05, 0.22, 0.16, it[0]); K.t(rp(it[1]), lx + 0.30, y, 12, false, RDC.sub); lx += 0.30 + K.w(rp(it[1]), 12) + 0.36; }); } }; }
   /* 가로 타임라인(기준표 E1 「실행 일정 표 위 가로 타임라인」) : ev = [{t: 날짜 글, l: 내용}] · 같은 간격(날짜가 몰려도 안 겹침) */
   function timeline(K, w, ev) {
@@ -791,9 +811,10 @@
     pg2.push({ title: '사람별 소득 및 세액, 연간 자금 흐름', concl: M.giver + ' 세후 소득 ' + ek(KP.after) + ' − 생활비 ' + ek(KP.spend) + ' = 연간 순저축 ' + N('02 연간 순저축', KP.sv) + ' → ' + gy + '년 누적 ' + ek(KP.sv * gy) + ' 상속재산 가산',
       /* 2026-12-20 아빠 : 「(임대 포함)」 다음 줄, 연 소득 열 굵기·색 통일, 아래 계산 상자(결론 줄과 겹침) 뺌 · 산식은 설명 한 줄 */
       blocks: [table(K, CW, { head: ['사람', '순자산', '재산세 등', '종부세 등', '연 소득\n(임대 포함)', '종합소득세', '건강보험료', '세후 소득'], rows: prow, sum: { 0: 1 }, fs: 12, cols: [{ f: 1.5 }].concat([1, 2, 3, 4, 5, 6, 7].map(function () { return { f: 1.2, al: 'right', b: true }; })) }),
-        ].concat(M.fsrc && M.fsrc.length ? [] : [note(K, CW, ['세후 소득 = 연 소득 − 종합소득세 − 보유세 − 건강보험료 − 대출이자, 생활비, 지출 = ' + tx(M.spendTxt) + (M.spendEst ? '(가정)' : '')])])
+        ].concat(M.fsrc && M.fsrc.length && !M.easy ? [] : [note(K, CW, ['세후 소득 = 연 소득 − 종합소득세 − 보유세 − 건강보험료 − 대출이자, 생활비, 지출 = ' + tx(M.spendTxt) + (M.spendEst ? '(가정)' : '')])])
         /* 받는 사람 자금출처(2026-12-22 홍님) : 증여세·취득세 납부 재원 = 현재 자금출처 + 매년 추가 · 설명 두 줄은 한 상자로(쪽 넘침 막기) */
-        .concat(M.fsrc && M.fsrc.length ? [table(K, CW, { head: ['받는 사람', '수증 비율', '현재 자금출처', '매년 추가 자금출처'], rows: M.fsrc.map(function (f) { return [{ t: f.n, b: true }, pc1(f.s), N('02 자금출처 ' + f.n + ' 현재', f.now), N('02 자금출처 ' + f.n + ' 매년', f.yr) + (f.est ? '(추정)' : '')]; }), fs: 12, cols: [{ f: 1.5 }, { f: 1, al: 'right' }, { f: 1.4, al: 'right', b: true }, { f: 1.6, al: 'right', b: true }] }),
+        .concat(M.fsrc && M.fsrc.length && M.easy ? [note(K, CW, ['자금출처 = 받는 사람 모두 같다고 봄(' + M.fsrc.map(function (f) { return f.n; }).join(', ') + ') : 현재 ' + ek(M.fsrc[0].now) + ', 매년 ' + ek(M.fsrc[0].yr) + '(받은 부동산 임대료 절반 포함) · 증여세, 취득세 납부 재원'])] : [])
+        .concat(M.fsrc && M.fsrc.length && !M.easy ? [table(K, CW, { head: ['받는 사람', '수증 비율', '현재 자금출처', '매년 추가 자금출처'], rows: M.fsrc.map(function (f) { return [{ t: f.n, b: true }, pc1(f.s), N('02 자금출처 ' + f.n + ' 현재', f.now), N('02 자금출처 ' + f.n + ' 매년', f.yr) + (f.est ? '(추정)' : '')]; }), fs: 12, cols: [{ f: 1.5 }, { f: 1, al: 'right' }, { f: 1.4, al: 'right', b: true }, { f: 1.6, al: 'right', b: true }] }),
           note(K, CW, ['세후 소득 = 연 소득 − 종합소득세 − 보유세 − 건강보험료 − 대출이자, 생활비, 지출 = ' + tx(M.spendTxt) + (M.spendEst ? '(가정)' : ''), '자금출처 = 받는 사람이 증여세, 취득세를 낼 돈(증여자 대납 = 추가 증여) · 매년 추가 = 입력값' + (M.fsrc.some(function (f) { return f.est; }) ? ', 입력 없으면 세후 소득의 50%(추정)' : '') + ' · 받은 부동산 임대료 절반 포함'])] : []) });
     C.push({ no: '02', title: '현황', pages: pg2 });
 
@@ -844,7 +865,9 @@
         /* 받는 사람별 연도별 납부 일정(2026-12-22 홍님 「각 수증자마다 개별로 언제 어떻게 납부할껀지가 매년 보이는게」) · 앞 쪽 그림 아래 글(잘리던 2/2 쪽)도 여기로 */
         var SY = {}; F.people.forEach(function (p) { (p.sch || []).forEach(function (r) { if (r.up > 0.5 || r.ins > 0.5) SY[r.y] = 1; }); }); var SYL = Object.keys(SY).map(Number).sort(function (a, b) { return a - b; });
         var sCell = function (p, y) { var r = (p.sch || []).filter(function (x) { return x.y === y; })[0]; if (!r || (r.up < 0.5 && r.ins < 0.5)) return { t: '—', col: RDC.sub }; var k = []; if (r.up > 0.5) k.push((r.rnd ? r.rnd + '차 ' : '') + '신고 납부 ' + ek(r.up)); var r1 = F.rows.filter(function (z) { return z.f > 0; }).length <= 1; (r.il || []).forEach(function (z) { k.push((r1 ? '' : z.r + '차분 ') + '연부연납 ' + z.k + '/' + z.of + '회 ' + ek(z.v)); }); k.push('남는 자금 ' + ek(r.bal)); return { t: k.join('\n'), col: r.bal < -0.5 ? RDC.hot : null }; };
-        pg4.push({ title: '받는 사람별 연도별 납부 일정 — ' + tx(F.lab), concl: F.people.map(function (p) { var L = (p.sch || []).filter(function (r) { return r.up > 0.5 || r.ins > 0.5; }), tot = L.reduce(function (a, r) { return a + r.up + r.ins; }, 0); return p.n + ' ' + L.length + '번 납부, 합계 ' + ek(tot); }).join(', '),
+        var SCC = F.people.map(function (p) { var L = (p.sch || []).filter(function (r) { return r.up > 0.5 || r.ins > 0.5; }), tot = L.reduce(function (a, r) { return a + r.up + r.ins; }, 0); return p.n + ' ' + L.length + '번 납부, 합계 ' + ek(tot); }).join(', '), SF = M.easy ? schedFig(K, CW, F, true) : null;   /* 타임테이블 = 초보만(전문가는 홍님이 다시 정함) */
+        if (SF) pg4.push({ title: '받는 사람별 납부 타임테이블 — ' + tx(F.lab), concl: SCC, blocks: [SF, legend(K, CW, [[RDC.mid, '이전 때 신고 납부'], [RDC.ink, '연부연납 회분'], ['EDE6DA', '그해 쓸 수 있는 자금'], [RDC.red, '자금 모자람']])] .concat(M.easy ? [note(K, CW, ['받는 사람 모두 같은 자금출처 : 현재 ' + ek((F.people[0] || {}).now || 0) + ', 매년 ' + ek((F.people[0] || {}).yr || 0) + '(받은 부동산 임대료 절반 포함)', '막대 위 = 몇 차 신고(금액), 연부연납 몇 회째 / 쓸 수 있는 자금 = 현재 자금출처 + 매년 추가 − 앞서 낸 돈', '연부연납 = 증여세 2천만원 초과, 납세담보 제공, 일반 5년(과세특례 15년), 가산금 부담(상증법 §71)'])] : []) });
+        if (!M.easy || !SF) pg4.push({ title: '받는 사람별 연도별 납부 일정 — ' + tx(F.lab), concl: SCC,
           blocks: (SYL.length ? [table(K, CW, { head: ['연도'].concat(F.people.map(function (p) { return p.n + '\n현재 ' + ek(p.now || 0) + ', 매년 ' + ek(p.yr) + (p.est ? '(추정)' : ''); })), rows: SYL.map(function (y) { return [{ t: y + '년', b: true }].concat(F.people.map(function (p) { return sCell(p, y); })); }), fs: 11, py: 0.025, cols: [{ f: 0.8 }].concat(F.people.map(function () { return { f: 2 }; })) })] : [])
             .concat([note(K, CW, ['납부 = 이전할 때 신고 납부(취득세 등 + 증여세 중 보유자금 한도) + 연부연납 회분(가산금 포함) · 남는 자금 = 현재 자금출처 + 매년 추가 − 그해까지 낸 돈'].concat(['납부 소요액 = 증여세 + 취득세 + 저가양수 대가 + 인수 채무', '보유자금 = 1차 현재 보유, 2차부터 직전 이전일 + 10년 + 1일까지 축적(연 ' + F.people.map(function (p) { return p.n + ' ' + ek(p.yr) + (p.est ? ' 추정' : ''); }).join(', ') + ')'].concat(F.rows.some(function (r) { return r.per.some(function (q) { return q.f > 0 && q.yrs > 0; }); }) ? ['연부연납 = 증여세 2천만원 초과, 납세담보 제공, 일반 5년(과세특례 15년), 가산금 부담(상증법 §71)'] : []).concat([(best.split ? '세액 비교표 = 분할 이전 반영(회차별 세액 = 다음 쪽)' : '세액 비교표 = 일시 이전 기준')]).concat(F.rem > 0.0005 ? ['미이전 지분 잔존 → 연 축적액 또는 수증 지분율 조정 필요'] : [])), {})]) }); }
       var SPW = best && !best.base && best.split ? best : null;

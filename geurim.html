@@ -1479,6 +1479,8 @@ html body #pkRoot .pv-ezar{display:flex;flex-wrap:wrap;align-items:center;gap:6p
 html body #pkRoot .pv-ezar>b{min-width:88px}html body #pkRoot .pv-ezar>small{width:100%}
 html body #pkRoot .pv-eza{align-items:flex-start}
 html body #pkRoot .pv-svl{display:block;color:#555}
+html body #pkRoot .pv-tl{margin:8px 0;overflow-x:auto}html body #pkRoot .pv-tl svg{width:100%;min-width:640px;height:auto;display:block}html body #pkRoot .pv-tl text{font-family:inherit}html body #pkRoot .pv-tl .nm{font-size:15px;font-weight:800;fill:#2F3330}html body #pkRoot .pv-tl .sm{font-size:11px;fill:#6B635A}html body #pkRoot .pv-tl .ax{stroke:#C9BBA6;stroke-width:1}html body #pkRoot .pv-tl .av{fill:#EDE6DA}html body #pkRoot .pv-tl .up1{fill:#B09250}html body #pkRoot .pv-tl .ins{fill:#49342E}html body #pkRoot .pv-tl .bad{fill:#B3261E}html body #pkRoot .pv-tl .lb{font-size:10px;fill:#404040;text-anchor:middle}html body #pkRoot .pv-tl .lb.b{font-weight:800;fill:#2F3330}html body #pkRoot .pv-tl .lb.r{fill:#B3261E}html body #pkRoot .pv-tl .up{font-size:9px;fill:#9C8577;text-anchor:middle}html body #pkRoot .pv-tl .yr{font-size:11px;fill:#6B635A;text-anchor:middle}html body #pkRoot .pv-tlk{display:flex;flex-wrap:wrap;gap:14px;font-size:var(--fs-s);color:#5F5A52;margin-top:4px}html body #pkRoot .pv-tlk i{display:inline-block;width:14px;height:10px;margin-right:5px;vertical-align:middle}html body #pkRoot .pv-tlk i.up1{background:#B09250}html body #pkRoot .pv-tlk i.ins{background:#49342E}html body #pkRoot .pv-tlk i.av{background:#EDE6DA}html body #pkRoot .pv-tlk i.bad{background:#B3261E}
+
 @media (max-width:760px){html body #pkRoot .pv-ezys{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}html body #pkRoot .pv-ezy{padding:8px}html body #pkRoot .pv-ezy b{font-size:var(--fs-b)}html body #pkRoot .pv-ezar>b{width:100%}}
 </style></head><body><div class="wrap gm-wide" id="pkRoot">
   <h1>자산 흐름 — 그림으로 넣기 <small style="font-size:var(--fs-b);font-weight:400;color:#777777">시안 · 예시 값 · 세액은 기존 계산기 엔진으로 계산</small></h1>
@@ -2299,9 +2301,33 @@ html body #pkRoot .pv-svl{display:block;color:#555}
     return { rows: rows, rem: left(), ys: ys, ids: ids, sh: sh, rm: rm, sch: sch, now: av0 };
   }
   /* 연도별 납부 일정 표(화면) : 낼 돈이 있는 해만 한 줄 · 사람마다 「낼 돈(구분) / 그해까지 남는 자금」 */
+  /* 받는 사람별 납부 타임테이블(2026-12-22 홍님 「가로로 쭉 타임테이블 그려서 얼마씩 내는지 각자 그래프」) : 가로 = 연도 · 사람마다 한 줄 · 진한 막대 = 그해 낼 돈 · 옅은 막대 = 그해 쓸 수 있는 자금 · 빨강 = 모자람 */
+  function schedSvg(fp) {
+    var ids = fp.ids, Y0 = Infinity, Y1 = -Infinity, mp = 1;
+    ids.forEach(function (id) { (fp.sch[id] || []).forEach(function (r) { var q = r.up + r.ins; if (q > 0.5) { Y0 = Math.min(Y0, r.y); Y1 = Math.max(Y1, r.y); mp = Math.max(mp, q); } }); });
+    if (!isFinite(Y0)) return '';
+    var rows1 = fp.rows.filter(function (r) { return r.f > 0; }).length <= 1, n = Y1 - Y0 + 1, LW = 118, PW = 872, cw = PW / n, LH = 92, BH = 58, TOP = 26, dom = mp * 1.6, h = '';
+    ids.forEach(function (id, i) {
+      var yb = TOP + i * LH + BH, by = {}; (fp.sch[id] || []).forEach(function (r) { by[r.y] = r; });
+      h += '<text x="0" y="' + (yb - BH / 2) + '" class="nm">' + esc(nameOf(id)) + '</text>' + (fp.ids.length > 1 || 1 ? '<text x="0" y="' + (yb - BH / 2 + 16) + '" class="sm">현재 ' + W(fp.now[id]) + '</text><text x="0" y="' + (yb - BH / 2 + 30) + '" class="sm">매년 ' + W(fp.ys[id].v) + '</text>' : '');
+      h += '<line x1="' + LW + '" y1="' + yb + '" x2="' + (LW + PW) + '" y2="' + yb + '" class="ax"/>';
+      for (var y = Y0; y <= Y1; y++) { var r = by[y]; if (!r) continue; var x = LW + (y - Y0) * cw, pay = r.up + r.ins, av = Math.max(0, r.bal + pay), ah = Math.min(av, dom) / dom * BH, ph = Math.min(pay, dom) / dom * BH, bad = r.bal < -0.5;
+        var tip = y + '년 · 낼 돈 ' + W(pay) + ' · 쓸 수 있는 자금 ' + W(av) + ' · 남는 자금 ' + W(r.bal);
+        h += '<g><title>' + esc(tip) + '</title><rect x="' + (x + 1) + '" y="' + (yb - ah) + '" width="' + Math.max(1, cw - 2) + '" height="' + ah + '" class="av"/>' + (av > dom ? '<text x="' + (x + cw / 2) + '" y="' + (yb - BH - 2) + '" class="up">▲</text>' : '');
+        if (pay > 0.5) { var bw = Math.max(3, cw * 0.56), bx = x + (cw - bw) / 2, lab = r.up > 0.5 ? (r.rnd ? r.rnd + '차 신고' : '신고') : (r.il && r.il.length ? r.il.map(function (z) { return (rows1 ? '' : z.r + '차 ') + z.k + '/' + z.of; }).join(',') : '');
+          h += '<rect x="' + bx + '" y="' + (yb - ph) + '" width="' + bw + '" height="' + Math.max(1, ph) + '" class="' + (bad ? 'bad' : r.up > 0.5 ? 'up1' : 'ins') + '"/>';
+          if (r.up > 0.5 || cw >= 26) h += '<text x="' + (x + cw / 2) + '" y="' + (yb - Math.max(ph, ah) - 4) + '" class="lb' + (bad ? ' r' : '') + '">' + esc(lab) + '</text>';
+          if (r.up > 0.5) h += '<text x="' + (x + cw / 2) + '" y="' + (yb - Math.max(ph, ah) - 16) + '" class="lb b">' + esc(W(r.up)) + '</text>'; }
+        h += '</g>'; } });
+    var yA = TOP + ids.length * LH - LH + BH + 16, st = cw >= 30 ? 1 : cw >= 14 ? 5 : 10;
+    for (var y2 = Y0; y2 <= Y1; y2++) if ((y2 - Y0) % st === 0 || y2 === Y1) h += '<text x="' + (LW + (y2 - Y0 + 0.5) * cw) + '" y="' + yA + '" class="yr">' + (cw >= 30 ? y2 : "'" + String(y2).slice(2)) + '</text>';
+    var H = yA + 8;
+    return '<div class="pv-tl"><svg viewBox="0 0 ' + (LW + PW + 4) + ' ' + H + '" role="img" aria-label="받는 사람별 연도별 납부 타임테이블">' + h + '</svg><div class="pv-tlk"><span><i class="up1"></i>이전 때 신고 납부</span><span><i class="ins"></i>연부연납 회분</span><span><i class="av"></i>그해 쓸 수 있는 자금(▲ = 위로 넘침)</span><span><i class="bad"></i>자금 모자람</span></div></div>';
+  }
   function schedHtml(fp) {
     if (!fp || !fp.sch) return ''; var rows1 = fp.rows.filter(function (r) { return r.f > 0; }).length <= 1, ys = {}; fp.ids.forEach(function (id) { (fp.sch[id] || []).forEach(function (r) { if (r.up > 0.5 || r.ins > 0.5) ys[r.y] = 1; }); }); var Y = Object.keys(ys).map(Number).sort(); if (!Y.length) return '';
     var cell = function (id, y) { var r = (fp.sch[id] || []).filter(function (x) { return x.y === y; })[0]; if (!r || (r.up < 0.5 && r.ins < 0.5)) return '<td class="z">—</td>'; var k = []; if (r.up > 0.5) k.push((r.rnd ? r.rnd + '차 ' : '') + '신고 납부 ' + W(r.up)); (r.il || []).forEach(function (z) { k.push((rows1 ? '' : z.r + '차분 ') + '연부연납 ' + z.k + '/' + z.of + '회 ' + W(z.v)); }); return '<td>' + k.join('<br>') + '<br><small' + (r.bal < -0.5 ? ' class="pv-bad"' : '') + '>남는 자금 ' + W(r.bal) + '</small></td>'; };
+    if (ezMode() === 'easy') return '<details class="pv-more pv-keep pv-sch" open><summary>받는 사람별 연도별 납부 일정 <small>받는 사람 모두 현재 ' + W(fp.now[fp.ids[0]]) + ' · 매년 ' + W(fp.ys[fp.ids[0]].v) + ' 자금출처로 봄</small></summary>' + schedSvg(fp) + '<div class="gm-hint">막대 위 = 몇 차 신고, 연부연납 몇 회째 · 막대에 마우스 = 그해 낼 돈 · 쓸 수 있는 자금 · 남는 자금</div></details>';   /* 초보 = 가로 타임테이블만(2026-12-22 홍님 「같은 출처 … 가로로 쭉 타임테이블」) · 전문가 = 표 그대로 */
     return '<details class="pv-more pv-keep pv-sch" open><summary>받는 사람별 연도별 납부 일정</summary><div class="pv-schw"><table class="pv-sch"><thead><tr><th scope="col">연도</th>' + fp.ids.map(function (id) { return '<th scope="col">' + esc(nameOf(id)) + '<br><small>현재 ' + W(fp.now[id]) + ' · 매년 ' + W(fp.ys[id].v) + (fp.ys[id].est ? ' 추정' : '') + '</small></th>'; }).join('') + '</tr></thead><tbody>' +
       Y.map(function (y) { return '<tr><th scope="row">' + y + '년</th>' + fp.ids.map(function (id) { return cell(id, y); }).join('') + '</tr>'; }).join('') + '</tbody></table></div><div class="gm-hint">낼 돈 = 이전할 때 신고 납부(증여세 일부 + 취득세 등) + 연부연납 회분(가산금 포함) · 남는 자금 = 현재 자금출처 + 매년 추가 − 그해까지 낸 돈</div></details>';
   }
@@ -3116,7 +3142,7 @@ html body #pkRoot .pv-svl{display:block;color:#555}
     function loadJs(u) { return new Promise(function (ok, no) { var x = document.createElement('script'); x.src = u; x.onload = ok; x.onerror = function () { no(new Error(u + ' 못 읽음')); }; document.head.appendChild(x); }); }
     function go(kind) {
       if (busy) return; busy = true; var t0 = Date.now(), lab = { pdf: 'PDF', pptx: 'PPT', xlsx: '엑셀' }[kind]; msg.textContent = lab + ' 만드는 중…';
-      (window.GMRP ? Promise.resolve() : loadJs('geurim-report.js?v=4')).then(function () { return window.GMRP.make(kind, { apx: !!(ap && ap.checked) }); })
+      (window.GMRP ? Promise.resolve() : loadJs('geurim-report.js?v=5')).then(function () { return window.GMRP.make(kind, { apx: !!(ap && ap.checked) }); })
         .then(function (o) { window.GMRP.save(o); msg.textContent = lab + ' 받음 — ' + o.name + ' (' + Math.round((Date.now() - t0) / 100) / 10 + '초)' + (o.info && o.info.over && o.info.over.length ? ' · ⚠ ' + o.info.over.join(', ') + '쪽 넘침' : ''); },
           function (e) { msg.textContent = lab + ' 못 만듦 : ' + (e && e.message || e); }).then(function () { busy = false; });
     }
@@ -3860,7 +3886,7 @@ html body #pkRoot .pv-svl{display:block;color:#555}
     if (!ENG) throw new Error('계산 엔진 불러오는 중 — 잠시 뒤 다시');
     if (!S.assets.length) throw new Error('재산 입력 후 출력 가능');
     var g = GV(), ps = PS(g), B0 = estate(null, false), B1 = base10(), r0 = inhR(B0, null, 0), r1 = inhR(B1);
-    var M = { v: 1, giver: gnm(), giverId: g, d0: D0, gy: GY, gr: GR, low: S.low || 70, client: String(S.client || '').trim(), spendTxt: spendTxt(), spendEst: spendEst(), eng: ENG && ENG.ok === false ? 'snapshot' : 'live' };
+    var M = { v: 1, easy: ezMode() === 'easy', giver: gnm(), giverId: g, d0: D0, gy: GY, gr: GR, low: S.low || 70, client: String(S.client || '').trim(), spendTxt: spendTxt(), spendEst: spendEst(), eng: ENG && ENG.ok === false ? 'snapshot' : 'live' };
     M.kpi = { t0: p10(r0), t1: p10(r1), taxes: ps.taxes, it: ps.T.total, prop: ps.H.prop, jbs: ps.H.jbs, hi: ps.hi || 0, est: B0.est, debt: B0.debt, net: B0.est - B0.debt, sv: saveY(ps), after: ps.after, spend: spendOf(ps.after) };
     M.people = P().map(function (p) { var t = p.corp ? null : relTo(p.id, g); return { id: p.id, n: p.n, rel: p.rel, s: p.s || '', g: p.g, corp: !!p.corp, spOf: p.spOf || null, recv: S.recv[p.id] != null && p.id !== g ? +S.recv[p.id] : null, giver: p.id === g, relG: t ? t.rel : 'corp', own: p.corp ? (p.own || []).map(function (o) { return [nameOf(o[0]), o[1]]; }) : null, est: p.corp ? (S.fam.corps.filter(function (c) { return c.id === p.id; })[0] || {}).est : null }; });
     M.assets = S.assets.map(function (a) { var o = ownOf(a); return { id: a.id, name: a.name, kind: kindOf(a), t: a.t, re: isRE(a.t), stock: isStock(a.t), val: Math.round(valOf(a) * E8), pub: isRE(a.t) ? Math.round(pubOf(a) * E8) : null, ad: normAd(a.ad) || a.ad || '', ap: a.ap != null && a.ap !== '' ? Math.round(+a.ap * E8) : (a.conv ? Math.round(+a.conv * E8) : null), conv: !(a.ap != null && a.ap !== '') && !!a.conv, est: !!a.est, loan: Math.round((+a.loan || 0) * E8), dep: Math.round((+a.dep || 0) * E8), rent: Math.round((+a.rent || 0) * 1e4), qty: a.qty || null, price: a.price || null, ratio: a.ratio || null,
