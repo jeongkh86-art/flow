@@ -1008,7 +1008,7 @@
     }
     /* 4-2 신규 취득(새로 살 재산) */
     var NBx = M.nb ? M.nb.ways.filter(function (w) { return !w.na; }).sort(function (x, y) { return x.total - y.total; }) : [];
-    if (NBx.length) { var wn2 = sheet('신규 취득'), nh = ['누가, 어떤 돈으로', '취득세(원)', '증여세(원)', '재산세, 종부세 ' + M.gy + '년(원)', '소득세, 건보료 ' + M.gy + '년(원)', '법인세(원)', M.gy + '년 후 상속세(원)', '세액 합계(원)', '기준 대비(원)']; title(wn2, '신규 취득 방법별 세목(원 단위) — ' + M.nb.name + ' 매입가 ' + Math.round(M.nb.val).toLocaleString('ko-KR') + '원', nh.length); head(wn2, 4, nh); var rn2 = 5, fk = ['now', 'gift', 'prop', 'inc', 'ctax', 'inh'];
+    if (NBx.length) { var wn2 = sheet('신규 취득'), nh = ['취득 주체, 취득자금', '취득세(원)', '증여세(원)', '재산세, 종부세 ' + M.gy + '년(원)', '소득세, 건보료 ' + M.gy + '년(원)', '법인세(원)', M.gy + '년 후 상속세(원)', '세액 합계(원)', '기준 대비(원)']; title(wn2, '신규 취득 방법별 세목(원 단위) — ' + M.nb.name + ' 매입가 ' + Math.round(M.nb.val).toLocaleString('ko-KR') + '원', nh.length); head(wn2, 4, nh); var rn2 = 5, fk = ['now', 'gift', 'prop', 'inc', 'ctax', 'inh'];
       NBx.forEach(function (w) { cell(wn2, rn2, 1, w.lab, { b: true }); fk.forEach(function (k, j) { cell(wn2, rn2, j + 2, Math.round(w[k] || 0)); }); var oth = Math.round(w.total) - fk.reduce(function (t, k) { return t + Math.round(w[k] || 0); }, 0); cell(wn2, rn2, 8, { formula: 'SUM(B' + rn2 + ':G' + rn2 + ')' + (oth ? (oth > 0 ? '+' : '') + oth : ''), result: Math.round(w.total) }, { b: true }); cell(wn2, rn2, 9, w.base ? 0 : Math.round(w.diff)); rn2++; });
       M.nb.ways.filter(function (w) { return w.na; }).forEach(function (w) { cell(wn2, rn2, 1, w.lab); wn2.mergeCells(rn2, 2, rn2, nh.length); cell(wn2, rn2, 2, '적용 불가 — ' + w.na, { col: Cc.grey }); rn2++; });
       wn2.getColumn(1).width = 40; for (var j2 = 2; j2 <= nh.length; j2++) wn2.getColumn(j2).width = 18; }
