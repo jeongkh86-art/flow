@@ -4561,6 +4561,7 @@ html body #pkRoot .pv-per td .pv-pv{min-width:0!important}
   function stSet(o) { try { localStorage.setItem(STK, [o.inh ? 'inh' : '', o.nb ? 'nb' : ''].filter(Boolean).join(',')); } catch (e) {} }
   function stOn(k) { return stGet()[k]; }
   function stCls() { var o = stGet(), r = $('pkRoot'); if (r) { r.classList.toggle('pv-noinh', !o.inh); r.classList.toggle('pv-nonb', !o.nb); }
+    var ttl = !o.inh ? '신규 부동산 취득 검토(그림형)' : '상속세 절감 플랜(그림형)', h1 = r && r.querySelector(':scope > h1'); if (h1 && h1.textContent !== ttl) h1.textContent = ttl; if (document.title !== ttl) document.title = ttl;   /* 2026-12-23 약속 714·716 — 화면 맨 위 제목·<title> = 켠 전략(취득만 = 신규 부동산 취득 검토, 그 밖 = 상속세 절감 플랜) · 보고서 이름(geurim-report.js build)과 같은 기준 */
     [].forEach.call(document.querySelectorAll('[data-st]'), function (b) { var k = b.getAttribute('data-st'), on = o[k], last = on && !o[k === 'inh' ? 'nb' : 'inh']; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = (on ? '✓ ' : '') + (k === 'inh' ? '상속세 절감 전략' : '신규 부동산 취득 검토'); b.title = last ? '최소 1개 선택 필요' : ''; });
     var gs = document.querySelector('#gmMain .gm-gd summary'); if (gs) gs.textContent = '입력 순서 : ① 가족 · 수증자 → ② 현재 자산 → ' + (o.inh && o.nb ? '③ 이전 플랜 비교 → ④ 신규 취득' : o.inh ? '③ 이전 플랜 비교' : '③ 신규 취득'); }
   (function () {
