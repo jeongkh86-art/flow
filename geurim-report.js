@@ -395,7 +395,7 @@
   /* 그림 셋 만들기(보고서 만들 때 한 번) → ARTI = {big, div, page} base64 */
   function artPrep(v, lx) {
     ART = +v || ART_DEF; LUX = ART === 3 ? (lx == null || lx === '' || isNaN(+lx) ? LUX_DEF : Math.max(0, Math.min(3, +lx))) : 0; if (typeof document === 'undefined') { ARTI = null; return Promise.resolve(); }
-    return new Promise(function (ok) { (ART === 3 ? photoOf : function (cb) { cb(null); })(function (im) {
+    return new Promise(function (ok) { (ART === 3 && !LUX ? photoOf : function (cb) { cb(null); })(function (im) {
       try {
         var B = cnv(W, H), D = cnv(W, H), Pg = cnv(W, H), g;
         if (ART === 1) {
@@ -414,12 +414,12 @@
           g = Pg.g; dawn(g, W, H, 0.35); if (im) { var t = cnv(W - 7.0, 0.9); photo(t.g, im, 0, 0, W - 7.0, 0.9, 0.62, 6); var m = t.g.createLinearGradient(0, 0, W - 7.0, 0); m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(0.28, 'rgba(0,0,0,0)'); t.g.globalCompositeOperation = 'destination-out'; t.g.fillStyle = m; t.g.fillRect(0, 0, W - 7.0, 0.9); Pg.g.drawImage(t.c, 7.0, 0, W - 7.0, 0.9); }
         }
         var Pl = cnv(W, H); dawn(Pl.g, W, H, 0.35); if (ART === 2) { Pl.g.fillStyle = '#1F3A68'; Pl.g.fillRect(0, 0, W, 0.055); }
-        ARTI = { big: jpg(B), div: jpg(D), page: jpg(Pg), plain: jpg(Pl), v: ART }; if (LUX && im) luxImg(im); else LUX = 0;
+        ARTI = { big: jpg(B), div: jpg(D), page: jpg(Pg), plain: jpg(Pl), v: ART }; if (LUX) luxImg();
       } catch (e) { ARTI = null; }
       ok(); }); });
   }
   /* 쪽 바탕 그림 : PDF = 쪽 전체 그림(같은 그림 alias 한 번) · PPT = 슬라이드 배경 */
-  function artBg(K, k) { if (!ARTI || !ARTI[k]) return false; var d = K.doc; if (typeof d.bgImg === 'function') { d.bgImg(ARTI[k]); return true; } K.img(ARTI[k], 0, 0, W, H, 'GM_ART' + ARTI.v + k); return true; }
+  function artBg(K, k) { if (!ARTI || !ARTI[k]) return false; var d = K.doc; if (typeof d.bgImg === 'function') { var cv = ARTI.cv && ARTI.cv[k]; if (cv && !ARTI.png[k]) ARTI.png[k] = cv.toDataURL('image/png').replace(/^data:image\/png;base64,/, ''); d.bgImg(cv ? ARTI.png[k] : ARTI[k], cv ? 'png' : 'jpeg'); return true; } K.img(ARTI[k], 0, 0, W, H, 'GM_ART' + ARTI.v + k); return true; }
   /* ══ 웹 디자인 판(THEME 'web') : 서리 바탕 + 흰 유리 판 + 남색 글 + 하늘청 강조 띠 ══ */
   function bgW(K, k) { if (!artBg(K, k || 'page')) K.rect(0, 0, W, H, 'E8EEF6'); }   /* 서리 바탕 한 색(번짐 동그라미는 내용 상자와 겹쳐 뺌 · ⑨도형 가림) */
   function chromeW(K, title) { if (LUX) return chromeL(K, title); var t0 = rp(title); bgW(K, X0 + 0.2 + K.w(t0, K.fit(t0, W - 1.4, 22, true), true) > 7.35 ? 'plain' : 'page'); K.rr(X0 - 0.16, 0.9, CW + 0.32, 6.12, 0.14, 'FFFFFF', 'C9D6EA', 0.75, 0.72);
@@ -441,29 +441,106 @@
     K.t('감사합니다', W / 2, H / 2 - 0.40 + dy, 28, true, '1F3A68', 'center'); K.rr(W / 2 - 0.4, H / 2 + 0.12 + dy, 0.8, 0.05, 0.025, '2F7FD0');
     if (RP_BRAND) K.t([RP_FOOT, RP_FO, RP_MAIL].filter(function (x) { return !!x; }).join('  |  '), W / 2, H / 2 + 0.36 + dy, 12, false, '55607A', 'center'); }
   /* ══ 고급 판(LUX · 2026-12-23 아빠 「3번과 느낌은 비슷하면서 더욱 고급스럽게 3개정도」 · 일꾼 그림판PDF고급3)
-     - 바탕 = ③ 우리 양식 건물 사진(fovimg.js close) 흐림 + 유리판 그대로 · 금융 보고서 결로 셋
+     - 바탕 = 가상 유리 빌딩 그림(선명 · 아래 city · 2026-12-23 흐림 → 선명) + 유리판 · 금융 보고서 결로 셋
      - LUX : 0 = ③ 그대로 | 1 = H1 프라이빗뱅크(깊은 남색 + 샴페인 골드 괘선) | 2 = H2 리서치 리포트(흰 격자 + 왼쪽 핵심 숫자 띠 + 시네마 사진 띠) | 3 = H3 연차보고서(전면 사진 + 아래 유리판 + 큰 얇은 장 번호)
      - GMRP.make(kind, {style:'web', lux:0|1|2|3}) · 기본 = LUX_DEF 한 줄 · 쪽 머리 = 보고서 이름(왼쪽) + 장 이름, 쪽 번호(오른쪽) + 괘선 · 표지, 간지 아래 기관명 = RP_BRAND + '센터'(공개판 = 빈 글자) ══ */
   var LUX_DEF = 1, LUX = 0, LUXCH = null, LUXNM = '';
   var LG = 'C9B27C', LN = '14264A';   /* 샴페인 골드(괘선, 어두운 바탕 글자만), 깊은 남색 */
   function luxCtr() { return RP_BRAND ? RP_BRAND + '센터' : ''; }
-  /* 고급 판 그림 : lb = 표지·맺음, ld = 간지, lp = 내용 쪽(없으면 단색) */
-  function luxImg(im) {
-    var B = cnv(W, H), D = cnv(W, H), g, lg, Pg = null;
+  /* ══ 선명 건물 그림(2026-12-23 아빠 「그림이 왜이렇게 흐려 다른 건물이어도 좋고 가상이어도 좋으니 좀 깔끔하게」 · 일꾼 그림판PDF선명건물)
+     - 흐림 0 : 양식 사진(1650px, 1/9로 줄였다 키운 흐림) 대신 가상 유리 커튼월 빌딩, 도시 스카이라인, 새벽 하늘을 이 파일이 300ppi 로 직접 그림(남의 사진 0)
+     - 글자 가림 = 반투명 남색, 흰 그라데이션 판만 · city() = 쪽 한 장(W×H) → 띠 자리엔 잘라서 씀(줄이기만, 키우지 않음 → 흐려지지 않음)
+     - tone : n = 새벽 전 남색 하늘 + 불 켜진 창(H1) | d = 맑은 새벽 하늘 + 하늘 비친 유리(H2, H3) ══ */
+  var CITY = {
+    n: { sky: ['#081430', '#132B57', '#2C4F88', '#7D86AE', '#E4B48E'], far: ['#1E3A69', '#152C55'], gT: '#3D5F96', gB: '#0E1F41', side: ['#0C1A37', '#081228'], line: 0.13, mul: 0.42, lit: 0.045, edge: 0.50, sun: ['#F2C59A', 0.55] },
+    d: { sky: ['#2A4B80', '#4A71AB', '#86A6D4', '#CCD9EC', '#F4DECB'], far: ['#A9BEDD', '#8AA5CE'], gT: '#B4CAE9', gB: '#3D6198', side: ['#2C4C80', '#1D3966'], line: 0.24, mul: 0.30, lit: 0, edge: 0.80, sun: ['#FFF3E4', 0.75] }
+  };
+  /* 가까운 빌딩 [x, 앞면 폭, 옆면 폭, 꼭대기 y, 지붕] · 중간 빌딩은 같은 꼴에 옅게(하늘빛 섞음) */
+  var CITY_NEAR = [[0.30, 1.05, 0.24, 3.70, 'step'], [1.62, 0.92, 0.22, 2.95, 'slant'], [3.30, 0.98, 0.22, 3.30, 'flat'], [4.55, 1.22, 0.30, 2.10, 'slant'], [6.02, 1.55, 0.38, 1.05, 'spire'], [8.05, 1.10, 0.27, 1.62, 'step'], [9.38, 1.40, 0.32, 2.55, 'flat']];
+  var CITY_MID = [[1.10, 0.62, 0.15, 3.95, 'flat'], [2.78, 0.66, 0.16, 3.55, 'step'], [5.30, 0.62, 0.15, 3.10, 'flat'], [7.55, 0.66, 0.16, 2.70, 'slant'], [8.95, 0.52, 0.13, 3.35, 'flat'], [10.30, 0.70, 0.16, 3.05, 'step']];
+  function towerPath(g, x, w, top, base, crown) {
+    g.beginPath();
+    if (crown === 'slant') { g.moveTo(x, base); g.lineTo(x, top + w * 0.42); g.lineTo(x + w, top); g.lineTo(x + w, base); }
+    else if (crown === 'step') { var a = top + 0.38, i = w * 0.16; g.moveTo(x, base); g.lineTo(x, a); g.lineTo(x + i, a); g.lineTo(x + i, top); g.lineTo(x + w - i, top); g.lineTo(x + w - i, a); g.lineTo(x + w, a); g.lineTo(x + w, base); }
+    else { g.moveTo(x, base); g.lineTo(x, top); g.lineTo(x + w, top); g.lineTo(x + w, base); }
+    g.closePath();
+  }
+  function tower(g, P, q, base, haze, R) {
+    var x = q[0], w = q[1], d = q[2], top = q[3], crown = q[4], fh = 0.062, lg, i;
+    /* 옆면(오른쪽 그늘) : 위 끝이 살짝 내려가 깊이감 */
+    var st = crown === 'step' ? top + 0.38 : crown === 'slant' ? top : top;
+    g.beginPath(); g.moveTo(x + w, base); g.lineTo(x + w, st); g.lineTo(x + w + d, st + d * 0.32); g.lineTo(x + w + d, base); g.closePath();
+    lg = g.createLinearGradient(0, st, 0, base); lg.addColorStop(0, P.side[0]); lg.addColorStop(1, P.side[1]); g.fillStyle = lg; g.fill();
+    g.save(); g.clip(); g.strokeStyle = rgba('#FFFFFF', P.line * 0.45); g.lineWidth = 0.0032;
+    for (var fy = base - fh; fy > st; fy -= fh) { g.beginPath(); g.moveTo(x + w, fy); g.lineTo(x + w + d, fy + d * 0.06); g.stroke(); }
+    g.restore();
+    /* 앞면 유리 : 위 = 하늘 비침(밝게) → 아래 짙게 + 왼쪽 빛 */
+    towerPath(g, x, w, top, base, crown);
+    lg = g.createLinearGradient(0, top, 0, base); lg.addColorStop(0, P.gT); lg.addColorStop(0.55, mixc(P.gT, P.gB, 0.55)); lg.addColorStop(1, P.gB); g.fillStyle = lg; g.fill();
+    g.save(); g.clip();
+    lg = g.createLinearGradient(x, 0, x + w, 0); lg.addColorStop(0, rgba('#FFFFFF', 0.16)); lg.addColorStop(0.45, rgba('#FFFFFF', 0)); lg.addColorStop(1, rgba('#06102A', 0.18)); g.fillStyle = lg; g.fillRect(x, top - 1, w, base - top + 1);
+    /* 하늘 반사 사선 띠 둘 */
+    [[0.05, 0.42, 0.30], [0.55, 0.70, 0.16]].forEach(function (s) { var x0 = x + w * s[0], x1 = x + w * s[1], k = (base - top) * 0.55;
+      var sg = g.createLinearGradient(x0, 0, x1 + k, 0); sg.addColorStop(0, rgba('#FFFFFF', 0)); sg.addColorStop(0.5, rgba('#FFFFFF', s[2])); sg.addColorStop(1, rgba('#FFFFFF', 0)); g.fillStyle = sg;
+      g.beginPath(); g.moveTo(x0, base); g.lineTo(x1, base); g.lineTo(x1 + k, top - 0.5); g.lineTo(x0 + k, top - 0.5); g.closePath(); g.fill(); });
+    /* 커튼월 격자 : 층 줄(흰, 가늘게) + 멀리언(짙게) + 불 켜진 창 */
+    var nm = Math.max(4, Math.round(w / 0.085)), mw = w / nm;
+    if (P.lit) for (var cy = base - fh; cy > top; cy -= fh) for (i = 0; i < nm; i++) if (R() < P.lit * (1 - haze)) { g.fillStyle = R() < 0.75 ? rgba('#FFD08A', 0.62 + R() * 0.3) : rgba('#D6E6FF', 0.55); g.fillRect(x + i * mw + 0.004, cy + 0.006, mw - 0.008, fh - 0.012); }
+    g.strokeStyle = rgba('#FFFFFF', P.line); g.lineWidth = 0.0034;
+    for (fy = base - fh; fy > top - 0.01; fy -= fh) { g.beginPath(); g.moveTo(x, fy); g.lineTo(x + w, fy); g.stroke(); }
+    g.strokeStyle = rgba('#06102A', P.mul); g.lineWidth = 0.0040;
+    for (i = 1; i < nm; i++) { g.beginPath(); g.moveTo(x + i * mw, top - 0.01); g.lineTo(x + i * mw, base); g.stroke(); }
+    if (haze) { g.fillStyle = rgba(P.far[0], haze); g.fillRect(x, top - 1, w, base - top + 1); }
+    g.restore();
+    /* 모서리 빛(왼쪽) + 윤곽 */
+    g.strokeStyle = rgba('#FFFFFF', P.edge * (1 - haze)); g.lineWidth = 0.007; g.beginPath(); g.moveTo(x, base); g.lineTo(x, crown === 'step' ? top + 0.38 : crown === 'slant' ? top + w * 0.42 : top); g.stroke();
+    towerPath(g, x, w, top, base, crown); g.strokeStyle = rgba('#06102A', 0.45 * (1 - haze * 0.6)); g.lineWidth = 0.0045; g.stroke();
+    if (crown === 'flat') { g.fillStyle = rgba('#FFFFFF', 0.30 * (1 - haze)); g.fillRect(x, top, w, 0.035); }
+    if (crown === 'spire') { var cx = x + w / 2; g.fillStyle = mixc(P.gT, '#FFFFFF', 0.15); g.beginPath(); g.moveTo(cx - w * 0.16, top); g.lineTo(cx, top - 0.42); g.lineTo(cx + w * 0.16, top); g.closePath(); g.fill();
+      g.strokeStyle = rgba('#06102A', 0.45); g.lineWidth = 0.0045; g.stroke(); g.strokeStyle = mixc(P.gT, '#FFFFFF', 0.3); g.lineWidth = 0.012; g.beginPath(); g.moveTo(cx, top - 0.42); g.lineTo(cx, top - 0.78); g.stroke();
+      if (P.lit) { g.fillStyle = '#FF6B5E'; g.beginPath(); g.arc(cx, top - 0.79, 0.018, 0, 6.2832); g.fill(); } }
+  }
+  /* 먼 스카이라인 : 또렷한 실루엣 + 아주 옅은 층 줄 */
+  function farline(g, col, base, h0, h1, seed, P) {
+    var R = seeded(seed), x = -0.1;
+    while (x < W + 0.1) { var w = 0.28 + R() * 0.5, h = h0 + R() * (h1 - h0), t = base - h;
+      g.fillStyle = col; g.fillRect(x, t, w - 0.03, base - t);
+      if (R() < 0.3) g.fillRect(x + w * 0.3, t - 0.18, w * 0.35, 0.2);
+      g.fillStyle = rgba('#FFFFFF', P.lit ? 0.05 : 0.10); for (var fy = t + 0.07; fy < base; fy += 0.07) g.fillRect(x, fy, w - 0.03, 0.004);
+      if (P.lit) { g.fillStyle = rgba('#FFD08A', 0.35); for (fy = t + 0.08; fy < base; fy += 0.07) if (R() < 0.12) g.fillRect(x + R() * (w - 0.1), fy, 0.05, 0.03); }
+      x += w; }
+  }
+  function city(g, tone) {
+    var P = CITY[tone], R = seeded(tone === 'n' ? 41 : 43), base = H + 0.05, lg = g.createLinearGradient(0, 0, 0, H);
+    [0, 0.34, 0.62, 0.84, 1].forEach(function (s, i) { lg.addColorStop(s, P.sky[i]); }); g.fillStyle = lg; g.fillRect(0, 0, W, H);
+    glow(g, W * 0.80, H * 0.80, 3.6, P.sun[0], P.sun[1]); glow(g, W * 0.15, H * 0.05, 3.0, '#FFFFFF', tone === 'n' ? 0.06 : 0.22);
+    if (tone === 'n') { g.fillStyle = rgba('#FFFFFF', 0.7); for (var i = 0; i < 60; i++) { var sx = R() * W, sy = R() * H * 0.35; g.fillRect(sx, sy, 0.008, 0.008); } }
+    farline(g, P.far[0], base, 1.6, 3.2, 5, P); farline(g, P.far[1], base, 0.9, 2.0, 9, P);
+    CITY_MID.forEach(function (q) { tower(g, P, q, base, 0.42, R); });
+    CITY_NEAR.forEach(function (q) { tower(g, P, q, base, 0, R); });
+    lg = g.createLinearGradient(0, H - 1.3, 0, H); lg.addColorStop(0, rgba(P.side[1], 0)); lg.addColorStop(1, rgba(P.side[1], tone === 'n' ? 0.65 : 0.35)); g.fillStyle = lg; g.fillRect(0, H - 1.3, W, 1.3);
+  }
+  function jpgQ(o) { return o.c.toDataURL('image/jpeg', 0.95).replace(/^data:image\/jpeg;base64,/, ''); }
+  /* 고급 판 그림 : lb = 표지·맺음, ld = 간지, lp = 내용 쪽(H3) · 쪽 그림 S 를 잘라 넣기(cover 맞춤 · 비율 ≤ 1) */
+  function luxImg() {
+    var S = cnv(W, H), B = cnv(W, H), D = cnv(W, H), g, lg, Pg = null; city(S.g, LUX === 1 ? 'n' : 'd');
+    var put = function (g, x, y, w, h, fy) { var r = Math.max(w / W, h / H), dw = W * r, dh = H * r; g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.drawImage(S.c, x + (w - dw) / 2, y + (h - dh) * fy, dw, dh); g.restore(); };
     if (LUX === 1) {
-      g = B.g; photo(g, im, 0, 0, W, H, 0, 8); lg = g.createLinearGradient(0, 0, W, 0); lg.addColorStop(0, rgba('#0F1D38', 0.90)); lg.addColorStop(0.62, rgba('#14264A', 0.80)); lg.addColorStop(1, rgba('#14264A', 0.58)); g.fillStyle = lg; g.fillRect(0, 0, W, H);
-      glow(g, W * 0.92, H * 0.96, 3.4, '#C9B27C', 0.14);
-      g = D.g; photo(g, im, 0, 0, W, H, 0.10, 7); g.fillStyle = rgba('#14264A', 0.42); g.fillRect(0, 0, W, H);
+      g = B.g; put(g, 0, 0, W, H, 0); lg = g.createLinearGradient(0, 0, W, 0); lg.addColorStop(0, rgba('#0B1733', 0.90)); lg.addColorStop(0.40, rgba('#0F1D38', 0.82)); lg.addColorStop(0.62, rgba('#14264A', 0.38)); lg.addColorStop(1, rgba('#14264A', 0.10)); g.fillStyle = lg; g.fillRect(0, 0, W, H);
+      lg = g.createLinearGradient(0, 5.4, 0, H); lg.addColorStop(0, rgba('#0B1733', 0)); lg.addColorStop(0.45, rgba('#0B1733', 0.72)); lg.addColorStop(1, rgba('#0B1733', 0.85)); g.fillStyle = lg; g.fillRect(0, 5.4, W, H - 5.4);
+      glow(g, W * 0.92, H * 0.96, 3.4, '#C9B27C', 0.10);
+      g = D.g; put(g, 0, 0, W, H, 0); g.fillStyle = rgba('#14264A', 0.18); g.fillRect(0, 0, W, H);
       lg = g.createLinearGradient(4.3, 0, 4.75, 0); lg.addColorStop(0, rgba('#14264A', 0.97)); lg.addColorStop(1, rgba('#14264A', 0)); g.fillStyle = rgba('#14264A', 0.97); g.fillRect(0, 0, 4.3, H); g.fillStyle = lg; g.fillRect(4.3, 0, 0.45, H);
     } else if (LUX === 2) {
-      g = B.g; g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, W, H); photo(g, im, 3.4, 0, W - 3.4, 3.55, 0.20, 5);
-      g = D.g; g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, W, H); photo(g, im, 0, 0, W, 2.9, 0.20, 5);
+      g = B.g; g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, W, H); put(g, 3.4, 0, W - 3.4, 3.55, 0.12);
+      g = D.g; g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, W, H); put(g, 0, 0, W, 2.9, 0.08);
     } else {
-      g = B.g; photo(g, im, 0, 0, W, H, 0.16, 3.5); lg = g.createLinearGradient(0, 3.4, 0, H); lg.addColorStop(0, rgba('#14264A', 0)); lg.addColorStop(1, rgba('#14264A', 0.38)); g.fillStyle = lg; g.fillRect(0, 3.4, W, H - 3.4);
-      g = D.g; photo(g, im, 0, 0, W, H, 0, 4); lg = g.createLinearGradient(0, 0, W, 0); lg.addColorStop(0, rgba('#0F1D38', 0.80)); lg.addColorStop(0.55, rgba('#14264A', 0.62)); lg.addColorStop(1, rgba('#14264A', 0.40)); g.fillStyle = lg; g.fillRect(0, 0, W, H);
-      Pg = cnv(W, H); dawn(Pg.g, W, H, 0.3); var t = cnv(W, 0.9); photo(t.g, im, 0, 0, W, 0.9, 0.70, 5); var m = t.g.createLinearGradient(0, 0.35, 0, 0.9); m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(1, 'rgba(0,0,0,1)'); t.g.globalCompositeOperation = 'destination-out'; t.g.fillStyle = m; t.g.fillRect(0, 0, W, 0.9); Pg.g.drawImage(t.c, 0, 0, W, 0.9);
+      g = B.g; put(g, 0, 0, W, H, 0); lg = g.createLinearGradient(0, 3.4, 0, H); lg.addColorStop(0, rgba('#14264A', 0)); lg.addColorStop(1, rgba('#14264A', 0.38)); g.fillStyle = lg; g.fillRect(0, 3.4, W, H - 3.4);
+      g = D.g; put(g, 0, 0, W, H, 0); lg = g.createLinearGradient(0, 0, W, 0); lg.addColorStop(0, rgba('#0B1733', 0.84)); lg.addColorStop(0.55, rgba('#14264A', 0.68)); lg.addColorStop(1, rgba('#14264A', 0.40)); g.fillStyle = lg; g.fillRect(0, 0, W, H);
+      Pg = cnv(W, H); dawn(Pg.g, W, H, 0.3); var t = cnv(W, 0.9); put(t.g, 0, 0, W, 0.9, 0.22); t.g.fillStyle = rgba('#F3F6FB', 0.70); t.g.fillRect(0, 0, W, 0.9);
+      var m = t.g.createLinearGradient(0, 0.35, 0, 0.9); m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(1, 'rgba(0,0,0,1)'); t.g.globalCompositeOperation = 'destination-out'; t.g.fillStyle = m; t.g.fillRect(0, 0, W, 0.9); Pg.g.drawImage(t.c, 0, 0, W, 0.9);
     }
-    ARTI.lb = jpg(B); ARTI.ld = jpg(D); if (Pg) ARTI.lp = jpg(Pg); ARTI.lux = LUX;
+    ARTI.lb = jpgQ(B); ARTI.ld = jpgQ(D); if (Pg) ARTI.lp = jpgQ(Pg); ARTI.lux = LUX; ARTI.cv = { lb: B.c, ld: D.c, lp: Pg && Pg.c }; ARTI.png = {};   /* PPT 배경 = 같은 그림 PNG(처음 쓸 때 한 번 만듦) */
   }
   /* 쪽 머리 : 바탕 → 맨 위 줄(보고서 이름 · 장 이름, 쪽 번호는 foot 이 같은 줄 오른쪽에) → 제목 → 괘선 → 내용 판 */
   function chromeL(K, title) {
@@ -634,7 +711,7 @@
     var I = 72, hx = function (c) { return String(c || '000000').replace('#', '').toUpperCase(); };
     P.newSlide = function (kind) { var F = root.__RPFOV;
       { this.sl = this.pres.addSlide(); this.sl.background = { color: 'FFFFFF' }; } };
-    P.bgImg = function (b64) { this.sl.background = { data: 'image/jpeg;base64,' + b64 }; };   /* 웹 디자인 배경 그림 = 슬라이드 배경(글 칸 편집 그대로) */
+    P.bgImg = function (b64, typ) { this.sl.background = { data: 'image/' + (typ || 'jpeg') + ';base64,' + b64 }; };   /* 웹 디자인 배경 그림 = 슬라이드 배경(글 칸 편집 그대로) */
     P.divImg = function (F) { /* 간지 사진 = 슬라이드에 직접(흰 바탕 네모 위 · 마스터에 두면 흰 네모가 덮음 — 2026-12-14 아빠 「챕터마다 옆에 건물 사진 없다」) */ this.sl.addImage({ data: 'image/jpeg;base64,' + F.div, x: F.FOV.DV.px, y: 0, w: F.FOV.DV.pw, h: 7.5 }); this.n++; };
     P.setFont = function (n, st) { try { this.real.setFont(n, st); } catch (e) {} this.bold = st === 'bold'; };
     P.setFontSize = function (v) { this.real.setFontSize(v); this.fs = v; };
@@ -665,7 +742,24 @@
     var doc = new PDoc(real, pres);
     var setF = function (b, s, c) { doc.setFont('FS', b ? 'bold' : 'normal'); doc.setFontSize(Math.max(MINF, s)); doc.setTextColor('#' + (c || '000000')); };
     var K = new K_(doc, 72, setF); M.spec = M.mk(K); var log = render(K, M, doc, true); log.shapes = doc.n;
-    return pres.write({ outputType: 'blob' }).then(function (b) { return { blob: b, info: log }; });
+    var dd = !!(ARTI && ARTI.cv);
+    return pres.write({ outputType: 'blob' }).then(function (b) { return dd ? pptDedupe(b) : b; }).then(function (b) { return { blob: b, info: log }; });
+  }
+  /* 같은 배경 PNG 가 슬라이드마다 따로 들어가 PPT 가 40MB 가 되던 것 → 같은 그림은 파일 하나를 같이 가리키게(2026-12-23 · 고급 판만) */
+  function pptDedupe(b) {
+    var Z = root.JSZip; if (!Z) return Promise.resolve(b);
+    return Z.loadAsync(b).then(function (z) {
+      var media = Object.keys(z.files).filter(function (n) { return /^ppt\/media\/./.test(n) && !z.files[n].dir; });
+      return Promise.all(media.map(function (n) { return z.file(n).async('base64').then(function (t) { return [n, t]; }); })).then(function (L) {
+        var first = {}, map = {}; L.forEach(function (p) { if (first[p[1]]) map[p[0].slice(10)] = first[p[1]].slice(10); else first[p[1]] = p[0]; });
+        var dup = Object.keys(map); if (!dup.length) return b;
+        var rels = Object.keys(z.files).filter(function (n) { return /^ppt\/slides\/_rels\/.*\.rels$/.test(n); });
+        return Promise.all(rels.map(function (n) { return z.file(n).async('string').then(function (x) { var y = x.replace(/\.\.\/media\/([^"]+)/g, function (m, f) { return map[f] ? '../media/' + map[f] : m; }); if (y !== x) z.file(n, y); }); })).then(function () {
+          dup.forEach(function (f) { z.remove('ppt/media/' + f); });
+          return z.generateAsync({ type: 'blob', compression: 'DEFLATE', mimeType: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' });
+        });
+      });
+    }).catch(function (e) { return b; });
   }
 
   /* ══ 장 만들기 : 어댑터가 낸 자료(D) → 장마다 쪽(제목, 결론, 부품) · 그리기 부품만 K 에 따라 다시 잼(PDF, PPT 같은 쪽 나눔) ══ */
