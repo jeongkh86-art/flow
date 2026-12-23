@@ -1566,6 +1566,18 @@ html body #pkRoot .m-ih{background:#7C8C99}html body #pkRoot .m-ct{background:#B
 /* ③ 그래프 위 요약 문장 = 흐름 칸·세목 구성·그래프와 중복 → 숨김(2026-12-22 홍님 「정리해서 올리기」) */
 html body #pkRoot .pv-fundbox>.pv-fsum{display:none!important}
 </style><style id="glass-g1">/* 아침 서리 유리(G1) — 2026-12-23 · 화면에만(@media screen) */
+/* ── 색 규칙(2026-12-23 색·톤 정렬) : 이 블록의 모든 색은 아래 변수만 씀 ──
+   바탕 = 차가운 서리 한 계열 · 글자 3단계 · 주색 = 남색 한 계열 · 강조 1색(하늘청) = 「1등·최선」 표시에만
+   위험·부족 = 빨강 하나 · 그래프 8색 = 남색에서 뽑은 한 가족(명도·채도 계단) · 보고서 내보내기(PDF·PPT·엑셀) 색은 안 건드림 */
+html body{
+ --gc-bg:#E8EEF6;--gc-glow1:rgba(255,255,255,.95);--gc-glow2:rgba(205,222,245,.85);--gc-glow3:rgba(176,200,236,.75);--gc-glow4:rgba(196,212,240,.8);--gc-glow5:rgba(232,240,252,.9);
+ --gc-ink:#17233B;--gc-ink2:#55607A;--gc-ink3:#7D8AA3;
+ --gc-p:#1F3A68;--gc-p-hi:#2C4C82;--gc-p-dk:#16294A;--gc-p-soft:#E3EAF6;--gc-p-tint:rgba(31,58,104,.07);--gc-p-line:rgba(31,58,104,.55);
+ --gc-best:#2F7FD0;--gc-best-ring:rgba(47,127,208,.24);--gc-best-tint:rgba(47,127,208,.09);
+ --gc-good:#2C4C82;
+ --gc-risk:#C2372C;--gc-risk-soft:#F8E3E0;--gc-risk-bar:rgba(194,55,44,.45);
+ --gc-c1:#1F3A68;--gc-c2:#3E68A6;--gc-c3:#7FA3D6;--gc-c4:#BCD0EC;--gc-c5:#4D6280;--gc-c6:#8E9DB6;--gc-c7:#2A5C8A;--gc-c8:#9CC3E4;
+ --gc-c0:#DCE6F4}
 @font-face{font-family:'S4';font-weight:400;src:url(fonts/Freesentation-400.woff2) format('woff2')}
 @font-face{font-family:'S4';font-weight:500;src:url(fonts/Freesentation-500.woff2) format('woff2')}
 @font-face{font-family:'S4';font-weight:600;src:url(fonts/Freesentation-600.woff2) format('woff2')}
@@ -1577,17 +1589,17 @@ html body #pkRoot .pv-fundbox>.pv-fsum{display:none!important}
 @media screen{
 /* A 공통 — 글꼴·크기 위계·같은 폭 숫자·단추/칸 높이 통일 (색은 지금 판 그대로) */
 #pkRoot#pkRoot,#pkRoot#pkRoot *{font-family:'S4N','S4','Freesentation','Apple SD Gothic Neo',sans-serif!important;font-variant-numeric:tabular-nums lining-nums!important}
-#pkRoot#pkRoot > h1{font-size:26px!important;font-weight:800!important;letter-spacing:-.5px!important}
-#pkRoot#pkRoot .gm-h{font-size:21px!important;font-weight:700!important;letter-spacing:-.3px!important;color:var(--s-ink)!important}
-#pkRoot#pkRoot .gm-h small,#pkRoot#pkRoot .pv-hs{font-size:14px!important;font-weight:400!important;line-height:1.5!important;letter-spacing:0!important}
-#pkRoot#pkRoot thead th{font-size:13.5px!important;font-weight:600!important;color:var(--s-headink)!important}
-#pkRoot#pkRoot tbody td{font-size:15px!important}
-#pkRoot#pkRoot tbody th[scope=row],#pkRoot#pkRoot .pv-rk-r .lb{font-weight:600!important}
-#pkRoot#pkRoot .pv-hero b{font-size:36px!important;font-weight:800!important;letter-spacing:-.5px!important}
-#pkRoot#pkRoot .pv-rk-r .v{font-weight:700!important;font-size:18px!important}
-#pkRoot#pkRoot .pv-rk-r .v small,#pkRoot#pkRoot .gm-hint,#pkRoot#pkRoot .pv-nal,#pkRoot#pkRoot .pv-lowg li{font-weight:400!important}
-#pkRoot#pkRoot .pv-one{font-size:17px!important;font-weight:700!important}
-#pkRoot#pkRoot .gm-bar button,#pkRoot#pkRoot .pv-zm button,#pkRoot#pkRoot .pv-accb,#pkRoot#pkRoot .pv-nxb,#pkRoot#pkRoot .pv-famadd,#pkRoot#pkRoot .pv-add,#pkRoot#pkRoot .pv-nbadd,#pkRoot#pkRoot .pv-lowb,#pkRoot#pkRoot .pv-gvc,#pkRoot#pkRoot .pv-fb button,#pkRoot#pkRoot .pv-iyb button,#pkRoot#pkRoot .pv-cadd{border-radius:var(--a-r)!important;min-height:40px!important;font-size:15px!important;font-weight:600!important;box-shadow:none!important}
+#pkRoot#pkRoot > h1{letter-spacing:-.5px!important}
+#pkRoot#pkRoot .gm-h{letter-spacing:-.3px!important;color:var(--s-ink)!important}
+#pkRoot#pkRoot .gm-h small,#pkRoot#pkRoot .pv-hs{line-height:1.5!important;letter-spacing:0!important}
+#pkRoot#pkRoot thead th{color:var(--s-headink)!important}
+#pkRoot#pkRoot tbody td{}
+#pkRoot#pkRoot tbody th[scope=row],#pkRoot#pkRoot .pv-rk-r .lb{}
+#pkRoot#pkRoot .pv-hero b{letter-spacing:-.5px!important}
+#pkRoot#pkRoot .pv-rk-r .v{}
+#pkRoot#pkRoot .pv-rk-r .v small,#pkRoot#pkRoot .gm-hint,#pkRoot#pkRoot .pv-nal,#pkRoot#pkRoot .pv-lowg li{}
+#pkRoot#pkRoot .pv-one{}
+#pkRoot#pkRoot .gm-bar button,#pkRoot#pkRoot .pv-zm button,#pkRoot#pkRoot .pv-accb,#pkRoot#pkRoot .pv-nxb,#pkRoot#pkRoot .pv-famadd,#pkRoot#pkRoot .pv-add,#pkRoot#pkRoot .pv-nbadd,#pkRoot#pkRoot .pv-lowb,#pkRoot#pkRoot .pv-gvc,#pkRoot#pkRoot .pv-fb button,#pkRoot#pkRoot .pv-iyb button,#pkRoot#pkRoot .pv-cadd{border-radius:var(--a-r)!important;min-height:40px!important;box-shadow:none!important}
 #pkRoot#pkRoot .gm-bar,#pkRoot#pkRoot .pv-zm,#pkRoot#pkRoot .pv-iyb,#pkRoot#pkRoot .pv-inl{border-radius:calc(var(--a-r) + 4px)!important;box-shadow:none!important}
 #pkRoot#pkRoot input:not([type=checkbox]):not([type=radio]):not([type=range]):not(.pv-nm),#pkRoot#pkRoot select{border-radius:var(--a-r)!important;border:1px solid var(--s-line2)!important;min-height:40px!important;box-shadow:none!important}
 #pkRoot#pkRoot .pv-ban,#pkRoot#pkRoot .pv-flow,#pkRoot#pkRoot .pv-perh,#pkRoot#pkRoot .pv-gr,#pkRoot#pkRoot .gm-gd,#pkRoot#pkRoot .pv-acc,#pkRoot#pkRoot .pv-tw,#pkRoot#pkRoot .pv-kf,#pkRoot#pkRoot .pv-fundbox,#pkRoot#pkRoot .pv-rk-r,#pkRoot#pkRoot .gm-b,#pkRoot#pkRoot .pv-cw,#pkRoot#pkRoot .pv-one,#pkRoot#pkRoot .pv-hero,#pkRoot#pkRoot .pv-exb{border-radius:var(--a-R)!important;box-shadow:none!important}
@@ -1624,16 +1636,16 @@ html body #pkRoot .pv-fundbox>.pv-fsum{display:none!important}
 /* 꼬리말 위 회색 줄, 순자산 칸 「│」 글자 → 빛선 */
 html body > div[style*="border-top"]{border-top:0!important;box-shadow:inset 0 1px 0 var(--gx-lite),inset 0 2px 0 var(--gx-row)!important}
 #pkRoot#pkRoot .pv-inl i{color:transparent!important;display:inline-block;width:1.5px;height:20px;margin:0 12px;vertical-align:middle;background:linear-gradient(transparent,var(--gx-acc2),transparent);opacity:.55}
-/* G1 아침 서리 유리 — 밝고 두꺼운 서리 유리(흐림 크게), 바탕은 아침 금빛과 하늘빛, 강조 남색 */
-html body{--a-r:12px;--a-R:18px;--s-bg:#EEF1F6;--s-card:rgba(255,255,255,.6);--s-card2:rgba(255,255,255,.62);--s-ink:#18233A;--s-sub:#55607A;--s-line:rgba(255,255,255,.7);--s-line2:rgba(40,60,100,.16);--s-head:rgba(245,248,253,.96);--s-headink:#18233A;--s-tot:#EAF0FA;--s-totink:#18233A;--s-acc:#1F3A68;--s-accink:#FFFFFF;--s-dot:#1F3A68;--s-dot-ring:#D6E0F2;--s-grp:rgba(246,249,253,.9);--s-hl:#1F3A68;--s-hl-soft:#E3EAF6;--s-pt:#1F3A68;--s-pt-soft:#E3EAF6;--s-hero1:#1F3A68;--s-hero2:#16294A;--s-heroink:#D8E2F3;--s-heronum:#FFFFFF;--s-c1:#1F3A68;--s-c2:#C98A2E;--s-c3:#BFD0EA;--s-good:#2E6B4F;
- --gx-lite:rgba(255,255,255,.95);--gx-edge:rgba(255,255,255,.9);--gx-row:rgba(31,58,104,.07);--gx-stripe:rgba(225,233,246,.45);--gx-sub:rgba(255,255,255,.55);--gx-warm:rgba(255,246,228,.75);--gx-acc:#1F3A68;--gx-acc2:rgba(31,58,104,.55)}
-html body{background-color:#E9EDF4!important;background-image:radial-gradient(620px 520px at 4% 3%,rgba(255,200,120,.9),transparent 70%),radial-gradient(560px 480px at 100% 12%,rgba(255,226,170,.75),transparent 70%),radial-gradient(760px 620px at 85% 55%,rgba(150,190,240,.8),transparent 70%),radial-gradient(700px 600px at 5% 70%,rgba(190,210,245,.85),transparent 70%),radial-gradient(640px 520px at 60% 100%,rgba(255,214,150,.6),transparent 70%)!important}
-#pkRoot#pkRoot > h1{font-size:27px!important;letter-spacing:-.4px!important}
+/* G1 아침 서리 유리 — 밝고 두꺼운 서리 유리(흐림 크게), 바탕은 서리 흰빛과 하늘빛, 주색 남색 */
+html body{--a-r:12px;--a-R:18px;--s-bg:var(--gc-bg);--s-card:rgba(255,255,255,.6);--s-card2:rgba(255,255,255,.62);--s-ink:var(--gc-ink);--s-sub:var(--gc-ink2);--s-line:rgba(255,255,255,.7);--s-line2:rgba(40,60,100,.16);--s-head:rgba(245,248,253,.96);--s-headink:var(--gc-ink);--s-tot:#EAF0FA;--s-totink:var(--gc-ink);--s-acc:var(--gc-p);--s-accink:#FFFFFF;--s-dot:var(--gc-p);--s-dot-ring:#D6E0F2;--s-grp:rgba(246,249,253,.9);--s-hl:var(--gc-p);--s-hl-soft:var(--gc-p-soft);--s-pt:var(--gc-p);--s-pt-soft:var(--gc-p-soft);--s-hero1:var(--gc-p);--s-hero2:var(--gc-p-dk);--s-heroink:#D8E2F3;--s-heronum:#FFFFFF;--s-c1:var(--gc-c1);--s-c2:var(--gc-c7);--s-c3:var(--gc-c4);--s-good:var(--gc-good);
+ --gx-lite:rgba(255,255,255,.95);--gx-edge:rgba(255,255,255,.9);--gx-row:rgba(31,58,104,.07);--gx-stripe:rgba(225,233,246,.45);--gx-sub:rgba(255,255,255,.55);--gx-warm:rgba(236,242,251,.78);--gx-acc:var(--gc-p);--gx-acc2:rgba(31,58,104,.55)}
+html body{background-color:var(--gc-bg)!important;background-image:radial-gradient(620px 520px at 4% 3%,var(--gc-glow1),transparent 70%),radial-gradient(560px 480px at 100% 12%,var(--gc-glow2),transparent 70%),radial-gradient(760px 620px at 85% 55%,var(--gc-glow3),transparent 70%),radial-gradient(700px 600px at 5% 70%,var(--gc-glow4),transparent 70%),radial-gradient(640px 520px at 60% 100%,var(--gc-glow5),transparent 70%)!important}
+#pkRoot#pkRoot > h1{letter-spacing:-.4px!important}
 #pkRoot#pkRoot .gm-sec,#pkRoot#pkRoot #pvKpi .pv-kf{background:linear-gradient(165deg,rgba(255,255,255,.78),rgba(255,255,255,.52))!important;-webkit-backdrop-filter:blur(34px) saturate(1.6)!important;backdrop-filter:blur(34px) saturate(1.6)!important;border:1.5px solid rgba(255,255,255,.95)!important;border-radius:26px!important;box-shadow:inset 0 2px 0 #fff,inset 0 -2px 6px rgba(255,255,255,.6),0 30px 60px -34px rgba(24,40,80,.45)!important;padding:30px 28px!important}
 #pkRoot#pkRoot .gm-sec{margin-top:42px!important}
 #pkRoot#pkRoot #pvKpi{margin-top:30px!important}
-#pkRoot#pkRoot .gm-h{font-size:21px!important;margin-bottom:22px!important}
-#pkRoot#pkRoot .gm-h::before{width:12px!important;height:12px!important;border-radius:50%!important;background:radial-gradient(circle at 35% 35%,#FFE3A8,#C98A2E 70%)!important;box-shadow:0 0 0 5px rgba(255,255,255,.8),0 0 16px rgba(230,170,70,.8)!important;margin-right:14px!important}
+#pkRoot#pkRoot .gm-h{margin-bottom:22px!important}
+#pkRoot#pkRoot .gm-h::before{width:12px!important;height:12px!important;border-radius:50%!important;background:radial-gradient(circle at 35% 35%,var(--gc-c3),var(--gc-p) 70%)!important;box-shadow:0 0 0 5px rgba(255,255,255,.8),0 0 14px var(--gc-best-ring)!important;margin-right:14px!important}
 #pkRoot#pkRoot .gm-h small,#pkRoot#pkRoot .pv-hs{margin-left:26px!important;color:var(--s-sub)!important}
 #pkRoot#pkRoot .gm-sec .gm-h:not(:first-child){margin-top:40px!important;padding-top:22px!important;box-shadow:inset 0 1px 0 #fff!important}
 #pkRoot#pkRoot .pv-ban,#pkRoot#pkRoot .pv-flow,#pkRoot#pkRoot .pv-perh,#pkRoot#pkRoot .pv-gr,#pkRoot#pkRoot .gm-gd,#pkRoot#pkRoot .pv-acc,#pkRoot#pkRoot .pv-exb{background:rgba(255,255,255,.5)!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:inset 0 1px 0 #fff!important}
@@ -1642,19 +1654,19 @@ html body{background-color:#E9EDF4!important;background-image:radial-gradient(62
 #pkRoot#pkRoot .pv-tw,#pkRoot#pkRoot .pv-fundbox{background:rgba(255,255,255,.94)!important;border:1.5px solid #fff!important;box-shadow:0 2px 0 rgba(255,255,255,.9),0 14px 30px -20px rgba(24,40,80,.45)!important}
 #pkRoot#pkRoot thead th{background:var(--s-head)!important}
 #pkRoot#pkRoot .gm-bar button,#pkRoot#pkRoot .pv-zm button,#pkRoot#pkRoot .pv-accb,#pkRoot#pkRoot .pv-famadd,#pkRoot#pkRoot .pv-nbadd,#pkRoot#pkRoot .pv-lowb,#pkRoot#pkRoot .pv-gvc,#pkRoot#pkRoot .pv-fb button,#pkRoot#pkRoot .pv-iyb button,#pkRoot#pkRoot .pv-cadd,#pkRoot#pkRoot .pv-nxb.lt{border:1px solid rgba(255,255,255,.95)!important;background:rgba(255,255,255,.6)!important;color:var(--s-ink)!important;box-shadow:inset 0 1px 0 #fff,0 3px 8px -3px rgba(24,40,80,.22)!important;-webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important}
-#pkRoot#pkRoot .pv-add,#pkRoot#pkRoot .pv-nxb:not(.lt),#pkRoot#pkRoot .pv-zm button:first-of-type,#pkRoot#pkRoot .pv-iyb button[aria-pressed=true],#pkRoot#pkRoot .pv-fb button[aria-pressed=true],#pkRoot#pkRoot .pv-gvc.on{background:linear-gradient(180deg,#2C4C82,#1F3A68)!important;color:#fff!important;border:1px solid rgba(255,255,255,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 16px -6px rgba(31,58,104,.6)!important}
+#pkRoot#pkRoot .pv-add,#pkRoot#pkRoot .pv-nxb:not(.lt),#pkRoot#pkRoot .pv-zm button:first-of-type,#pkRoot#pkRoot .pv-iyb button[aria-pressed=true],#pkRoot#pkRoot .pv-fb button[aria-pressed=true],#pkRoot#pkRoot .pv-gvc.on{background:linear-gradient(180deg,var(--gc-p-hi),var(--gc-p))!important;color:#fff!important;border:1px solid rgba(255,255,255,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 16px -6px rgba(31,58,104,.6)!important}
 #pkRoot#pkRoot .gm-bar,#pkRoot#pkRoot .pv-zm,#pkRoot#pkRoot .pv-iyb{background:rgba(255,255,255,.38)!important;border:1px solid rgba(255,255,255,.9)!important;padding:5px!important;gap:5px!important;-webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important}
 #pkRoot#pkRoot .pv-inl{background:rgba(255,255,255,.62)!important;border:1px solid rgba(255,255,255,.9)!important}
 #pkRoot#pkRoot input:not([type=checkbox]):not([type=radio]):not([type=range]):not(.pv-nm),#pkRoot#pkRoot select{background:rgba(255,255,255,.88)!important;border:1px solid rgba(255,255,255,1)!important;box-shadow:inset 0 1px 3px rgba(24,40,80,.12)!important}
 #pkRoot#pkRoot .gm-b,#pkRoot#pkRoot .pv-cw{border:1px solid rgba(255,255,255,.95)!important;background:rgba(255,255,255,.8)!important;box-shadow:inset 0 1px 0 #fff,0 8px 18px -12px rgba(24,40,80,.4)!important}
-#pkRoot#pkRoot .gm-b.me,#pkRoot#pkRoot .pv-gv .gm-b{border:1.5px solid #C98A2E!important;box-shadow:0 0 0 4px rgba(255,205,120,.35),0 8px 18px -12px rgba(24,40,80,.4)!important}
+#pkRoot#pkRoot .gm-b.me,#pkRoot#pkRoot .pv-gv .gm-b{border:1.5px solid var(--gc-p)!important;box-shadow:0 0 0 4px var(--gc-p-tint),0 8px 18px -12px rgba(24,40,80,.4)!important}
 #pkRoot#pkRoot .pv-rk-r{border:1px solid rgba(255,255,255,.95)!important;background:rgba(255,255,255,.72)!important;box-shadow:inset 0 1px 0 #fff!important}
-#pkRoot#pkRoot .pv-rk-r.best{border:1.5px solid #C98A2E!important;background:rgba(255,255,255,.94)!important;box-shadow:0 0 0 4px rgba(255,205,120,.35),0 12px 26px -14px rgba(31,58,104,.45)!important}
+#pkRoot#pkRoot .pv-rk-r.best{border:1.5px solid var(--gc-best)!important;background:rgba(255,255,255,.94)!important;box-shadow:0 0 0 4px var(--gc-best-ring),0 12px 26px -14px rgba(31,58,104,.45)!important}
 #pkRoot#pkRoot .pv-rk-r .n{background:rgba(255,255,255,.9)!important;color:var(--s-ink)!important}
-#pkRoot#pkRoot .pv-rk-r.best .n{background:#1F3A68!important;color:#fff!important}
-#pkRoot#pkRoot .pv-rk .lg i.a,#pkRoot#pkRoot .pv-rk-r .bar i.a{background:#1F3A68!important}#pkRoot#pkRoot .pv-rk .lg i.b,#pkRoot#pkRoot .pv-rk-r .bar i.b{background:#C98A2E!important}#pkRoot#pkRoot .pv-rk .lg i.c,#pkRoot#pkRoot .pv-rk-r .bar i.c{background:#BFD0EA!important}
-#pkRoot#pkRoot .pv-hero{background:linear-gradient(135deg,#2C4C82,#16294A 75%)!important;border:1px solid rgba(255,255,255,.5)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 20px 40px -20px rgba(22,41,74,.7)!important}
-#pkRoot#pkRoot .pv-one{background:rgba(255,255,255,.62)!important;border:1px solid rgba(255,255,255,.95)!important;border-left:1px solid rgba(255,255,255,.95)!important;box-shadow:inset 4px 0 0 #C98A2E,inset 0 1px 0 #fff!important}
+#pkRoot#pkRoot .pv-rk-r.best .n{background:var(--gc-best)!important;color:#fff!important}
+#pkRoot#pkRoot .pv-rk .lg i.a,#pkRoot#pkRoot .pv-rk-r .bar i.a{background:var(--gc-c1)!important}#pkRoot#pkRoot .pv-rk .lg i.b,#pkRoot#pkRoot .pv-rk-r .bar i.b{background:var(--gc-c7)!important}#pkRoot#pkRoot .pv-rk .lg i.c,#pkRoot#pkRoot .pv-rk-r .bar i.c{background:var(--gc-c4)!important}
+#pkRoot#pkRoot .pv-hero{background:linear-gradient(135deg,var(--gc-p-hi),var(--gc-p-dk) 75%)!important;border:1px solid rgba(255,255,255,.5)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 20px 40px -20px rgba(22,41,74,.7)!important}
+#pkRoot#pkRoot .pv-one{background:rgba(255,255,255,.62)!important;border:1px solid rgba(255,255,255,.95)!important;border-left:1px solid rgba(255,255,255,.95)!important;box-shadow:inset 4px 0 0 var(--gc-p),inset 0 1px 0 #fff!important}
 #pkRoot#pkRoot .pv-co{padding:14px 12px!important;flex-basis:168px!important;border-radius:18px!important;background:linear-gradient(160deg,rgba(255,255,255,.6),rgba(255,255,255,.3))!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:inset 0 1px 0 #fff,0 12px 26px -16px rgba(24,40,80,.4)!important;-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important}
 #pkRoot#pkRoot .pv-co .pv-cap{white-space:nowrap}
 #pkRoot#pkRoot #pvTs path{stroke:rgba(31,58,104,.45)!important}
@@ -1662,28 +1674,28 @@ html body{background-color:#E9EDF4!important;background-image:radial-gradient(62
 /* 초보·전문가 탭 : 검은 테 알약 → 서리 유리 알약, 고른 탭 = 남색 */
 #pkRoot#pkRoot .pv-tabs{border:1px solid rgba(255,255,255,.95)!important;background:rgba(255,255,255,.42)!important;box-shadow:inset 0 1px 0 #fff,0 8px 20px -14px rgba(24,40,80,.4)!important;-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important}
 #pkRoot#pkRoot .pv-tabs button{border:0!important;background:transparent!important;box-shadow:none!important;color:var(--s-ink)!important}
-#pkRoot#pkRoot .pv-tabs button[aria-selected="true"]{background:linear-gradient(180deg,#2C4C82,#1F3A68)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 16px -6px rgba(31,58,104,.6)!important}
+#pkRoot#pkRoot .pv-tabs button[aria-selected="true"]{background:linear-gradient(180deg,var(--gc-p-hi),var(--gc-p))!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 16px -6px rgba(31,58,104,.6)!important}
 /* 칩 단추(있음/없음, 1명~4명, 포함/제외, 이전) : 회색 테·검은 칩 → 유리 칩, 누른 칩 = 남색 */
 #pkRoot#pkRoot .pv-chip{border:1px solid rgba(255,255,255,.95)!important;background:rgba(255,255,255,.6)!important;color:var(--s-ink)!important;box-shadow:inset 0 1px 0 #fff,0 3px 8px -3px rgba(24,40,80,.22)!important}
-#pkRoot#pkRoot .pv-chip[aria-pressed=true]{background:linear-gradient(180deg,#2C4C82,#1F3A68)!important;color:#fff!important;border:1px solid rgba(255,255,255,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 16px -6px rgba(31,58,104,.6)!important}
+#pkRoot#pkRoot .pv-chip[aria-pressed=true]{background:linear-gradient(180deg,var(--gc-p-hi),var(--gc-p))!important;color:#fff!important;border:1px solid rgba(255,255,255,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 16px -6px rgba(31,58,104,.6)!important}
 /* 간단 입력 줄 사이 점선 → 흰 빛선 */
 #pkRoot#pkRoot .pv-ezr,#pkRoot#pkRoot .pv-ezf{border-top:0!important;box-shadow:inset 0 1px 0 var(--gx-lite),inset 0 2px 0 var(--gx-row)!important}
 /* 재산 묶음·결과 판(베이지) → 안쪽 유리판 */
 #pkRoot#pkRoot .pv-ezar,#pkRoot#pkRoot .pv-ezo{background:rgba(255,255,255,.5)!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:inset 0 1px 0 #fff!important}
-/* 알림 줄(노란 왼쪽 막대) → 금빛 서리 */
-#pkRoot#pkRoot .pv-ezw{border-left:0!important;border-radius:12px!important;background:var(--gx-warm)!important;box-shadow:inset 4px 0 0 #C98A2E,inset 0 1px 0 #fff!important}
-/* 상속개시 시점 카드 : 고른 카드의 검은 테 → 금빛 테(순위 1등 카드와 같은 말투) */
+/* 알림 줄(노란 왼쪽 막대) → 서리 판 + 남색 왼쪽 막대 */
+#pkRoot#pkRoot .pv-ezw{border-left:0!important;border-radius:12px!important;background:var(--gx-warm)!important;box-shadow:inset 4px 0 0 var(--gc-p),inset 0 1px 0 #fff!important}
+/* 상속개시 시점 카드 : 고른 카드의 검은 테 → 남색 테(고른 것 = 남색, 1등 = 하늘청) */
 #pkRoot#pkRoot .pv-ezy{border:1px solid rgba(255,255,255,.95)!important;background:rgba(255,255,255,.72)!important;box-shadow:inset 0 1px 0 #fff,0 8px 18px -12px rgba(24,40,80,.4)!important}
-#pkRoot#pkRoot .pv-ezy.on{border:1.5px solid #C98A2E!important;background:rgba(255,255,255,.94)!important;box-shadow:0 0 0 4px rgba(255,205,120,.35),0 12px 26px -14px rgba(31,58,104,.45)!important}
+#pkRoot#pkRoot .pv-ezy.on{border:1.5px solid var(--gc-p)!important;background:rgba(255,255,255,.94)!important;box-shadow:0 0 0 4px var(--gc-p-tint),0 12px 26px -14px rgba(31,58,104,.45)!important}
 /* 「방법별 비교」 펼치기 : 검은 테 알약 → 유리 알약, 펼치면 남색 */
 #pkRoot#pkRoot .pv-ezd>summary{border:1px solid rgba(255,255,255,.95)!important;background:rgba(255,255,255,.6)!important;color:var(--s-ink)!important;box-shadow:inset 0 1px 0 #fff,0 3px 8px -3px rgba(24,40,80,.22)!important}
-#pkRoot#pkRoot .pv-ezd[open]>summary{background:linear-gradient(180deg,#2C4C82,#1F3A68)!important;color:#fff!important}
+#pkRoot#pkRoot .pv-ezd[open]>summary{background:linear-gradient(180deg,var(--gc-p-hi),var(--gc-p))!important;color:#fff!important}
 /* 결과 요약 막대(짙은 녹회색) → 남색 유리(맨 위 큰 숫자 판과 같게) */
-#pkRoot#pkRoot details.pv-resd>summary{background:linear-gradient(135deg,#2C4C82,#16294A 75%)!important;border:1px solid rgba(255,255,255,.5)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 14px 30px -18px rgba(22,41,74,.7)!important}
+#pkRoot#pkRoot details.pv-resd>summary{background:linear-gradient(135deg,var(--gc-p-hi),var(--gc-p-dk) 75%)!important;border:1px solid rgba(255,255,255,.5)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 14px 30px -18px rgba(22,41,74,.7)!important}
 /* 단계 막대(가족·수증자 → 현재 자산 → 이전 플랜) : 녹색·적갈색 → 유리 · 지금 단계 = 남색 */
 #pkRoot#pkRoot .pv-stp li{background:rgba(255,255,255,.5)!important;color:var(--s-sub)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.9)!important}
 #pkRoot#pkRoot .pv-stp li.done{background:rgba(255,255,255,.78)!important;color:var(--s-ink)!important}
-#pkRoot#pkRoot .pv-stp li.now{background:linear-gradient(180deg,#2C4C82,#1F3A68)!important;color:#fff!important;box-shadow:0 4px 12px -4px rgba(31,58,104,.6)!important}
+#pkRoot#pkRoot .pv-stp li.now{background:linear-gradient(180deg,var(--gc-p-hi),var(--gc-p))!important;color:#fff!important;box-shadow:0 4px 12px -4px rgba(31,58,104,.6)!important}
 /* ③ 흐름 화살표(수증자 → 방법 → 시기 → 상속개시) : 녹색 단계색 → 서리 유리 네 단계(뒤로 갈수록 하늘빛) */
 #pkRoot#pkRoot .pv-rail .st{background:rgba(255,255,255,.66)!important}
 #pkRoot#pkRoot .pv-rail .s2{background:rgba(236,242,251,.78)!important}
@@ -1696,7 +1708,125 @@ html body{background-color:#E9EDF4!important;background-image:radial-gradient(62
 /* 속도(폴드7) : 작은 단추·띠·칸의 흐림은 끄고(뒤가 이미 서리 판이라 눈에 거의 안 보임) 큰 장 판만 흐림 · 터치 기기는 흐림 단계를 34 → 16 */
 #pkRoot#pkRoot .gm-bar button,#pkRoot#pkRoot .pv-zm button,#pkRoot#pkRoot .pv-accb,#pkRoot#pkRoot .pv-famadd,#pkRoot#pkRoot .pv-nbadd,#pkRoot#pkRoot .pv-lowb,#pkRoot#pkRoot .pv-gvc,#pkRoot#pkRoot .pv-fb button,#pkRoot#pkRoot .pv-iyb button,#pkRoot#pkRoot .pv-cadd,#pkRoot#pkRoot .pv-nxb.lt,#pkRoot#pkRoot .gm-bar,#pkRoot#pkRoot .pv-zm,#pkRoot#pkRoot .pv-iyb,#pkRoot#pkRoot .pv-co,#pkRoot#pkRoot .pv-tabs{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 @media (pointer:coarse){#pkRoot#pkRoot .gm-sec,#pkRoot#pkRoot #pvKpi .pv-kf{-webkit-backdrop-filter:blur(16px) saturate(1.4)!important;backdrop-filter:blur(16px) saturate(1.4)!important}}
+/* 색 정렬 — 남은 흙빛·녹색·금빛·여러 빨강을 위 색 규칙으로 (화면만) */
+/* 글자 3단계 */
+#pkRoot#pkRoot .gm-hint,#pkRoot#pkRoot .pv-nal,#pkRoot#pkRoot .pv-hs,#pkRoot#pkRoot .gm-h small{color:var(--gc-ink2)!important}
+#pkRoot#pkRoot .pv-mix .lg span,#pkRoot#pkRoot .pv-mix .mk,#pkRoot#pkRoot .pv-more>summary>small,#pkRoot#pkRoot td>small:not([class]),#pkRoot#pkRoot th>small:not([class]),#pkRoot#pkRoot .pv-ezl{color:var(--gc-ink2)!important}#pkRoot#pkRoot .pv-tl .sum .sl,#pkRoot#pkRoot svg .sum .sl{fill:var(--gc-ink2)!important}
+/* 줄어든 금액 = 남색, 늘어난 금액·부족·경고 = 빨강 하나 */
+#pkRoot#pkRoot .dn,#pkRoot#pkRoot .pv-dn,#pkRoot#pkRoot .pv-per .dn,#pkRoot#pkRoot .pv-bk .dn,#pkRoot#pkRoot .pv-bks.dn,#pkRoot#pkRoot .pv-cmpab .dn,#pkRoot#pkRoot .pv-ways .d.dn,#pkRoot#pkRoot .pv-ev .dn,#pkRoot#pkRoot .pv-pv .dn{color:var(--gc-good)!important}
+#pkRoot#pkRoot .pv-per td.bst .dn{color:var(--gc-ink)!important}
+#pkRoot#pkRoot .up,#pkRoot#pkRoot .pv-up,#pkRoot#pkRoot .pv-per .up,#pkRoot#pkRoot .pv-bk .up,#pkRoot#pkRoot .pv-bks.up,#pkRoot#pkRoot .pv-cmpab .up,#pkRoot#pkRoot .pv-ways .d.up,#pkRoot#pkRoot .pv-ev .up,#pkRoot#pkRoot .pv-pv .up,#pkRoot#pkRoot .pv-need,#pkRoot#pkRoot .pv-bad,#pkRoot#pkRoot .pv-osum,#pkRoot#pkRoot .pv-osum.bad,#pkRoot#pkRoot .pv-warn,#pkRoot#pkRoot .pv-iyn,#pkRoot#pkRoot .pv-left.no,#pkRoot#pkRoot .gm-b small.pv-left.no,#pkRoot#pkRoot .pv-accmsg.bad,#pkRoot#pkRoot .pv-cw small.pv-hvt,#pkRoot#pkRoot .pv-hvt,#pkRoot#pkRoot .pv-lowg b.ng,#pkRoot#pkRoot .ng,#pkRoot#pkRoot .pv-ln.ov,#pkRoot#pkRoot .pv-echo.bad,#pkRoot#pkRoot .pv-ezm,#pkRoot#pkRoot .gm-gsg .gm-gsg-o .e,#pkRoot#pkRoot .pv-ke .ls>div:first-child b,#pkRoot#pkRoot .pv-kh b.m,#pkRoot#pkRoot .isv-lk,#pkRoot#pkRoot .pv-ways li.keep .n,#pkRoot#pkRoot .pv-ways li.keep .t,#pkRoot#pkRoot .pv-plan tr.keep th,#pkRoot#pkRoot .pv-plan tr.keep th small{color:var(--gc-risk)!important}
+#pkRoot#pkRoot .pv-bks.up,#pkRoot#pkRoot .pv-accd,#pkRoot#pkRoot .pv-ways li.keep,#pkRoot#pkRoot .pv-plan tr.keep,#pkRoot#pkRoot .pv-plan tr.keep th,#pkRoot#pkRoot .pv-plan tr.keep td,#pkRoot#pkRoot .pv-all tr.best.keep,#pkRoot#pkRoot .pv-all tr.best.keep th,#pkRoot#pkRoot .pv-all tr.best.keep td{background:var(--gc-risk-soft)!important}
+#pkRoot#pkRoot .pv-short{color:var(--gc-risk)!important;background:var(--gc-risk-soft)!important;border-color:var(--gc-risk-bar)!important}
+#pkRoot#pkRoot i.pv-hv,#pkRoot#pkRoot .pv-hv{background:var(--gc-risk)!important;color:#fff!important}
+#pkRoot#pkRoot .pv-hero.red{background:linear-gradient(135deg,var(--gc-risk),#9E2B22 75%)!important}
+#pkRoot#pkRoot .pv-hero.red span,#pkRoot#pkRoot .pv-hero.red em{color:var(--gc-risk-soft)!important}
+/* 옛 녹색 표시(확인 표, 고른 칸, 기본 단추, 작은 글씨) → 남색 */
+#pkRoot#pkRoot .pv-mk,#pkRoot#pkRoot .pv-mk.ok,#pkRoot#pkRoot .pv-rec,#pkRoot#pkRoot .pv-t,#pkRoot#pkRoot .pv-t.y,#pkRoot#pkRoot .pv-mx td.pv-oc.gv{color:var(--gc-p)!important;background:var(--gc-p-soft)!important;border-color:var(--gc-p-line)!important}
+#pkRoot#pkRoot .pv-osum.ok,#pkRoot#pkRoot .pv-iyn.ok,#pkRoot#pkRoot .pv-lowg b.ok,#pkRoot#pkRoot .pv-lowg .n,#pkRoot#pkRoot .pv-co .pv-cap,#pkRoot#pkRoot .pv-cw small.pv-sp30,#pkRoot#pkRoot .pv-sh b,#pkRoot#pkRoot .pv-gvt,#pkRoot#pkRoot #pvT .pv-left,#pkRoot#pkRoot .pv-left,#pkRoot#pkRoot .pv-per td.bst,#pkRoot#pkRoot .pv-kd .hd,#pkRoot#pkRoot .pv-ke .hd,#pkRoot#pkRoot .pv-ke b,#pkRoot#pkRoot .pv-htot small,#pkRoot#pkRoot i.pv-auto,#pkRoot#pkRoot .isv-bc i,#pkRoot#pkRoot #gmPd .pv-ord .ok{color:var(--gc-p)!important}
+#pkRoot#pkRoot .pv-ban{color:var(--gc-ink)!important}
+#pkRoot#pkRoot .pv-ke{background:var(--gc-p-soft)!important;border-color:var(--gc-p-line)!important;color:var(--gc-ink)!important}
+#pkRoot#pkRoot .pv-ke .ls>div{border-color:var(--gc-p-line)!important}
+#pkRoot#pkRoot .pv-kd .hd span:first-child,#pkRoot#pkRoot .pv-kd .m b{color:var(--gc-p)!important}
+#pkRoot#pkRoot .pv-toast button{color:var(--gc-c4)!important}
+#pkRoot#pkRoot .pv-bk thead th{background:var(--gc-p)!important;color:#fff!important}
+#pkRoot#pkRoot .pv-bk .dv i.dn{background:var(--gc-c3)!important}#pkRoot#pkRoot .pv-bk .dv i.up{background:var(--gc-risk-bar)!important}
+#pkRoot#pkRoot .pv-bk .dvh span:first-child{color:var(--gc-good)!important}#pkRoot#pkRoot .pv-bk .dvh span:last-child{color:var(--gc-risk)!important}
+#pkRoot#pkRoot .pv-blg i.c1,#pkRoot#pkRoot .pv-br .sg.c1{background:var(--gc-c3)!important;border-color:var(--gc-c3)!important}
+#pkRoot#pkRoot input:focus,#pkRoot#pkRoot select:focus{border-color:var(--gc-p)!important;outline-color:var(--gc-p)!important}
+#pkRoot#pkRoot input[type=radio],#pkRoot#pkRoot input[type=checkbox]{accent-color:var(--gc-p)}
+#pkRoot#pkRoot .pv-lock li.now,#pkRoot#pkRoot .pv-qs,#pkRoot#pkRoot #gmPd .pv-ord .now,#pkRoot#pkRoot .pv-nxl{color:var(--gc-p)!important}
+#pkRoot#pkRoot .pv-qsr{background:var(--gc-p-soft)!important}
+#pkRoot#pkRoot td.pv-ev:hover{background:var(--gc-p-soft)!important}
+#pkRoot#pkRoot .pv-ezi input{border-color:var(--gc-p-line)!important}
+#pkRoot#pkRoot .pv-ezy[data-ezy]:hover{border-color:var(--gc-p)!important}
+#pvQt b,#pvTip b{color:var(--gc-c4)!important}#pvTip .pv-tipo .ok{color:var(--gc-c8)!important}
+.fl-sw a[aria-current=page]{color:var(--gc-p)!important;border-color:var(--gc-p)!important}
+/* 표 강조 한 말투 : 고른 열·고른 행 = 옅은 남색 바탕 · 시점별 최소 = 하늘청 테(강조색) · 머리 고른 칸 = 남색 */
+#pkRoot#pkRoot .pv-per .on,#pkRoot#pkRoot .pv-per td.on{background:var(--gc-p-tint)!important}
+#pkRoot#pkRoot .pv-per thead th.on{background:var(--gc-p)!important;color:#fff!important}
+#pkRoot#pkRoot .pv-per td.bst{box-shadow:inset 0 0 0 2px var(--gc-best),0 0 0 3px var(--gc-best-ring)!important;background:var(--gc-best-tint)!important;border-radius:10px}
+#pkRoot#pkRoot .pv-per .pv-pb i.n{background:var(--gc-c4)!important}#pkRoot#pkRoot .pv-per td.bst .pv-pb i.n{background:var(--gc-best)!important}
+#pkRoot#pkRoot .pv-per .pv-pb i.p,#pkRoot#pkRoot .pv-pb i.p{background:var(--gc-risk-bar)!important}#pkRoot#pkRoot .pv-pb i.n{background:var(--gc-c4)!important}
+#pkRoot#pkRoot .pv-mx tr.pv-mr.on th,#pkRoot#pkRoot .pv-mx tr.pv-mr.on td,#pkRoot#pkRoot .pv-pr.gv th,#pkRoot#pkRoot .pv-pr.gv td,#pkRoot#pkRoot .pv-mixt tr.on th,#pkRoot#pkRoot .pv-mixt tr.on td{background:var(--gc-p-tint)!important}
+#pkRoot#pkRoot .pv-mx tr.pv-mr.on td.pv-pk,#pkRoot#pkRoot .pv-pr.gv .pv-pk{box-shadow:inset 4px 0 0 var(--gc-p)!important}
+#pkRoot#pkRoot .pv-mx tr.pv-mr:hover th,#pkRoot#pkRoot .pv-mx tr.pv-mr:hover td{background:var(--gc-p-tint)!important}
+/* 세목 막대·범례(세목별 구성) : 남색 한 가족 8색 */
+#pkRoot#pkRoot .m-ih{background:var(--gc-c1)!important}#pkRoot#pkRoot .m-ct{background:var(--gc-c2)!important}#pkRoot#pkRoot .m-cg{background:var(--gc-c3)!important}#pkRoot#pkRoot .m-gf{background:var(--gc-c7)!important}
+#pkRoot#pkRoot .m-it{background:var(--gc-c6)!important}#pkRoot#pkRoot .m-aq{background:var(--gc-c5)!important}#pkRoot#pkRoot .m-cgt{background:var(--gc-c8)!important}#pkRoot#pkRoot .m-sx{background:var(--gc-c6)!important}
+#pkRoot#pkRoot .m-gv{background:var(--gc-c4)!important}#pkRoot#pkRoot .m-rv{background:var(--gc-c0)!important}#pkRoot#pkRoot .m-etc{background:var(--gc-c0)!important}
+/* 수증자별 연도별 납부 그래프 */
+#pkRoot#pkRoot .pv-tl .nm,#pkRoot#pkRoot .pv-tl .sm.b,#pkRoot#pkRoot .pv-tl .lb.b{fill:var(--gc-ink)!important}
+#pkRoot#pkRoot .pv-tl .sm,#pkRoot#pkRoot .pv-tl .yr,#pkRoot#pkRoot .pv-tl .lb{fill:var(--gc-ink2)!important}
+#pkRoot#pkRoot .pv-tl .gp,#pkRoot#pkRoot .pv-tl .gp2,#pkRoot#pkRoot .pv-tl .up{fill:var(--gc-ink3)!important}
+#pkRoot#pkRoot .pv-tl .ax{stroke:rgba(31,58,104,.22)!important}#pkRoot#pkRoot .pv-tl .sumln{stroke:rgba(31,58,104,.18)!important}
+#pkRoot#pkRoot .pv-tl .av,#pkRoot#pkRoot .pv-tlk i.av{fill:var(--gc-c0)!important;background:var(--gc-c0)!important}
+#pkRoot#pkRoot .pv-tl .up1,#pkRoot#pkRoot .pv-tlk i.up1{fill:var(--gc-c2)!important;background:var(--gc-c2)!important}
+#pkRoot#pkRoot .pv-tl .ins,#pkRoot#pkRoot .pv-tlk i.ins{fill:var(--gc-c5)!important;background:var(--gc-c5)!important}
+#pkRoot#pkRoot .pv-tl .ih,#pkRoot#pkRoot .pv-tlk i.ih{fill:var(--gc-c1)!important;background:var(--gc-c1)!important}
+#pkRoot#pkRoot .pv-tl .ihb{fill:var(--gc-p-tint)!important}
+#pkRoot#pkRoot .pv-tl .bad,#pkRoot#pkRoot .pv-tlk i.bad{fill:var(--gc-risk)!important;background:var(--gc-risk)!important}
+#pkRoot#pkRoot .pv-tl .lb.r{fill:var(--gc-risk)!important}#pkRoot#pkRoot .pv-tl .tr.rm{fill:var(--gc-ink2)!important}
+#pkRoot#pkRoot .pv-tl .tr{fill:var(--gc-p)!important}#pkRoot#pkRoot .pv-tl .trk{stroke:var(--gc-p)!important}
+/* 상속개시 날짜 = 빨강 아님(위험이 아니라 시점) → 남색 */
+#pkRoot#pkRoot .pv-tl .nm.r{fill:var(--gc-ink)!important}
+#pkRoot#pkRoot .pv-tl .dth{stroke:var(--gc-p-hi)!important}#pkRoot#pkRoot .pv-tl .dtl,#pkRoot#pkRoot .pv-tl .yr.d{fill:var(--gc-p-hi)!important}
+#pkRoot#pkRoot .pv-tlk{color:var(--gc-ink2)!important}
+/* ③ 흐름 화살표 글자 */
+#pkRoot#pkRoot .pv-rail .kk{color:var(--gc-ink2)!important}#pkRoot#pkRoot .pv-rail .ss{color:var(--gc-ink2)!important}#pkRoot#pkRoot .pv-rail .s4 .vv,#pkRoot#pkRoot .pv-rail .vv{color:var(--gc-p)!important}
+/* 시점별 곡선 그래프(그림 속 색 글자) */
+#pkRoot#pkRoot .pv-pch [stroke="#D92D20"]{stroke:var(--gc-c7)}#pkRoot#pkRoot .pv-pch circle[fill="#D92D20"]{fill:var(--gc-c7)}#pkRoot#pkRoot .pv-pch text[fill="#D92D20"]{fill:var(--gc-risk)}
+#pkRoot#pkRoot .pv-pch [stroke="#0A6B10"]{stroke:var(--gc-c3)}#pkRoot#pkRoot .pv-pch circle[fill="#0A6B10"]{fill:var(--gc-c3)}#pkRoot#pkRoot .pv-pch text[fill="#0A6B10"]{fill:var(--gc-good)}
+#pkRoot#pkRoot .pv-pch rect[fill="#F3F9F1"]{fill:var(--gc-p-tint)}
+#pkRoot#pkRoot .pv-mixg [fill="#0A6B10"]{fill:var(--gc-p)}
+/* 예시 띠·결과 요약 펼치기 단추 */
+#pkRoot#pkRoot .pv-exb,#pkRoot#pkRoot .pv-exb b{color:var(--gc-ink)!important}
+#pkRoot#pkRoot details.pv-resd>summary .op{background:rgba(255,255,255,.9)!important;color:var(--gc-p)!important;box-shadow:inset 0 1px 0 #fff!important}
+/* 이모지 → 가림(원본 글자는 그대로) · 장 제목 앞 그림 글자(💰 🔍 📊)는 지우고, 🎲·🔒 단추는 첫 글자만 숨김 */
+#pkRoot#pkRoot .pv-flow>b:first-child::before,#pkRoot#pkRoot .pv-fbh::before,#pkRoot#pkRoot .pv-bkh::before{content:none!important}
+#pkRoot#pkRoot #pvRand,#pkRoot#pkRoot #pvUl{font-size:0!important}#pkRoot#pkRoot #pvRand::before{content:'랜덤';font-size:15px}#pkRoot#pkRoot #pvUl::before{content:'잠금 풀기';font-size:15px}
+/* 「최소·최선」 표시는 강조색 하나로 : 최소 꼬리표, 세목 표 최선 줄 */
+#pkRoot#pkRoot .pv-rec{color:#fff!important;background:var(--gc-best)!important}
+#pkRoot#pkRoot .pv-all tr.best th,#pkRoot#pkRoot .pv-all tr.best td{background:var(--gc-best-tint)!important}
+#pkRoot#pkRoot .pv-all tr.best th:first-child{box-shadow:inset 4px 0 0 var(--gc-best)!important}
 
+/* ── 글자 크기 단계(2026-12-23 아빠 「폰트도 각 위치에 맞는 크기 통일」) : 자리마다 크기·굵기 한 가지 · 7단계 ──
+   핵심 숫자 32/800 · 화면 큰 제목 27/800 · 장 제목 21/700 · 카드·소제목 18/700 · 본문·표 칸 16/400 · 단추·탭·알약 16/600
+   표 머리 13.5/600 · 보조 글 13.5/400 · 꼬리표 11/600 · 굵게(b) = 어디서나 700(크기는 그 자리 그대로)
+   폴드7 접은 폭(519 이하) = 모든 단계 × 0.94 한 번에 · 넓은 화면(1200 이상) = × 1.11(원래 판의 큰 화면 비율) */
+html body{--tk:1;--t-key:calc(32px*var(--tk));--t-h1:calc(27px*var(--tk));--t-h2:calc(21px*var(--tk));--t-h3:calc(18px*var(--tk));--t-body:calc(16px*var(--tk));--t-sub:calc(13.5px*var(--tk));--t-tag:calc(11px*var(--tk))}
+@media (max-width:519px){html body{--tk:.94}}
+@media (min-width:1200px){html body{--tk:1.11}}
+/* 원래 화면이 쓰는 크기 변수도 같은 단계로(연도별 납부 그래프는 이 값으로 칸을 다시 잼) */
+#pkRoot#pkRoot#pkRoot {--fs-xs:var(--t-tag);--fs-s:var(--t-sub);--fs-b:var(--t-body);--fs-l:var(--t-h3);--fs-h2:var(--t-h2);--fs-h1:var(--t-h1);--fs-xl:var(--t-key);font-size:var(--t-body)!important;font-weight:400!important}
+/* 0 바탕 : 모든 글자는 자리(아래 1~9)에서 물려받음 */
+#pkRoot#pkRoot#pkRoot :where(*){font-size:inherit!important;font-weight:inherit!important}
+#pkRoot#pkRoot#pkRoot :where(b,strong){font-weight:700!important}
+#pkRoot#pkRoot#pkRoot :where(tbody th,tfoot th,td.tt,td.n,tr.pv-tot>td,tr.pv-tot>th){font-weight:700!important}
+/* 1 카드·소제목 */
+#pkRoot#pkRoot#pkRoot :where(.pv-cap,.pv-fb>span,.pv-ezn,.pv-rk-r>.lb,.pv-rk-r>.v,.pv-perh,.pv-lgh,.pv-flow>b,.pv-ezy>b,details>summary,.pv-ezar>b,.pv-ban>b,.pv-exb>b,.pv-gr label>b,.pv-nxt,.pv-rail .vv,.pv-cn,.gm-b,.pv-one,tbody tr.pv-mg>th){font-size:var(--t-h3)!important;font-weight:700!important}
+/* 2 단추·탭·알약 */
+#pkRoot#pkRoot#pkRoot :where(button:not(.gm-b),.pv-chip,.pv-ezd>summary,.pv-resd>summary .op,.gm-tag,.pv-stp li){font-size:var(--t-body)!important;font-weight:600!important}
+/* 3 보조 글(단위·주석·범례·설명) */
+#pkRoot#pkRoot#pkRoot :where(small,em,.gm-hint,.pv-hs,.pv-nal,.lg>span,.pv-tlk,.pv-rail .kk,.pv-rail .ss,.pv-ezl,.pv-rk-r>.n,.pv-rk-r .why,.pv-mix .mk,.pv-q,.pv-zm>span,.pv-inl,.pv-oc>i,.pv-iyn,.pv-hero>em,.pv-htot>small){font-size:var(--t-sub)!important;font-weight:400!important}
+#pkRoot#pkRoot#pkRoot :where(.pv-rail .kk,.pv-rk-r>.n,.pv-q,.pv-mix .mk){font-weight:700!important}
+/* 4 본문 예외 : 가족 카드 안 설명 줄, 큰 숫자 판 제목 줄 */
+#pkRoot#pkRoot#pkRoot :where(.gm-b small,.gm-b .pv-sh,.pv-hero>span){font-size:var(--t-body)!important;font-weight:400!important}
+/* 5 표 머리 */
+#pkRoot#pkRoot#pkRoot :where(thead th){font-size:var(--t-sub)!important;font-weight:600!important}
+/* 6 꼬리표(추정·지역·중과·최소·증여자 표, 행 단추) */
+#pkRoot#pkRoot#pkRoot :where(.pv-t,.pv-ract button,.pv-2hp,.pv-mk,.pv-rk .lg small,.pv-hv,.pv-rec,.pv-gvt){font-size:var(--t-tag)!important;font-weight:600!important}
+/* 7 장 제목 · 8 핵심 숫자 · 9 화면 큰 제목 */
+#pkRoot#pkRoot#pkRoot :where(.gm-h,.pv-bkh){font-size:var(--t-h2)!important;font-weight:700!important}
+#pkRoot#pkRoot#pkRoot :where(.pv-hero b,.pv-htot b,.pv-resd>summary b){font-size:var(--t-key)!important;font-weight:800!important}
+#pkRoot#pkRoot#pkRoot>h1{font-size:var(--t-h1)!important;font-weight:800!important}
+/* 연도별 납부 그래프 글자 : 이름 = 카드·소제목, 금액 = 본문, 회차·연도·보조 = 보조 글 */
+#pkRoot#pkRoot#pkRoot .pv-tl text.nm{font-size:var(--t-h3)!important;font-weight:700!important}
+#pkRoot#pkRoot#pkRoot .pv-tl :where(text.sm,text.yr,text.tr,text.dtl,text.lb.s,tspan.sl){font-size:var(--t-sub)!important;font-weight:400!important}
+#pkRoot#pkRoot#pkRoot .pv-tl :where(text.lb:not(.s),text.sum){font-size:var(--t-body)!important;font-weight:400!important}
+#pkRoot#pkRoot#pkRoot .pv-tl :where(text.b,text.sum,text.tr,text.d,text.dtl,tspan.sl){font-weight:700!important}
+#pkRoot#pkRoot#pkRoot :where(#pvRand,#pvUl){font-size:0!important}
+#pkRoot#pkRoot#pkRoot #pvRand::before,#pkRoot#pkRoot#pkRoot #pvUl::before{font-size:var(--t-body)!important;font-weight:600!important}
 }</style></head><body><div class="wrap gm-wide" id="pkRoot">
   <h1>자산 흐름 — 그림으로 넣기</h1>
   <div id="gmMain">
