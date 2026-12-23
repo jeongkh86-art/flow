@@ -393,8 +393,8 @@
   }
   function jpg(o) { return o.c.toDataURL('image/jpeg', 0.9).replace(/^data:image\/jpeg;base64,/, ''); }
   /* 그림 셋 만들기(보고서 만들 때 한 번) → ARTI = {big, div, page} base64 */
-  function artPrep(v) {
-    ART = +v || ART_DEF; if (typeof document === 'undefined') { ARTI = null; return Promise.resolve(); }
+  function artPrep(v, lx) {
+    ART = +v || ART_DEF; LUX = ART === 3 ? (lx == null || lx === '' || isNaN(+lx) ? LUX_DEF : Math.max(0, Math.min(3, +lx))) : 0; if (typeof document === 'undefined') { ARTI = null; return Promise.resolve(); }
     return new Promise(function (ok) { (ART === 3 ? photoOf : function (cb) { cb(null); })(function (im) {
       try {
         var B = cnv(W, H), D = cnv(W, H), Pg = cnv(W, H), g;
@@ -414,7 +414,7 @@
           g = Pg.g; dawn(g, W, H, 0.35); if (im) { var t = cnv(W - 7.0, 0.9); photo(t.g, im, 0, 0, W - 7.0, 0.9, 0.62, 6); var m = t.g.createLinearGradient(0, 0, W - 7.0, 0); m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(0.28, 'rgba(0,0,0,0)'); t.g.globalCompositeOperation = 'destination-out'; t.g.fillStyle = m; t.g.fillRect(0, 0, W - 7.0, 0.9); Pg.g.drawImage(t.c, 7.0, 0, W - 7.0, 0.9); }
         }
         var Pl = cnv(W, H); dawn(Pl.g, W, H, 0.35); if (ART === 2) { Pl.g.fillStyle = '#1F3A68'; Pl.g.fillRect(0, 0, W, 0.055); }
-        ARTI = { big: jpg(B), div: jpg(D), page: jpg(Pg), plain: jpg(Pl), v: ART };
+        ARTI = { big: jpg(B), div: jpg(D), page: jpg(Pg), plain: jpg(Pl), v: ART }; if (LUX && im) luxImg(im); else LUX = 0;
       } catch (e) { ARTI = null; }
       ok(); }); });
   }
@@ -422,29 +422,123 @@
   function artBg(K, k) { if (!ARTI || !ARTI[k]) return false; var d = K.doc; if (typeof d.bgImg === 'function') { d.bgImg(ARTI[k]); return true; } K.img(ARTI[k], 0, 0, W, H, 'GM_ART' + ARTI.v + k); return true; }
   /* ══ 웹 디자인 판(THEME 'web') : 서리 바탕 + 흰 유리 판 + 남색 글 + 하늘청 강조 띠 ══ */
   function bgW(K, k) { if (!artBg(K, k || 'page')) K.rect(0, 0, W, H, 'E8EEF6'); }   /* 서리 바탕 한 색(번짐 동그라미는 내용 상자와 겹쳐 뺌 · ⑨도형 가림) */
-  function chromeW(K, title) { var t0 = rp(title); bgW(K, X0 + 0.2 + K.w(t0, K.fit(t0, W - 1.4, 22, true), true) > 7.35 ? 'plain' : 'page'); K.rr(X0 - 0.16, 0.9, CW + 0.32, 6.12, 0.14, 'FFFFFF', 'C9D6EA', 0.75, 0.72);
+  function chromeW(K, title) { if (LUX) return chromeL(K, title); var t0 = rp(title); bgW(K, X0 + 0.2 + K.w(t0, K.fit(t0, W - 1.4, 22, true), true) > 7.35 ? 'plain' : 'page'); K.rr(X0 - 0.16, 0.9, CW + 0.32, 6.12, 0.14, 'FFFFFF', 'C9D6EA', 0.75, 0.72);
     var t = rp(title), fs = K.fit(t, W - 1.4, 22, true); K.rr(X0, 0.30, 0.075, 0.40, 0.035, '2F7FD0'); K.t(t, X0 + 0.20, 0.30 + (22 - fs) * 0.5 / 72, fs, true, '1F3A68'); }
   /* 표지 유리 판 자리 = 그림마다(① 빌딩이 오른쪽 → 판 왼쪽 · ② 스카이라인 아래 → 판 위 · ③ 가운데) */
   function coverBox() { return !ARTI ? [1.25, 1.55, W - 2.5, 4.35] : ARTI.v === 1 ? [0.7, 1.55, 5.55, 4.35] : ARTI.v === 2 ? [1.6, 0.85, W - 3.2, 4.0] : [1.25, 1.55, W - 2.5, 4.35]; }
-  function coverW(K, M) { bgW(K, 'big'); var B = coverBox(), y0 = B[1]; K.rr(B[0], B[1], B[2], B[3], 0.22, 'FFFFFF', 'C9D6EA', 0.9, ARTI ? 0.8 : 0.72);
+  function coverW(K, M) { LUXCH = null; LUXNM = ''; if (LUX) return coverL(K, M); bgW(K, 'big'); var B = coverBox(), y0 = B[1]; K.rr(B[0], B[1], B[2], B[3], 0.22, 'FFFFFF', 'C9D6EA', 0.9, ARTI ? 0.8 : 0.72);
     var ti = M.name, fs = K.fit(ti, B[2] - 0.9, 40, true), cx = B[0] + B[2] / 2;
     K.t((M.client ? M.client + ' ' : '') + '고객님을 위한', cx, y0 + 0.75, 16, false, '55607A', 'center');
     K.t(ti, cx, y0 + 1.23, fs, true, '1F3A68', 'center'); K.rr(cx - 0.45, y0 + 2.07, 0.9, 0.06, 0.03, '2F7FD0');
     K.t('기준일 ' + dot(M.d0) + ', 증여자 ' + M.giver, cx, y0 + 2.43, 14, false, '2A344A', 'center');
     K.t(M.today.dot + ' 작성' + (RP_BRAND ? '  |  ' + RP_FOOT + (RP_FO ? ', ' + RP_FO : '') : ''), cx, y0 + 3.30, 13, false, '55607A', 'center');
     if (RP_MAIL) K.t('Email. ' + RP_MAIL, cx, y0 + 3.30 + 13 / 72 * 1.35, 13, false, '55607A', 'center'); }
-  function dividerW(K, no, title) { bgW(K, 'div'); K.rr(0.55, 1.45, 6.2, 4.4, 0.22, 'FFFFFF', 'C9D6EA', 0.9, ARTI ? 0.8 : 0.72);
+  function dividerW(K, no, title) { if (LUX) return dividerL(K, no, title); bgW(K, 'div'); K.rr(0.55, 1.45, 6.2, 4.4, 0.22, 'FFFFFF', 'C9D6EA', 0.9, ARTI ? 0.8 : 0.72);
     K.t(no, 0.95, 1.80, 96, true, '2F7FD0'); K.rr(0.95, 3.62, 1.2, 0.06, 0.03, '1F3A68');
     var t = rp(title), fs = 34, L = K.w(t, fs, true) > 5.2 ? K.wrap(t, fs, true, 5.2) : [t]; K.tl(L, 0.95, 3.90, fs, true, '1F3A68', 'left', fs * 1.2 / 72);
     if (RP_BRAND) K.t(RP_BRAND, 0.575, 7.08, 12, false, ARTI && ARTI.v === 2 ? 'FFFFFF' : '7D8AA3'); }
-  function closingW(K) { bgW(K, 'big'); K.rr(2.4, ARTI && ARTI.v === 2 ? 1.6 : 2.55, W - 4.8, 2.4, 0.22, 'FFFFFF', 'C9D6EA', 0.9, ARTI ? 0.8 : 0.75); var dy = ARTI && ARTI.v === 2 ? -0.95 : 0;
+  function closingW(K) { if (LUX) return closingL(K); bgW(K, 'big'); K.rr(2.4, ARTI && ARTI.v === 2 ? 1.6 : 2.55, W - 4.8, 2.4, 0.22, 'FFFFFF', 'C9D6EA', 0.9, ARTI ? 0.8 : 0.75); var dy = ARTI && ARTI.v === 2 ? -0.95 : 0;
     K.t('감사합니다', W / 2, H / 2 - 0.40 + dy, 28, true, '1F3A68', 'center'); K.rr(W / 2 - 0.4, H / 2 + 0.12 + dy, 0.8, 0.05, 0.025, '2F7FD0');
     if (RP_BRAND) K.t([RP_FOOT, RP_FO, RP_MAIL].filter(function (x) { return !!x; }).join('  |  '), W / 2, H / 2 + 0.36 + dy, 12, false, '55607A', 'center'); }
+  /* ══ 고급 판(LUX · 2026-12-23 아빠 「3번과 느낌은 비슷하면서 더욱 고급스럽게 3개정도」 · 일꾼 그림판PDF고급3)
+     - 바탕 = ③ 우리 양식 건물 사진(fovimg.js close) 흐림 + 유리판 그대로 · 금융 보고서 결로 셋
+     - LUX : 0 = ③ 그대로 | 1 = H1 프라이빗뱅크(깊은 남색 + 샴페인 골드 괘선) | 2 = H2 리서치 리포트(흰 격자 + 왼쪽 핵심 숫자 띠 + 시네마 사진 띠) | 3 = H3 연차보고서(전면 사진 + 아래 유리판 + 큰 얇은 장 번호)
+     - GMRP.make(kind, {style:'web', lux:0|1|2|3}) · 기본 = LUX_DEF 한 줄 · 쪽 머리 = 보고서 이름(왼쪽) + 장 이름, 쪽 번호(오른쪽) + 괘선 · 표지, 간지 아래 기관명 = RP_BRAND + '센터'(공개판 = 빈 글자) ══ */
+  var LUX_DEF = 1, LUX = 0, LUXCH = null, LUXNM = '';
+  var LG = 'C9B27C', LN = '14264A';   /* 샴페인 골드(괘선, 어두운 바탕 글자만), 깊은 남색 */
+  function luxCtr() { return RP_BRAND ? RP_BRAND + '센터' : ''; }
+  /* 고급 판 그림 : lb = 표지·맺음, ld = 간지, lp = 내용 쪽(없으면 단색) */
+  function luxImg(im) {
+    var B = cnv(W, H), D = cnv(W, H), g, lg, Pg = null;
+    if (LUX === 1) {
+      g = B.g; photo(g, im, 0, 0, W, H, 0, 8); lg = g.createLinearGradient(0, 0, W, 0); lg.addColorStop(0, rgba('#0F1D38', 0.90)); lg.addColorStop(0.62, rgba('#14264A', 0.80)); lg.addColorStop(1, rgba('#14264A', 0.58)); g.fillStyle = lg; g.fillRect(0, 0, W, H);
+      glow(g, W * 0.92, H * 0.96, 3.4, '#C9B27C', 0.14);
+      g = D.g; photo(g, im, 0, 0, W, H, 0.10, 7); g.fillStyle = rgba('#14264A', 0.42); g.fillRect(0, 0, W, H);
+      lg = g.createLinearGradient(4.3, 0, 4.75, 0); lg.addColorStop(0, rgba('#14264A', 0.97)); lg.addColorStop(1, rgba('#14264A', 0)); g.fillStyle = rgba('#14264A', 0.97); g.fillRect(0, 0, 4.3, H); g.fillStyle = lg; g.fillRect(4.3, 0, 0.45, H);
+    } else if (LUX === 2) {
+      g = B.g; g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, W, H); photo(g, im, 3.4, 0, W - 3.4, 3.55, 0.20, 5);
+      g = D.g; g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, W, H); photo(g, im, 0, 0, W, 2.9, 0.20, 5);
+    } else {
+      g = B.g; photo(g, im, 0, 0, W, H, 0.16, 3.5); lg = g.createLinearGradient(0, 3.4, 0, H); lg.addColorStop(0, rgba('#14264A', 0)); lg.addColorStop(1, rgba('#14264A', 0.38)); g.fillStyle = lg; g.fillRect(0, 3.4, W, H - 3.4);
+      g = D.g; photo(g, im, 0, 0, W, H, 0, 4); lg = g.createLinearGradient(0, 0, W, 0); lg.addColorStop(0, rgba('#0F1D38', 0.80)); lg.addColorStop(0.55, rgba('#14264A', 0.62)); lg.addColorStop(1, rgba('#14264A', 0.40)); g.fillStyle = lg; g.fillRect(0, 0, W, H);
+      Pg = cnv(W, H); dawn(Pg.g, W, H, 0.3); var t = cnv(W, 0.9); photo(t.g, im, 0, 0, W, 0.9, 0.70, 5); var m = t.g.createLinearGradient(0, 0.35, 0, 0.9); m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(1, 'rgba(0,0,0,1)'); t.g.globalCompositeOperation = 'destination-out'; t.g.fillStyle = m; t.g.fillRect(0, 0, W, 0.9); Pg.g.drawImage(t.c, 0, 0, W, 0.9);
+    }
+    ARTI.lb = jpg(B); ARTI.ld = jpg(D); if (Pg) ARTI.lp = jpg(Pg); ARTI.lux = LUX;
+  }
+  /* 쪽 머리 : 바탕 → 맨 위 줄(보고서 이름 · 장 이름, 쪽 번호는 foot 이 같은 줄 오른쪽에) → 제목 → 괘선 → 내용 판 */
+  function chromeL(K, title) {
+    if (LUX === 1) { K.rect(0, 0, W, H, 'F5F7FB'); K.rect(0, 0, W, 0.06, LN); }
+    else if (LUX === 2) K.rect(0, 0, W, H, 'FFFFFF');
+    else if (!artBg(K, 'lp')) K.rect(0, 0, W, H, 'E8EEF6');
+    if (LUXNM) K.t(LUXNM, X0, 0.13, 12, false, LUX === 3 ? '2A344A' : '55607A');   /* H3 = 옅은 사진 띠 위라 진하게(실대비 4.25 → 4.5↑) */
+    var t = rp(title), fs = K.fit(t, W - 1.4, 22, true), ty = 0.36 + (22 - fs) * 0.5 / 72;
+    if (LUX === 2) { K.rect(X0, 0.43, 0.13, 0.13, '1F3A68'); K.t(t, X0 + 0.24, ty, fs, true, '1F3A68'); }
+    else if (LUX === 3) { K.rr(X0, 0.38, 0.075, 0.34, 0.035, '2F7FD0'); K.t(t, X0 + 0.20, ty, fs, true, '1F3A68'); }
+    else K.t(t, X0, ty, fs, true, '1F3A68');
+    K.line(X0, 0.81, X0 + CW, 0.81, LUX === 1 ? LG : LUX === 2 ? '1F3A68' : '8E9DB6', LUX === 2 ? 1.1 : 0.9);
+    if (LUX === 2) K.line(X0, 7.0, X0 + CW, 7.0, 'C9D6EA', 0.6);
+    else K.rr(X0 - 0.16, 0.9, CW + 0.32, 6.08, 0.14, 'FFFFFF', LUX === 1 ? 'DDE3EC' : 'C9D6EA', 0.75, LUX === 1 ? 1 : 0.74);
+  }
+  function footL(K, no, total) {
+    K.t((LUXCH ? LUXCH.no + '  ' + rp(LUXCH.title) + '     ' : '') + no + ' / ' + total, X0 + CW, 0.13, 12, false, LUX === 3 ? '2A344A' : '55607A', 'right');
+    K.runs([{ t: '본 자료 = ', col: RDC.foot }, { t: '일반적 정보 제공 목적', b: true, col: RDC.ink }, { t: ', 실제 적용 시 개별 사안별 법률적 검토 및 ', col: RDC.foot }, { t: '전문가 자문 필수', b: true, col: RDC.ink }], X0, 7.08, 12);
+    if (RP_BRAND) K.t(luxCtr() + (RP_FO ? '  ' + RP_FO.replace(' ', '') : ''), X0 + CW, 7.08, 12, false, RDC.foot, 'right');
+  }
+  /* 표지 핵심 숫자 셋(H2 왼쪽 띠) = 화면 계산 값 그대로(M.kpi, 최선안) */
+  function luxKeys(M) {
+    var KP = M.kpi, P = M.plan, b = P ? bestW(P) : null, out = [['현재 상속세', ek(KP.t0)], [M.gy + '년 후 상속세', ek(KP.t1)]];
+    out.push(b && !b.base ? ['최선안 세부담 감소', ek(-b.diff)] : ['순자산', ek(KP.net)]); return out;
+  }
+  function coverL(K, M) {
+    LUXCH = null; LUXNM = M.name; var ti = M.name, cl = (M.client ? M.client + ' ' : '') + '고객님을 위한', sub = '기준일 ' + dot(M.d0) + ', 증여자 ' + M.giver,
+      by = M.today.dot + ' 작성' + (RP_BRAND ? '  |  ' + RP_FOOT + (RP_FO ? ', ' + RP_FO : '') : ''), ctr = luxCtr();
+    if (LUX === 1) { artBg(K, 'lb'); var x = 0.85, fs = K.fit(ti, W - 1.7, 42, true);
+      K.t('PRIVATE WEALTH REPORT', x, 1.55, 13, true, LG); K.line(x, 2.05, x + 3.2, 2.05, LG, 0.9);
+      K.t(cl, x, 2.35, 16, false, 'DDE4F0'); K.t(ti, x, 2.78, fs, true, 'FFFFFF'); K.t(sub, x, 3.70, 14, false, 'DDE4F0');
+      K.line(x, 6.05, W - x, 6.05, LG, 0.75); if (ctr) K.t(ctr, x, 6.25, 14, true, 'FFFFFF');
+      K.t(by, W - x, 6.27, 13, false, 'DDE4F0', 'right'); if (RP_MAIL) K.t('Email. ' + RP_MAIL, W - x, 6.27 + 13 / 72 * 1.4, 13, false, 'DDE4F0', 'right'); return; }
+    if (LUX === 2) { artBg(K, 'lb'); var sw = 3.4, ks = luxKeys(M); K.rect(0, 0, sw, H, '1F3A68');
+      K.t('핵심 숫자', 0.5, 0.75, 13, true, 'C9D6EA'); K.line(0.5, 1.12, sw - 0.45, 1.12, '8E9DB6', 0.75);
+      ks.forEach(function (k, i) { var y = 1.45 + i * 1.55; K.t(k[0], 0.5, y, 13, false, 'C9D6EA'); K.t(k[1], 0.5, y + 0.30, K.fit(k[1], sw - 0.95, 30, true), true, 'FFFFFF'); if (i < 2) K.line(0.5, y + 1.15, sw - 0.45, y + 1.15, '3E68A6', 0.75); });
+      if (ctr) K.t(ctr, 0.5, 6.85, 13, true, 'FFFFFF');
+      var x2 = sw + 0.5, fs2 = K.fit(ti, W - x2 - 0.5, 36, true);
+      K.t(cl, x2, 3.95, 16, false, '55607A'); K.t(ti, x2, 4.35, fs2, true, '1F3A68'); K.rect(x2, 5.12, 0.8, 0.05, '2F7FD0'); K.t(sub, x2, 5.35, 14, false, '2A344A');
+      K.line(x2, 6.25, W - 0.5, 6.25, 'C9D6EA', 0.75); K.t(by, x2, 6.42, 13, false, '55607A'); if (RP_MAIL) K.t('Email. ' + RP_MAIL, x2, 6.42 + 13 / 72 * 1.4, 13, false, '55607A'); return; }
+    artBg(K, 'lb'); K.rr(0, 4.45, W, H - 4.45, 0, 'FFFFFF', null, 0, 0.86); K.line(0, 4.45, W, 4.45, 'FFFFFF', 1.2);
+    var x3 = 0.85, fs3 = K.fit(ti, W - 1.7, 40, true);
+    K.t(cl, x3, 4.75, 16, false, '55607A'); K.t(ti, x3, 5.12, fs3, true, '1F3A68'); K.rect(x3, 5.88, 0.8, 0.05, '2F7FD0'); K.t(sub, x3, 6.08, 14, false, '2A344A');
+    K.t(by, x3, 6.62, 13, false, '55607A'); if (RP_MAIL) K.t('Email. ' + RP_MAIL, x3, 6.62 + 13 / 72 * 1.35, 13, false, '55607A');
+    if (ctr) K.t(ctr, W - x3, 6.62, 14, true, '1F3A68', 'right');
+  }
+  function dividerL(K, no, title) {
+    LUXCH = { no: no, title: title }; var t = rp(title), ctr = luxCtr();
+    if (LUX === 1) { artBg(K, 'ld'); K.line(4.3, 0.9, 4.3, H - 0.9, LG, 0.75);
+      K.t(no, 0.85, 1.35, 110, false, LG); K.line(0.85, 3.45, 2.35, 3.45, LG, 1.2);
+      var L = K.w(t, 34, true) > 3.2 ? K.wrap(t, 34, true, 3.2) : [t]; K.tl(L, 0.85, 3.70, 34, true, 'FFFFFF', 'left', 34 * 1.2 / 72);
+      if (ctr) K.t(ctr, 0.85, 6.85, 13, false, 'DDE4F0'); return; }
+    if (LUX === 2) { artBg(K, 'ld'); K.rect(0, 2.9, W, 0.05, '1F3A68');
+      K.t(no, 0.85, 3.45, 80, false, '2F7FD0'); K.line(2.75, 3.62, 2.75, 4.85, 'C9D6EA', 0.75);
+      var L2 = K.w(t, 34, true) > 6.6 ? K.wrap(t, 34, true, 6.6) : [t]; K.tl(L2, 3.05, 3.85, 34, true, '1F3A68', 'left', 34 * 1.2 / 72);
+      K.line(0.85, 6.7, W - 0.85, 6.7, 'C9D6EA', 0.6); if (ctr) K.t(ctr, 0.85, 6.88, 13, false, '55607A'); return; }
+    artBg(K, 'ld'); K.t(no, 0.80, 0.95, 150, false, 'FFFFFF'); K.line(0.85, 3.95, 2.85, 3.95, 'FFFFFF', 1.0);
+    var L3 = K.w(t, 34, true) > 6 ? K.wrap(t, 34, true, 6) : [t]; K.tl(L3, 0.85, 4.20, 34, true, 'FFFFFF', 'left', 34 * 1.2 / 72);
+    if (ctr) K.t(ctr, 0.85, 6.85, 13, false, 'FFFFFF');
+  }
+  function closingL(K) {
+    var bl = [RP_FOOT, RP_FO, RP_MAIL].filter(function (x) { return !!x; }).join('  |  '), ctr = luxCtr();
+    if (LUX === 1) { artBg(K, 'lb'); K.t('감사합니다', W / 2, H / 2 - 0.55, 30, true, 'FFFFFF', 'center'); K.line(W / 2 - 0.6, H / 2 + 0.05, W / 2 + 0.6, H / 2 + 0.05, LG, 0.9);
+      if (ctr) K.t(ctr, W / 2, H / 2 + 0.25, 14, true, 'FFFFFF', 'center'); if (bl) K.t(bl, W / 2, H / 2 + 0.58, 12, false, 'DDE4F0', 'center'); return; }
+    if (LUX === 2) { artBg(K, 'ld'); K.rect(0, 2.9, W, 0.05, '1F3A68'); K.t('감사합니다', W / 2, 4.05, 30, true, '1F3A68', 'center'); K.rect(W / 2 - 0.4, 4.68, 0.8, 0.05, '2F7FD0');
+      if (ctr) K.t(ctr, W / 2, 4.92, 14, true, '1F3A68', 'center'); if (bl) K.t(bl, W / 2, 5.25, 12, false, '55607A', 'center'); return; }
+    artBg(K, 'lb'); K.rr(0, 4.45, W, H - 4.45, 0, 'FFFFFF', null, 0, 0.86); K.line(0, 4.45, W, 4.45, 'FFFFFF', 1.2);
+    K.t('감사합니다', W / 2, 5.0, 30, true, '1F3A68', 'center'); K.rect(W / 2 - 0.4, 5.6, 0.8, 0.05, '2F7FD0');
+    if (ctr) K.t(ctr, W / 2, 5.85, 14, true, '1F3A68', 'center'); if (bl) K.t(bl, W / 2, 6.18, 12, false, '55607A', 'center');
+  }
   /* 쪽 머리(크레탑 rdChrome) : 진한 띠 0.88in + 왼쪽 위 머리 장식 벡터 1.5in + 흰 제목 x 0.95in 22pt */
   function chrome(K, title) { if (THEME === 'web') return chromeW(K, title); K.rect(0, 0, W, H, RDC.w); K.rect(0, 0, W, BAND, RDC.ink); var F = root.__RPFOV; if (F) F.FOV.pdf(K.doc, F.FOV.corner(1.5, BAND, false), K.IN);
     var t = rp(title), fs = K.fit(t, W - 1.35, 22, true); K.t(t, 0.95, 0.22 + (22 - fs) * 0.5 / 72, fs, true, RDC.w); }
   function foot(K, no, total) {
-    if (THEME === 'web') { if (!ARTI) K.rect(0, 7.02, W, H - 7.02, 'E8EEF6'); } else K.rect(0, 7.00, W, H - 7.00, RDC.w);
+    if (THEME === 'web' && LUX) return footL(K, no, total); if (THEME === 'web') { if (!ARTI) K.rect(0, 7.02, W, H - 7.02, 'E8EEF6'); } else K.rect(0, 7.00, W, H - 7.00, RDC.w);
     K.runs([{ t: '본 자료 = ', col: RDC.foot }, { t: '일반적 정보 제공 목적', b: true, col: RDC.ink }, { t: ', 실제 적용 시 개별 사안별 법률적 검토 및 ', col: RDC.foot }, { t: '전문가 자문 필수', b: true, col: RDC.ink }], X0, 7.08, 12);
     K.t([RP_BRAND ? RP_BRAND + (RP_FO ? ' ' + RP_FO.replace(' ', '') : '') : '', no + ' / ' + total].filter(function (x) { return !!x; }).join('   '), X0 + CW, 7.08, 12, false, RDC.foot, 'right');
   }
@@ -1211,7 +1305,7 @@
   function fname(M, ext) { return ((M.client || '고객님') + '_' + M.file + '_' + M.today.ymd).replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ') + '.' + ext; }
   function make(kind, opt) {
     var sty = opt && opt.style === 'web' ? 'web' : 'crt';   /* 양식 : 'crt' 크레탑 양식2(기본 · 종전 그대로) | 'web' 웹 디자인 */
-    return need(kind).then(function () { THEME = sty; MINF = 12; ARTI = null; return sty === 'web' && kind !== 'xlsx' ? artPrep(opt && opt.art) : null; }).then(function () { return make0(kind, opt); }).then(function (o) { THEME = 'crt'; o.art = ARTI ? ARTI.v : 0; ARTI = null; o.style = sty; if (sty === 'web') o.name = o.name.replace(/(\.[a-z]+)$/, '_웹$1'); return o; }, function (e) { THEME = 'crt'; ARTI = null; throw e; });
+    return need(kind).then(function () { THEME = sty; MINF = 12; ARTI = null; return sty === 'web' && kind !== 'xlsx' ? artPrep(opt && opt.art, opt && opt.lux) : null; }).then(function () { return make0(kind, opt); }).then(function (o) { THEME = 'crt'; o.art = ARTI ? ARTI.v : 0; o.lux = ARTI ? LUX : 0; ARTI = null; LUX = 0; LUXCH = null; LUXNM = ''; o.style = sty; if (sty === 'web') o.name = o.name.replace(/(\.[a-z]+)$/, '_웹$1'); return o; }, function (e) { THEME = 'crt'; ARTI = null; LUX = 0; LUXCH = null; LUXNM = ''; throw e; });
   }
   function make0(kind, opt) {
     return Promise.resolve().then(function () {
