@@ -1182,7 +1182,7 @@ html body #pkRoot .pv-mx tr.pv-mr.on td.pv-pk{box-shadow:inset 4px 0 0 #0B7A12!i
 #pvT .gm-b.pv-gv,#pkRoot .pv-gvc,#pkRoot .pv-gvc.on{background:#E3F1DC!important;border:2px solid #0B7A12!important;color:#1B1B1B!important}
 #pvT .gm-b.pv-gv *,#pvT .gm-b.pv-gv small,#pvT .pv-gvt{color:#1B1B1B!important}
 #pvT .gm-b.pv-gv small{color:#4B4B4B!important}
-#pkRoot .pv-rpo{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:0 0 12px;font-size:var(--fs-b);color:#343434}#pkRoot .pv-rpo input[type=text]{width:150px;min-height:36px;padding:0 8px;border:1px solid #C1C1C1;border-radius:4px;font:inherit}#pkRoot .pv-rpo input[type=checkbox]{width:18px;height:18px;vertical-align:-3px}#pkRoot #pvRpMsg{flex-basis:100%;word-break:break-all;color:#343434}#pkRoot #pvRpMsg:empty{display:none}
+#pkRoot .pv-rpo{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:0 0 12px;font-size:var(--fs-b);color:#343434}#pkRoot .pv-rpo input[type=text]{width:150px;min-height:36px;padding:0 8px;border:1px solid #C1C1C1;border-radius:4px;font:inherit}#pkRoot .pv-rpo input[type=checkbox],#pkRoot .pv-rpo input[type=radio]{width:18px;height:18px;vertical-align:-3px}#pkRoot .pv-rpsty[hidden]{display:none}#pkRoot .pv-rpsty label{margin-left:6px}#pkRoot #pvRpMsg{flex-basis:100%;word-break:break-all;color:#343434}#pkRoot #pvRpMsg:empty{display:none}
 </style><style id="spGap">/* 배우자 상자 따로 띄움 · 2026-12-20 */
 #pvT .pv-u>.pv-sp>.gm-b{border:1.5px solid #E5E5E5!important;border-radius:18px!important}
 </style><style>.fl-sw{display:flex;gap:8px;margin:0 0 14px;font-family:inherit}.fl-sw a{flex:1;display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:14px;border:2px solid #D7D7D7;background:#FFFFFF;color:#555555;text-decoration:none}.fl-sw a b{font-size:var(--fs-l);font-weight:700}.fl-sw a small{font-size:var(--fs-s)}.fl-sw a[aria-current=page]{border-color:#0B7A12;background:#0B7A12;color:#FFFFFF}</style><style id="wideSage">/* 넓은 화면 + 세이지·차콜 색(2026-12-20 아빠 「1-C 세이지+차콜」) · 좌우 여백 최소 · 시점별 막대 둥글고 옅게 · 1등안 차콜 */
@@ -1830,8 +1830,8 @@ html body{--tk:1;--t-key:calc(32px*var(--tk));--t-h1:calc(27px*var(--tk));--t-h2
 }</style></head><body><div class="wrap gm-wide" id="pkRoot">
   <h1>자산 흐름 — 그림으로 넣기</h1>
   <div id="gmMain">
-  <div class="gm-bar"><button type="button" id="pvReset">처음부터</button><span class="pv-exg"><button type="button" data-exs="all" title="아파트·상가·비상장주식·현금 보유 1인 예시">예시 고객</button></span><button type="button" id="pvRand">🎲 랜덤</button><button type="button" id="pvRpPdf" title="크레탑 보고서 양식 PDF">PDF</button><button type="button" id="pvRpPpt" title="크레탑 보고서 양식 PPT">PPT</button><button type="button" id="pvRpXls" title="근거 엑셀">엑셀</button><button type="button" id="pvRptPdf" class="pv-rptb" hidden style="display:none">보고서 PDF</button><button type="button" id="pvRptPpt" class="pv-rptb" hidden style="display:none">보고서 PPT</button></div>
-  <div class="pv-rpo" id="pvRpo"><label>고객명 <input id="pvRpName" type="text" maxlength="20" placeholder="표지 고객명" autocomplete="off"></label><label><input type="checkbox" id="pvRpApx"> 부록(계산 가정, 근거 법령)</label><span id="pvRpMsg" aria-live="polite"></span></div>
+  <div class="gm-bar"><button type="button" id="pvReset">처음부터</button><span class="pv-exg"><button type="button" data-exs="all" title="아파트·상가·비상장주식·현금 보유 1인 예시">예시 고객</button></span><button type="button" id="pvRand">🎲 랜덤</button><button type="button" id="pvRpPdf" title="보고서 PDF">PDF</button><button type="button" id="pvRpPpt" title="보고서 PPT">PPT</button><button type="button" id="pvRpXls" title="근거 엑셀">엑셀</button><button type="button" id="pvRptPdf" class="pv-rptb" hidden style="display:none">보고서 PDF</button><button type="button" id="pvRptPpt" class="pv-rptb" hidden style="display:none">보고서 PPT</button></div>
+  <div class="pv-rpo" id="pvRpo"><label>고객명 <input id="pvRpName" type="text" maxlength="20" placeholder="표지 고객명" autocomplete="off"></label><label><input type="checkbox" id="pvRpApx"> 부록(계산 가정, 근거 법령)</label><span id="pvRpSty" class="pv-rpsty" hidden>보고서 양식 <label><input type="radio" name="pvRpSty" value="crt"> 크레탑 보고서</label> <label><input type="radio" name="pvRpSty" value="web"> 웹 디자인</label></span><span id="pvRpMsg" aria-live="polite"></span></div>
   <div class="gm-gd"><details><summary>입력 순서 : ① 가족 · 수증자 → ② 현재 자산 → ③ 이전 플랜 비교</summary><ol>
     <li data-gd2><button type="button"><b>② 현재 자산</b> <span>「＋ 재산 입력」 · 「명의」로 공동명의 · 「이전」로 이전 대상 재산 고르기</span></button></li>
     <li data-gd1><button type="button"><b>① 가족 · 수증자</b> <span>사람 눌러 가족·소득 추가 · 수증자 체크</span></button></li>
@@ -3775,13 +3775,21 @@ html body{--tk:1;--t-key:calc(32px*var(--tk));--t-h1:calc(27px*var(--tk));--t-h2
   /* 보고서 PDF·PPT·엑셀(크레탑 보고서 양식2 · 2026-12-20 아빠 「응」 · 일꾼 그림판크레탑덱) — 누를 때만 geurim-report.js + 라이브러리(/taxcalc/lib/) 읽음 · 숫자 = __GM.report() 화면 함수 값 그대로 */
   (function () {
     var nm = $('pvRpName'), ap = $('pvRpApx'), msg = $('pvRpMsg'), busy = false;
+    /* 양식 고르기(2026-12-23 아빠 「정기홍으로 로그인하면 크레탑보고서형식pdf로도 뽑을수 있고 지금 웹디자인형태 pdf도」) : 아빠 로그인(이메일 SHA-256 지문 대조 · 공개 코드에 이메일 글자를 안 둠) = 크레탑·웹 디자인 고르기 칸 · 그 밖(로그인 안 함, 다른 사람) = 웹 디자인만 · PDF·PPT 같이 · 엑셀 = 양식 없음 */
+    var DADH = ['75ff5802b9d9492e3beddc012f7e17bc2ed65070f8018b9cb1c3228c857ffd12', '11ecc4d445c6bcae1b6d787b85a00cfc898890dd2b81b5dea033aea53b4dcd69'], styBox = $('pvRpSty'), dad = false, SK = 'ghfo.geurim.rpsty';
+    function setDad(v) { dad = !!v; if (styBox) styBox.hidden = !dad; }
+    function hex(b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
+    window.__GMUSERCHG = function () { var u = window.__GMUSER, e = u && u.email ? String(u.email).trim().toLowerCase() : ''; if (!e || !(window.crypto && crypto.subtle)) return setDad(false); crypto.subtle.digest('SHA-256', new TextEncoder().encode(e)).then(function (b) { setDad(DADH.indexOf(hex(b)) >= 0); }, function () { setDad(false); }); };
+    (function () { var v = 'crt'; try { v = localStorage.getItem(SK) || 'crt'; } catch (e) {} if (styBox) [].forEach.call(styBox.querySelectorAll('input'), function (r) { r.checked = r.value === v; r.onchange = function () { try { localStorage.setItem(SK, r.value); } catch (e) {} }; }); })();
+    function style() { if (!dad || !styBox) return 'web'; var r = styBox.querySelector('input:checked'); return r ? r.value : 'crt'; }
+    window.__GMRPSTYLE = style;
     setTimeout(function () { var top = document.querySelector('#gmMain .pv-top'), o = $('pvRpo'); if (top && o && o.parentNode !== top) top.appendChild(o); }, 0);   /* 맨 위 줄(처음부터·글씨 크기·로그인) 안 맨 끝 = 한 줄 아래로 */
     function sync() { if (nm && nm.value !== (S.client || '')) nm.value = S.client || ''; }
     if (nm) { sync(); nm.oninput = function () { S.client = nm.value.trim(); }; setInterval(function () { if (document.activeElement !== nm) sync(); }, 1500); }
     function loadJs(u) { return new Promise(function (ok, no) { var x = document.createElement('script'); x.src = u; x.onload = ok; x.onerror = function () { no(new Error(u + ' 판독 불가')); }; document.head.appendChild(x); }); }
     function go(kind) {
-      if (busy) return; busy = true; var t0 = Date.now(), lab = { pdf: 'PDF', pptx: 'PPT', xlsx: '엑셀' }[kind]; msg.textContent = lab + ' 만드는 중…';
-      (window.GMRP ? Promise.resolve() : loadJs('geurim-report.js?v=8')).then(function () { return window.GMRP.make(kind, { apx: !!(ap && ap.checked) }); })
+      if (busy) return; busy = true; var t0 = Date.now(), sty = style(), lab = { pdf: 'PDF', pptx: 'PPT', xlsx: '엑셀' }[kind] + (kind !== 'xlsx' ? (sty === 'web' ? '(웹 디자인)' : '(크레탑 양식)') : ''); msg.textContent = lab + ' 만드는 중…';
+      (window.GMRP ? Promise.resolve() : loadJs('geurim-report.js?v=9')).then(function () { return window.GMRP.make(kind, { apx: !!(ap && ap.checked), style: sty }); })
         .then(function (o) { window.GMRP.save(o); msg.textContent = lab + ' 받음 — ' + o.name + ' (' + Math.round((Date.now() - t0) / 100) / 10 + '초)' + (o.info && o.info.over && o.info.over.length ? ' · ⚠ ' + o.info.over.join(', ') + '쪽 넘침' : ''); },
           function (e) { msg.textContent = lab + ' 생성 불가 : ' + (e && e.message || e); }).then(function () { busy = false; });
     }
@@ -3818,6 +3826,7 @@ html body{--tk:1;--t-key:calc(32px*var(--tk));--t-h1:calc(27px*var(--tk));--t-h2
     function modal(h, fn) { ov.innerHTML = '<div class="pv-accm" role="dialog" aria-modal="true"><button type="button" class="pv-accx" aria-label="닫기">×</button>' + h + '<div class="pv-accmsg" id="pvAm"></div></div>'; ov.hidden = false; ov.querySelector('.pv-accx').onclick = function () { ov.hidden = true; }; if (fn) fn(); }
     function msg(t, bad) { var m = $('pvAm'); if (m) { m.textContent = t; m.className = 'pv-accmsg' + (bad ? ' bad' : ''); } }
     function ui() {
+      window.__GMUSER = user; if (window.__GMUSERCHG) window.__GMUSERCHG();   /* 보고서 양식 고르기 칸(아빠 로그인만) */
       if (!sb) { box.innerHTML = '<small>저장 기능 준비 중</small>'; return; }
       if (!user) { box.innerHTML = '<button type="button" id="pvLi" class="pv-accb">로그인 · 고객 저장</button>'; $('pvLi').onclick = loginBox; return; }
       if (!pw) { box.innerHTML = '<span class="pv-accn">' + esc(user.email) + '</span><button type="button" id="pvUl" class="pv-accb">🔒 잠금 풀기</button><button type="button" id="pvLo" class="pv-accb s">로그아웃</button>'; $('pvUl').onclick = unlockBox; $('pvLo').onclick = logout; return; }
