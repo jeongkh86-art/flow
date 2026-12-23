@@ -87,14 +87,29 @@
   function cm(c) { if (!c || THEME !== 'web') return c; var k = String(c).replace('#', '').toUpperCase(); return WEBC[k] || k; }
   function K_(doc, IN, setF) { this.doc = doc; this.IN = IN; this.setF = setF; }
   K_.prototype.w = function (t, fs, b) { this.setF(!!b, fs, '000000'); return this.doc.getTextWidth(String(t == null ? '' : t)) / this.IN; };
+  /* 줄 나눔(2026-12-24 아빠 「30년 후 같은 것도 다음줄에 한칸띄고 후 라니까 별로 … 쉼표로 문장 줄로 넘기는것도 괜찮은거 같아」 · 기준표 L 규칙)
+     ① 띄어쓰기 단위로 채우되 2글자 이하 낱말(후, 전, 내, 대비 등)은 앞말에 붙여 홀로 넘어가지 않게
+     ② 줄이 넘칠 때 그 줄 안 쉼표가 줄 폭 55% 넘는 자리에 있으면 쉼표 뒤에서 끊음 · ③ 한 낱말이 폭보다 길면 글자 단위 */
   K_.prototype.wrap = function (t, fs, b, w) {
     var K = this, out = []; K.setF(!!b, fs, '000000');
+    var W = function (x) { return K.w(x, fs, b); };
     String(t == null ? '' : t).split('\n').forEach(function (p) {
       if (!p.trim()) return;
-      K.doc.splitTextToSize(p, Math.max(0.3, w) * K.IN).forEach(function (l) {
-        if (K.w(l, fs, b) <= w + 0.02) { out.push(l); return; }
-        var cur = ''; for (var i = 0; i < l.length; i++) { if (K.w(cur + l[i], fs, b) > w && cur) { out.push(cur); cur = l[i]; } else cur += l[i]; } if (cur) out.push(cur);
-      });
+      var raw = p.split(' '), wd = [];
+      raw.forEach(function (x) { if (!x) return; var y = x.replace(/[,.)]$/, ''); if (wd.length && /^[가-힣]+$/.test(y) && (y.length === 1 || /^(대비|이상|이하|미만|초과|감소|증가|절감|기준|합계|누적|상승)$/.test(y)) && !/[,)]$/.test(wd[wd.length - 1]) && W(wd[wd.length - 1] + ' ' + x) <= w * 0.5) wd[wd.length - 1] += ' ' + x; else wd.push(x); });
+      var cur = [];
+      var flushLong = function (x) { var c = ''; for (var i = 0; i < x.length; i++) { if (W(c + x[i]) > w && c) { out.push(c); c = x[i]; } else c += x[i]; } return c; };
+      for (var k = 0; k < wd.length; k++) {
+        var x = wd[k], cand = cur.concat([x]).join(' ');
+        if (W(cand) <= w + 0.02 || !cur.length) {
+          if (!cur.length && W(x) > w + 0.02) { var rest = flushLong(x); cur = rest ? [rest] : []; } else cur.push(x);
+          continue;
+        }
+        var cut = -1; for (var q = cur.length - 1; q > 0; q--) if (/,$/.test(cur[q - 1]) || /,$/.test(cur[q - 1].split(' ').pop())) { if (W(cur.slice(0, q).join(' ')) >= w * 0.55) cut = q; break; }
+        if (cut > 0) { out.push(cur.slice(0, cut).join(' ')); cur = cur.slice(cut); k--; continue; }
+        out.push(cur.join(' ')); cur = []; k--;
+      }
+      if (cur.length) out.push(cur.join(' '));
     });
     return out.length ? out : [''];
   };
@@ -321,7 +336,7 @@
         var ty = yy + (h - x2.tL.length * lh) / 2;
         x2.tL.forEach(function (l, li) { var m = l.hl ? pick(l.t) : null;
           if (m) K.runs([{ t: l.t.slice(0, m.index), col: RDC.body }, { t: m[0], b: true, col: RDC.em }, { t: l.t.slice(m.index + m[0].length), col: RDC.body }], cx, ty + li * lh, fsT);
-          else K.t(l.t, cx + (l.hl ? 0 : 0.18), ty + li * lh, fsT, false, RDC.body); });
+          else K.t(l.t, cx, ty + li * lh, fsT, false, RDC.body); });   /* 2026-12-24 이어지는 줄 들여쓰기 뺌(아빠 「한칸띄고 후」) */
         K.line(x, yy + h, x + Wd, yy + h, RDC.line, 0.75); yy += h; });
     } };
   }
@@ -607,8 +622,11 @@
   function kfStrip(K, kf, y) {
     var x = HX, w = KFW, iw = w - 0.28; K.rect(x, y, w, BOT - y, 'F3F6FB'); K.rect(x, y, w, 0.04, '1F3A68');
     K.t('핵심 숫자', x + 0.14, y + 0.16, 13, true, '1F3A68'); var yy = y + 0.58;
+    /* 덧말 줄 수(2026-12-24 일꾼 공개올리기) : 쉼표 줄 나눔으로 덧말이 3줄이 되면 2줄 자르기가 「본인 개인 매입 대비」를 지웠음 → 띠 높이 안에 들면 4줄까지, 안 들면 전처럼 2줄 */
+    var LH = 12 * 1.22 / 72, kfH = function (n) { return kf.slice(0, 3).reduce(function (a, k) { var L = K.wrap(rp(k[0]), 12, false, iw).slice(0, 2), v = tx(k[1]), vf = K.fit(v, iw, 22, true), sn = k[3] ? Math.min(n, K.wrap(rp(k[3]), 12, false, iw).length) : 0; return a + L.length * LH + 0.05 + vf * 1.2 / 72 + 0.04 + sn * LH + 0.34; }, 0); };
+    var SUBN = (y + 0.58 + kfH(4) <= BOT - 0.05) ? 4 : 2;
     kf.slice(0, 3).forEach(function (k, i) {
-      var L = K.wrap(rp(k[0]), 12, false, iw).slice(0, 2), v = tx(k[1]), vf = K.fit(v, iw, 22, true), sL = k[3] ? K.wrap(rp(k[3]), 12, false, iw).slice(0, 2) : [];
+      var L = K.wrap(rp(k[0]), 12, false, iw).slice(0, 2), v = tx(k[1]), vf = K.fit(v, iw, 22, true), sL = k[3] ? K.wrap(rp(k[3]), 12, false, iw).slice(0, SUBN) : [];
       if (i) { K.line(x + 0.14, yy - 0.16, x + w - 0.14, yy - 0.16, 'C9D6EA', 0.6); }
       K.tl(L, x + 0.14, yy, 12, false, '55607A', 'left', 12 * 1.22 / 72); yy += L.length * 12 * 1.22 / 72 + 0.05;
       K.t(v, x + 0.14, yy, vf, true, k[2] ? '2F7FD0' : '1F3A68'); yy += vf * 1.2 / 72 + 0.04;
