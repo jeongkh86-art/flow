@@ -330,29 +330,121 @@
     c.runs.forEach(function (r) { r.t.split(/(\s+)/).forEach(function (wd) { if (!wd) return; var ww = K.w(wd, c.fs, r.b); if (cur + ww > aw && cur > 0 && lines.length < 2) { lines.push([]); cur = 0; if (/^\s+$/.test(wd)) return; } lines[lines.length - 1].push({ t: wd, b: r.b, col: r.col }); cur += ww; }); });
     lines.forEach(function (L, i) { K.runs(L, X0 + 0.18, TOP + 0.08 + i * c.fs * 1.3 / 72, c.fs); });
   }
+  /* ══ 웹 디자인 배경 그림(2026-12-23 아빠 「너무 심심한데 … 배경에 건물이라던지 … 새벽유리 그라데이션도 없고」 · 일꾼 그림판PDF꾸미기)
+     - 모두 이 파일이 캔버스에 직접 그림(남의 사진·그림 없음) · ③ 사진 = 우리 크레탑 양식 맺음 사진(fovimg.js close) 흐림
+     - 300ppi JPEG · PDF = 쪽 바탕 그림(같은 그림 한 번만 넣음) · PPT = 슬라이드 배경(글 칸은 그대로 편집)
+     - ART : 1 유리 빌딩 선화 + 새벽 그라데이션 | 2 도시 스카이라인 실루엣 + 띠 | 3 양식 건물 사진 흐림 + 유리판(기본 · 세린 추천) · GMRP.make(kind, {style:'web', art:1|2|3}) · big = 표지, 간지, 맺음 / page = 내용 쪽 ══ */
+  var ART_DEF = 3, ART = 3, ARTI = null, APX = 300;
+  function hx2(c) { c = c.replace('#', ''); return [parseInt(c.slice(0, 2), 16), parseInt(c.slice(2, 4), 16), parseInt(c.slice(4, 6), 16)]; }
+  function rgba(c, a) { var v = hx2(c); return 'rgba(' + v[0] + ',' + v[1] + ',' + v[2] + ',' + a + ')'; }
+  function mixc(a, b, t) { var x = hx2(a), y = hx2(b); return '#' + [0, 1, 2].map(function (i) { var v = Math.round(x[i] + (y[i] - x[i]) * t); return (v < 16 ? '0' : '') + v.toString(16); }).join(''); }
+  function seeded(s) { s = s >>> 0 || 1; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  function cnv(w, h) { var c = document.createElement('canvas'); c.width = Math.round(w * APX); c.height = Math.round(h * APX); var g = c.getContext('2d'); g.scale(APX, APX); return { c: c, g: g }; }
+  function glow(g, x, y, r, col, a) { var rg = g.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, rgba(col, a)); rg.addColorStop(1, rgba(col, 0)); g.fillStyle = rg; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  /* 새벽 유리 바탕 : 위 하늘청 → 아래 새벽 살구빛 + 화면 G1 빛 번짐 다섯(흰, 하늘 셋, 옅은 하늘) · s = 세기 0~1 */
+  function dawn(g, w, h, s) {
+    var lg = g.createLinearGradient(0, 0, 0, h);
+    lg.addColorStop(0, mixc('#E8EEF6', '#C3D4EC', s)); lg.addColorStop(0.55, mixc('#EDF1F8', '#E3E7F4', s)); lg.addColorStop(1, mixc('#EFEFF4', '#F2E1DA', s));
+    g.fillStyle = lg; g.fillRect(0, 0, w, h);
+    glow(g, w * 0.04, h * 0.03, 2.9, '#FFFFFF', 0.95); glow(g, w, h * 0.12, 2.6, '#CDDEF5', 0.85 * (0.5 + s / 2)); glow(g, w * 0.85, h * 0.55, 3.5, '#B0C8EC', 0.75 * s + 0.2);
+    glow(g, w * 0.05, h * 0.70, 3.2, '#C4D4F0', 0.8 * (0.4 + s / 2)); glow(g, w * 0.6, h, 3.0, '#E8F0FC', 0.9);
+    glow(g, w * 0.78, h * 0.98, 3.4, '#F6D9CC', 0.55 * s); glow(g, w * 0.30, h * 0.92, 2.6, '#E2DCF4', 0.45 * s);   /* 새벽 살구, 옅은 라일락 */
+  }
+  /* ① 유리 빌딩 선화 : 바닥 base, x0~x1 사이 탑 n개 · a = 진하기 */
+  function towers(g, x0, x1, base, hmax, a, seed) {
+    var R = seeded(seed), xs = [], x = x0;
+    while (x < x1 - 0.2) { var w = (0.42 + R() * 0.55) * hmax / 4.2; xs.push([x, Math.min(w, x1 - x)]); x += w * (0.78 + R() * 0.3); }
+    xs.forEach(function (q, i) {
+      var tx = q[0], tw = q[1], th = hmax * (0.45 + R() * 0.55) * (i % 3 === 1 ? 1 : 0.86), top = base - th, cut = R(), sl = tw * (0.12 + R() * 0.25);
+      var P = cut < 0.4 ? [[tx, base], [tx, top + sl], [tx + tw, top], [tx + tw, base]] : cut < 0.7 ? [[tx, base], [tx, top], [tx + tw, top + sl], [tx + tw, base]] : [[tx, base], [tx, top + sl * 0.6], [tx + tw * 0.25, top + sl * 0.6], [tx + tw * 0.25, top], [tx + tw * 0.75, top], [tx + tw * 0.75, top + sl * 0.6], [tx + tw, top + sl * 0.6], [tx + tw, base]];
+      var path = function () { g.beginPath(); P.forEach(function (p, k) { if (k) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); }); g.closePath(); };
+      g.save(); path(); var lg = g.createLinearGradient(tx, 0, tx + tw, 0); lg.addColorStop(0, rgba('#FFFFFF', 0.55 * a)); lg.addColorStop(0.5, rgba('#BCD0EC', 0.45 * a)); lg.addColorStop(1, rgba('#7FA3D6', 0.40 * a)); g.fillStyle = lg; g.fill(); g.clip();
+      g.strokeStyle = rgba('#1F3A68', 0.16 * a); g.lineWidth = 0.006; for (var fy = base - 0.07; fy > top; fy -= 0.075) { g.beginPath(); g.moveTo(tx, fy); g.lineTo(tx + tw, fy); g.stroke(); }
+      g.strokeStyle = rgba('#1F3A68', 0.10 * a); for (var mx = tx + 0.11; mx < tx + tw; mx += 0.11) { g.beginPath(); g.moveTo(mx, top); g.lineTo(mx, base); g.stroke(); }
+      g.fillStyle = rgba('#FFFFFF', 0.42 * a); g.beginPath(); g.moveTo(tx + tw * 0.15, base); g.lineTo(tx + tw * 0.55, base); g.lineTo(tx + tw * 1.05, top - 0.2); g.lineTo(tx + tw * 0.65, top - 0.2); g.closePath(); g.fill();
+      g.restore(); path(); g.strokeStyle = rgba('#1F3A68', 0.55 * a); g.lineWidth = 0.014; g.stroke();
+    });
+    g.strokeStyle = rgba('#1F3A68', 0.35 * a); g.lineWidth = 0.012; g.beginPath(); g.moveTo(x0 - 0.2, base); g.lineTo(x1, base); g.stroke();
+  }
+  /* ② 스카이라인 실루엣 층 : 뒤(옅음) → 앞(남색) · win = 앞층 불 켜진 창 */
+  function skyline(g, x0, x1, base, hmax, col, a, seed, win) {
+    var R = seeded(seed), x = x0; g.fillStyle = rgba(col, a); g.beginPath(); g.moveTo(x0, base);
+    var W2 = [];
+    while (x < x1) { var w = (0.18 + R() * 0.42) * hmax / 2.2, h = hmax * (0.25 + R() * 0.75), t = R(), xe = Math.min(x1, x + w);
+      g.lineTo(x, base - h);
+      if (t < 0.18) { g.lineTo(x + (xe - x) * 0.45, base - h); g.lineTo(x + (xe - x) * 0.47, base - h - hmax * 0.12); g.lineTo(x + (xe - x) * 0.53, base - h - hmax * 0.12); g.lineTo(x + (xe - x) * 0.55, base - h); }
+      else if (t < 0.36) { g.lineTo(x + (xe - x) * 0.3, base - h); g.lineTo(x + (xe - x) * 0.3, base - h - hmax * 0.08); g.lineTo(x + (xe - x) * 0.7, base - h - hmax * 0.08); g.lineTo(x + (xe - x) * 0.7, base - h); }
+      else if (t < 0.5) { g.lineTo(xe, base - h - hmax * 0.1); }
+      g.lineTo(xe, base - h); g.lineTo(xe, base - (t < 0.5 ? h * 0.6 : h * 0.4)); W2.push([x, xe, base - h]); x = xe; }
+    g.lineTo(x1, base); g.closePath(); g.fill();
+    if (win) { g.fillStyle = rgba('#FFFFFF', 0.22); W2.forEach(function (q) { for (var yy = q[2] + 0.06; yy < base - 0.05; yy += 0.065) for (var xx = q[0] + 0.04; xx < q[1] - 0.05; xx += 0.06) if (R() < 0.33) g.fillRect(xx, yy, 0.028, 0.022); }); }
+  }
+  /* ③ 사진 위 새벽빛(흰 번짐 왼쪽 위, 살구빛 오른쪽 아래) */
+  function dawnTop(g, x, w) { g.save(); g.beginPath(); g.rect(x, 0, w, H); g.clip(); glow(g, x + w * 0.05, H * 0.04, 3.2, '#FFFFFF', 0.6); glow(g, x + w * 0.85, H * 0.95, 3.6, '#F6D9CC', 0.45); glow(g, x + w * 0.3, H * 0.9, 2.8, '#E2DCF4', 0.35); g.restore(); }
+  function photoOf(cb) { var F = root.__RPFOV; if (!F || !F.close) return cb(null); var im = new Image(); im.onload = function () { cb(im); }; im.onerror = function () { cb(null); }; im.src = 'data:image/jpeg;base64,' + F.close; }
+  /* ③ 사진 흐림 + 남색 물들임 + 밝게 : 줄여 그렸다 다시 키워 흐림(모든 브라우저) */
+  function photo(g, im, x, y, w, h, light, blur) {
+    var sw = Math.max(40, Math.round(im.width / blur)), sh = Math.round(sw * im.height / im.width), t = document.createElement('canvas'); t.width = sw; t.height = sh;
+    var tg = t.getContext('2d'); tg.imageSmoothingQuality = 'high'; tg.drawImage(im, 0, 0, sw, sh);
+    var r = Math.max(w / im.width, h / im.height), dw = im.width * r, dh = im.height * r;
+    g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.imageSmoothingQuality = 'high'; g.drawImage(t, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+    g.globalCompositeOperation = 'color'; g.fillStyle = '#3E68A6'; g.fillRect(x, y, w, h); g.globalCompositeOperation = 'source-over';
+    var lg = g.createLinearGradient(0, y, 0, y + h); lg.addColorStop(0, rgba('#F3F6FB', light)); lg.addColorStop(1, rgba('#E8EEF6', light * 0.8)); g.fillStyle = lg; g.fillRect(x, y, w, h); g.restore();
+  }
+  function jpg(o) { return o.c.toDataURL('image/jpeg', 0.9).replace(/^data:image\/jpeg;base64,/, ''); }
+  /* 그림 셋 만들기(보고서 만들 때 한 번) → ARTI = {big, div, page} base64 */
+  function artPrep(v) {
+    ART = +v || ART_DEF; if (typeof document === 'undefined') { ARTI = null; return Promise.resolve(); }
+    return new Promise(function (ok) { (ART === 3 ? photoOf : function (cb) { cb(null); })(function (im) {
+      try {
+        var B = cnv(W, H), D = cnv(W, H), Pg = cnv(W, H), g;
+        if (ART === 1) {
+          g = B.g; dawn(g, W, H, 1); towers(g, 5.9, W + 0.3, H - 0.05, 5.6, 1, 7); towers(g, -0.3, 2.2, H - 0.05, 2.6, 0.55, 11);
+          g = D.g; dawn(g, W, H, 0.9); towers(g, 7.0, W + 0.3, H - 0.05, 6.4, 1, 23);
+          g = Pg.g; dawn(g, W, H, 0.35); towers(g, 7.6, W + 0.1, 0.9, 0.78, 0.5, 31);
+        } else if (ART === 2) {
+          g = B.g; dawn(g, W, H, 1); skyline(g, -0.1, W + 0.1, H - 1.05, 3.0, '#BCD0EC', 0.85, 3); skyline(g, -0.1, W + 0.1, H - 1.05, 2.1, '#7FA3D6', 0.75, 5); skyline(g, -0.1, W + 0.1, H - 1.0, 1.25, '#1F3A68', 1, 9, 1);
+          g.fillStyle = '#1F3A68'; g.fillRect(0, H - 1.05, W, 1.05); g.fillStyle = '#2F7FD0'; g.fillRect(0, H - 1.05, W, 0.04);
+          g = D.g; dawn(g, W, H, 0.9); skyline(g, 6.85, W + 0.1, H - 0.62, 3.6, '#BCD0EC', 0.85, 13); skyline(g, 6.85, W + 0.1, H - 0.62, 2.5, '#7FA3D6', 0.75, 17); skyline(g, 6.85, W + 0.1, H - 0.6, 1.5, '#1F3A68', 1, 19, 1);
+          g.fillStyle = '#1F3A68'; g.fillRect(0, H - 0.62, W, 0.62); g.fillStyle = '#2F7FD0'; g.fillRect(0, H - 0.62, W, 0.035);
+          g = Pg.g; dawn(g, W, H, 0.35); skyline(g, 7.55, W + 0.1, 0.9, 0.62, '#BCD0EC', 0.55, 29); skyline(g, 7.85, W + 0.1, 0.9, 0.42, '#7FA3D6', 0.35, 37); g.fillStyle = '#1F3A68'; g.fillRect(0, 0, W, 0.055);
+        } else {
+          g = B.g; dawn(g, W, H, 0.8); if (im) { photo(g, im, 0, 0, W, H, 0.45, 9); dawnTop(g, 0, W); }
+          g = D.g; dawn(g, W, H, 0.8); if (im) { var td = cnv(W - 6.1, H); photo(td.g, im, 0, 0, W - 6.1, H, 0.35, 7); dawnTop(td.g, 0, W - 6.1); var md = td.g.createLinearGradient(0, 0, 0.7, 0); md.addColorStop(0, 'rgba(0,0,0,1)'); md.addColorStop(1, 'rgba(0,0,0,0)'); td.g.globalCompositeOperation = 'destination-out'; td.g.fillStyle = md; td.g.fillRect(0, 0, 0.7, H); g.drawImage(td.c, 6.1, 0, W - 6.1, H); }   /* 유리 판(~6.75in)이 사진 앞머리에 살짝 걸침 */
+          g = Pg.g; dawn(g, W, H, 0.35); if (im) { var t = cnv(W - 7.0, 0.9); photo(t.g, im, 0, 0, W - 7.0, 0.9, 0.62, 6); var m = t.g.createLinearGradient(0, 0, W - 7.0, 0); m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(0.28, 'rgba(0,0,0,0)'); t.g.globalCompositeOperation = 'destination-out'; t.g.fillStyle = m; t.g.fillRect(0, 0, W - 7.0, 0.9); Pg.g.drawImage(t.c, 7.0, 0, W - 7.0, 0.9); }
+        }
+        var Pl = cnv(W, H); dawn(Pl.g, W, H, 0.35); if (ART === 2) { Pl.g.fillStyle = '#1F3A68'; Pl.g.fillRect(0, 0, W, 0.055); }
+        ARTI = { big: jpg(B), div: jpg(D), page: jpg(Pg), plain: jpg(Pl), v: ART };
+      } catch (e) { ARTI = null; }
+      ok(); }); });
+  }
+  /* 쪽 바탕 그림 : PDF = 쪽 전체 그림(같은 그림 alias 한 번) · PPT = 슬라이드 배경 */
+  function artBg(K, k) { if (!ARTI || !ARTI[k]) return false; var d = K.doc; if (typeof d.bgImg === 'function') { d.bgImg(ARTI[k]); return true; } K.img(ARTI[k], 0, 0, W, H, 'GM_ART' + ARTI.v + k); return true; }
   /* ══ 웹 디자인 판(THEME 'web') : 서리 바탕 + 흰 유리 판 + 남색 글 + 하늘청 강조 띠 ══ */
-  function bgW(K) { K.rect(0, 0, W, H, 'E8EEF6'); }   /* 서리 바탕 한 색(번짐 동그라미는 내용 상자와 겹쳐 뺌 · ⑨도형 가림) */
-  function chromeW(K, title) { bgW(K); K.rr(X0 - 0.16, 0.9, CW + 0.32, 6.12, 0.14, 'FFFFFF', 'C9D6EA', 0.75, 0.72);
+  function bgW(K, k) { if (!artBg(K, k || 'page')) K.rect(0, 0, W, H, 'E8EEF6'); }   /* 서리 바탕 한 색(번짐 동그라미는 내용 상자와 겹쳐 뺌 · ⑨도형 가림) */
+  function chromeW(K, title) { var t0 = rp(title); bgW(K, X0 + 0.2 + K.w(t0, K.fit(t0, W - 1.4, 22, true), true) > 7.35 ? 'plain' : 'page'); K.rr(X0 - 0.16, 0.9, CW + 0.32, 6.12, 0.14, 'FFFFFF', 'C9D6EA', 0.75, 0.72);
     var t = rp(title), fs = K.fit(t, W - 1.4, 22, true); K.rr(X0, 0.30, 0.075, 0.40, 0.035, '2F7FD0'); K.t(t, X0 + 0.20, 0.30 + (22 - fs) * 0.5 / 72, fs, true, '1F3A68'); }
-  function coverW(K, M) { bgW(K); K.rr(1.25, 1.55, W - 2.5, 4.35, 0.22, 'FFFFFF', 'C9D6EA', 0.9, 0.72);
-    var ti = M.name, fs = K.fit(ti, W - 3.4, 40, true), cx = W / 2;
-    K.t((M.client ? M.client + ' ' : '') + '고객님을 위한', cx, 2.30, 16, false, '55607A', 'center');
-    K.t(ti, cx, 2.78, fs, true, '1F3A68', 'center'); K.rr(cx - 0.45, 3.62, 0.9, 0.06, 0.03, '2F7FD0');
-    K.t('기준일 ' + dot(M.d0) + ', 증여자 ' + M.giver, cx, 3.98, 14, false, '2A344A', 'center');
-    K.t(M.today.dot + ' 작성' + (RP_BRAND ? '  |  ' + RP_FOOT + (RP_FO ? ', ' + RP_FO : '') : ''), cx, 4.85, 13, false, '55607A', 'center');
-    if (RP_MAIL) K.t('Email. ' + RP_MAIL, cx, 4.85 + 13 / 72 * 1.35, 13, false, '55607A', 'center'); }
-  function dividerW(K, no, title) { bgW(K); K.rr(0.55, 1.45, 6.2, 4.4, 0.22, 'FFFFFF', 'C9D6EA', 0.9, 0.72);
+  /* 표지 유리 판 자리 = 그림마다(① 빌딩이 오른쪽 → 판 왼쪽 · ② 스카이라인 아래 → 판 위 · ③ 가운데) */
+  function coverBox() { return !ARTI ? [1.25, 1.55, W - 2.5, 4.35] : ARTI.v === 1 ? [0.7, 1.55, 5.55, 4.35] : ARTI.v === 2 ? [1.6, 0.85, W - 3.2, 4.0] : [1.25, 1.55, W - 2.5, 4.35]; }
+  function coverW(K, M) { bgW(K, 'big'); var B = coverBox(), y0 = B[1]; K.rr(B[0], B[1], B[2], B[3], 0.22, 'FFFFFF', 'C9D6EA', 0.9, ARTI ? 0.8 : 0.72);
+    var ti = M.name, fs = K.fit(ti, B[2] - 0.9, 40, true), cx = B[0] + B[2] / 2;
+    K.t((M.client ? M.client + ' ' : '') + '고객님을 위한', cx, y0 + 0.75, 16, false, '55607A', 'center');
+    K.t(ti, cx, y0 + 1.23, fs, true, '1F3A68', 'center'); K.rr(cx - 0.45, y0 + 2.07, 0.9, 0.06, 0.03, '2F7FD0');
+    K.t('기준일 ' + dot(M.d0) + ', 증여자 ' + M.giver, cx, y0 + 2.43, 14, false, '2A344A', 'center');
+    K.t(M.today.dot + ' 작성' + (RP_BRAND ? '  |  ' + RP_FOOT + (RP_FO ? ', ' + RP_FO : '') : ''), cx, y0 + 3.30, 13, false, '55607A', 'center');
+    if (RP_MAIL) K.t('Email. ' + RP_MAIL, cx, y0 + 3.30 + 13 / 72 * 1.35, 13, false, '55607A', 'center'); }
+  function dividerW(K, no, title) { bgW(K, 'div'); K.rr(0.55, 1.45, 6.2, 4.4, 0.22, 'FFFFFF', 'C9D6EA', 0.9, ARTI ? 0.8 : 0.72);
     K.t(no, 0.95, 1.80, 96, true, '2F7FD0'); K.rr(0.95, 3.62, 1.2, 0.06, 0.03, '1F3A68');
     var t = rp(title), fs = 34, L = K.w(t, fs, true) > 5.2 ? K.wrap(t, fs, true, 5.2) : [t]; K.tl(L, 0.95, 3.90, fs, true, '1F3A68', 'left', fs * 1.2 / 72);
-    if (RP_BRAND) K.t(RP_BRAND, 0.575, 7.08, 12, false, '7D8AA3'); }
-  function closingW(K) { bgW(K); K.rr(2.4, 2.55, W - 4.8, 2.4, 0.22, 'FFFFFF', 'C9D6EA', 0.9, 0.75);
-    K.t('감사합니다', W / 2, H / 2 - 0.40, 28, true, '1F3A68', 'center'); K.rr(W / 2 - 0.4, H / 2 + 0.12, 0.8, 0.05, 0.025, '2F7FD0');
-    if (RP_BRAND) K.t([RP_FOOT, RP_FO, RP_MAIL].filter(function (x) { return !!x; }).join('  |  '), W / 2, H / 2 + 0.36, 12, false, '55607A', 'center'); }
+    if (RP_BRAND) K.t(RP_BRAND, 0.575, 7.08, 12, false, ARTI && ARTI.v === 2 ? 'FFFFFF' : '7D8AA3'); }
+  function closingW(K) { bgW(K, 'big'); K.rr(2.4, ARTI && ARTI.v === 2 ? 1.6 : 2.55, W - 4.8, 2.4, 0.22, 'FFFFFF', 'C9D6EA', 0.9, ARTI ? 0.8 : 0.75); var dy = ARTI && ARTI.v === 2 ? -0.95 : 0;
+    K.t('감사합니다', W / 2, H / 2 - 0.40 + dy, 28, true, '1F3A68', 'center'); K.rr(W / 2 - 0.4, H / 2 + 0.12 + dy, 0.8, 0.05, 0.025, '2F7FD0');
+    if (RP_BRAND) K.t([RP_FOOT, RP_FO, RP_MAIL].filter(function (x) { return !!x; }).join('  |  '), W / 2, H / 2 + 0.36 + dy, 12, false, '55607A', 'center'); }
   /* 쪽 머리(크레탑 rdChrome) : 진한 띠 0.88in + 왼쪽 위 머리 장식 벡터 1.5in + 흰 제목 x 0.95in 22pt */
   function chrome(K, title) { if (THEME === 'web') return chromeW(K, title); K.rect(0, 0, W, H, RDC.w); K.rect(0, 0, W, BAND, RDC.ink); var F = root.__RPFOV; if (F) F.FOV.pdf(K.doc, F.FOV.corner(1.5, BAND, false), K.IN);
     var t = rp(title), fs = K.fit(t, W - 1.35, 22, true); K.t(t, 0.95, 0.22 + (22 - fs) * 0.5 / 72, fs, true, RDC.w); }
   function foot(K, no, total) {
-    if (THEME === 'web') { K.rect(0, 7.02, W, H - 7.02, 'E8EEF6'); } else K.rect(0, 7.00, W, H - 7.00, RDC.w);
+    if (THEME === 'web') { if (!ARTI) K.rect(0, 7.02, W, H - 7.02, 'E8EEF6'); } else K.rect(0, 7.00, W, H - 7.00, RDC.w);
     K.runs([{ t: '본 자료 = ', col: RDC.foot }, { t: '일반적 정보 제공 목적', b: true, col: RDC.ink }, { t: ', 실제 적용 시 개별 사안별 법률적 검토 및 ', col: RDC.foot }, { t: '전문가 자문 필수', b: true, col: RDC.ink }], X0, 7.08, 12);
     K.t([RP_BRAND ? RP_BRAND + (RP_FO ? ' ' + RP_FO.replace(' ', '') : '') : '', no + ' / ' + total].filter(function (x) { return !!x; }).join('   '), X0 + CW, 7.08, 12, false, RDC.foot, 'right');
   }
@@ -448,6 +540,7 @@
     var I = 72, hx = function (c) { return String(c || '000000').replace('#', '').toUpperCase(); };
     P.newSlide = function (kind) { var F = root.__RPFOV;
       { this.sl = this.pres.addSlide(); this.sl.background = { color: 'FFFFFF' }; } };
+    P.bgImg = function (b64) { this.sl.background = { data: 'image/jpeg;base64,' + b64 }; };   /* 웹 디자인 배경 그림 = 슬라이드 배경(글 칸 편집 그대로) */
     P.divImg = function (F) { /* 간지 사진 = 슬라이드에 직접(흰 바탕 네모 위 · 마스터에 두면 흰 네모가 덮음 — 2026-12-14 아빠 「챕터마다 옆에 건물 사진 없다」) */ this.sl.addImage({ data: 'image/jpeg;base64,' + F.div, x: F.FOV.DV.px, y: 0, w: F.FOV.DV.pw, h: 7.5 }); this.n++; };
     P.setFont = function (n, st) { try { this.real.setFont(n, st); } catch (e) {} this.bold = st === 'bold'; };
     P.setFontSize = function (v) { this.real.setFontSize(v); this.fs = v; };
@@ -1111,14 +1204,14 @@
   function need(kind) { var L = []; if (kind === 'xlsx') { if (!root.ExcelJS) L.push(load('exceljs.min.js')); } else { if (!(root.jspdf && root.jspdf.jsPDF)) L.push(load('jspdf.umd.min.js')); if (!root.__FSPDF) L.push(load('fspdf.js')); if (!root.__RPFOV) L.push(load('fovimg.js')); if (kind === 'pptx' && !root.PptxGenJS) L.push(load('pptxgen.bundle.js')); } return Promise.all(L); }
   function build(opt) {
     var G = root.__GM; if (!G || !G.report) throw new Error('화면 준비 전');
-    var D = G.report(); D.apx = !!(opt && opt.apx); D.name = '상속·증여 자산 이전 플랜 검토'; D.file = '자산이전플랜'; D.today = today(); D.client = tx(D.client || '').slice(0, 20); D.d0given = true;
+    var D = G.report(); D.apx = !!(opt && opt.apx); D.name = '상속세 절감 플랜(그림형)';   /* 2026-12-23 아빠 1번(약속 714) — 종전 「상속·증여 자산 이전 플랜 검토」 */ D.file = '자산이전플랜'; D.today = today(); D.client = tx(D.client || '').slice(0, 20); D.d0given = true;
     D.mk = function (K) { NUMS = []; var sp = chapters(K, D); D.nums = NUMS; return sp; };
     return D;
   }
   function fname(M, ext) { return ((M.client || '고객님') + '_' + M.file + '_' + M.today.ymd).replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ') + '.' + ext; }
   function make(kind, opt) {
     var sty = opt && opt.style === 'web' ? 'web' : 'crt';   /* 양식 : 'crt' 크레탑 양식2(기본 · 종전 그대로) | 'web' 웹 디자인 */
-    return need(kind).then(function () { THEME = sty; MINF = 12; return make0(kind, opt); }).then(function (o) { THEME = 'crt'; o.style = sty; if (sty === 'web') o.name = o.name.replace(/(\.[a-z]+)$/, '_웹$1'); return o; }, function (e) { THEME = 'crt'; throw e; });
+    return need(kind).then(function () { THEME = sty; MINF = 12; ARTI = null; return sty === 'web' && kind !== 'xlsx' ? artPrep(opt && opt.art) : null; }).then(function () { return make0(kind, opt); }).then(function (o) { THEME = 'crt'; o.art = ARTI ? ARTI.v : 0; ARTI = null; o.style = sty; if (sty === 'web') o.name = o.name.replace(/(\.[a-z]+)$/, '_웹$1'); return o; }, function (e) { THEME = 'crt'; ARTI = null; throw e; });
   }
   function make0(kind, opt) {
     return Promise.resolve().then(function () {

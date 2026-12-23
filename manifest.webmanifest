@@ -1,7 +1,7 @@
 {
  "id": "/flow/",
- "name": "자산 흐름 세금 계산기",
- "short_name": "자산 흐름",
+ "name": "상속세 절감 플랜(그림형)",
+ "short_name": "상속세 절감 플랜",
  "start_url": "./geurim.html",
  "scope": "./",
  "display": "standalone",
