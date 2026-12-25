@@ -1555,7 +1555,7 @@
 
     }
     if (SI) { /* 04 이전 플랜 비교 */
-    var pg4 = [];
+    var pg4 = [], RSK = null, RSKf = null;
     if (!P) pg4.push({ title: '이전 플랜 비교', concl: '이전 플랜 미산출 — ' + M.planWhy, blocks: [note(K, CW, ['현재 자산에서 이전 대상 재산 선택, 수증자 지정 후 재출력'])] });
     else {
       var allW = P.ways, cols = wayCols(M, allW);
@@ -1568,7 +1568,7 @@
       var trows = ordW.map(function (w) { var i = R.indexOf(w); return [(w.base ? '' : w.ref ? '(참고) ' : (i + 1) + '. ') + w.name].concat(cols.map(function (c) { return N('04 세목 ' + w.name + ' ' + c[0], w[c[1]] || 0, { way: w.name, col: c[0] }); })).concat([N('04 세액 합계 ' + w.name, w.total, { way: w.name, col: 'tt' })]); });
       var naR = (P.na || []).map(function (x) { return x[0] + ' = 적용 불가(' + x[1] + ')'; });
       pg4.push({ title: '방법별 세목 비교', concl: '세목별 세액 = 이전 시 세액 + ' + gy + '년 후 상속세 + ' + gy + '년 보유 및 소득 세액 합계 · 증여세 = 수증자 증여세·특정법인 증여의제 증여세 + 연부연납 가산금', blocks: [table(K, CW, { head: ['방법(순위)'].concat(cols.map(function (c) { return c[0]; })).concat(['세액 합계']), rows: trows, hi: (function () { var o = {}; ordW.forEach(function (w, i) { if (w.key === best.key && !w.base) o[i] = 1; }); return o; })(), fs: 12, py: 0.04, px: 0.05, cols: [{ f: 2.4, al: 'left' }].concat(cols.map(function () { return { f: 1.1, al: 'right' }; })).concat([{ f: 1.2, al: 'right', b: true }]) })]
-        .concat(!best.base ? [note(K, CW, (function () { var rs = P.mode === 'one' ? riskOf(String(best.key).split('|')[0].replace(/^mix@\d+/, 'mix'), best.side, best) : [].concat.apply([], (P.items || []).map(function (it) { return riskOf(String(it.k).replace(/^mix@?\d*/, 'mix'), it.side); })).filter(function (x, i, a) { return a.indexOf(x) === i; }); return ['1순위 ' + best.name + ' 실행 리스크'].concat(rs.concat((best.chk || []).map(tx)).slice(0, 3)); })(), { red: 1 })] : []) });
+        .concat(!best.base ? [RSK = (RSKf = function (w) { return note(K, w, (function () { var rs = P.mode === 'one' ? riskOf(String(best.key).split('|')[0].replace(/^mix@\d+/, 'mix'), best.side, best) : [].concat.apply([], (P.items || []).map(function (it) { return riskOf(String(it.k).replace(/^mix@?\d*/, 'mix'), it.side); })).filter(function (x, i, a) { return a.indexOf(x) === i; }); return ['1순위 ' + best.name + ' 실행 리스크'].concat(rs.concat((best.chk || []).map(tx)).slice(0, 3)); })(), { red: 1 }); })(CW)] : []) });
       /* (옛 「추천 방법 세목별 증감」 폭포 쪽 = 2026-12-20 아빠 「15쪽 빼기」 · 세목 비교 표와 겹침 · 실행 리스크 글은 세목 비교 쪽 아래로) */
       if (P.per) { var pk = P.per.filter(function (r) { return !r.base; }), kb = P.per.filter(function (r) { return r.base; })[0];
         /* 시점(열)마다 세액 가장 적은 방법 = 진한 붉은 바탕 + 흰 굵은 글(2026-12-21 아빠 「상속개시시점별 가장 유리한 전략을 강조해서 … 색칠」 · 기준표 E5 「열마다 최선 칸」 = 특정 시점 하나만 강조와 다름) · 현상유지보다 나은 방법이 없는 열 = 현상유지 칸 */
@@ -1593,7 +1593,7 @@
         var SLG = legend(K, CW, [[RDC.mid, '신고납부 세액'], [RDC.ink, '연부연납 세액'], ['EDE6DA', '연한 칸 = 당해 가용 자금'], [RDC.red, '자금 부족']].concat(F.inh ? [[RDC.bar2, '상속세']] : [])), DLT = F.dl ? '증여일이 속하는 달 말일 + 3개월 → 1차 신고 ' + dt2(F.dl) + '까지' : '', FP0 = F.people.filter(function (p) { return p.now > 0.5 || p.yr > 0.5; })[0] || F.people[0] || {},
           SNT = M.easy ? kvT(K, H2ON ? HW : CW, [['신고기한', DLT], ['수증자 공통 자금출처', '보유 ' + ek(FP0.now || 0) + ', 연 축적 ' + ek(FP0.yr || 0) + (F.rent ? ' + 수증 부동산 임대 순수익 50%' : '')], ['당해 가용 자금', '보유 자금출처 + 연 축적 − 기납부세액'], ['연부연납', '증여세 2천만원 초과, 납세담보 제공, 일반 5년(과세특례 15년), 가산금 부담']].filter(function (r) { return r[1]; })) : (DLT ? note(K, H2ON ? HW : CW, ['신고기한 = ' + DLT]) : null), SCo = concl(K, SCC + SHL);
         SF = schedFig(K, H2ON ? HW : CW, F, M.easy, BOT - bodyTop(SCo) - SLG.h - 0.16 - (SNT ? SNT.h + 0.16 : 0) - 0.02);
-        var FT = fundTbl(K, F, F0, M); if (FT) pg4.push(FT);   /* 2026-12-25 요청 「자금출처 부분 더 보완해준다더니 빼버렸네」 — 법인 길에도 */
+        var FT = fundTbl(K, F, F0, M); if (FT) { pg4.push(FT); if (RSK) { pg4.forEach(function (p) { if (p.blocks.indexOf(RSK) >= 0) p.blocks = p.blocks.filter(function (b) { return b !== RSK; }); }); FT.blocks.push(RSKf(FT.wide && H2ON ? HW : CW)); } }   /* 2026-12-25 요청 「자금출처 부분 더 보완해준다더니 빼버렸네」 — 법인 길에도 */
         if (SF) pg4.push({ title: '수증자별 납부 타임테이블 — ' + tx(F.lab), concl: SCC + SHL, wide: H2ON ? 1 : 0, blocks: [SF, SLG].concat(SNT ? [SNT] : []) });
         if (SF) { var RG = readGuide(K, F, M); if (RG) pg4.push(RG); }
         if (!SF) pg4.push({ title: '수증자별 연도별 납부 일정 — ' + tx(F.lab), concl: SCC + SHL,
