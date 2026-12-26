@@ -2471,9 +2471,9 @@ var HTX = (function () {
       ['biz', '가업상속공제 적용 자산(§97의2④)', 'c'], ['bizDecAcq', '피상속인 취득가액', 'm'], ['bizInhV', '상속개시일 현재 자산가액', 'm'], ['bizRate', '개인가업 가업상속공제적용률 %(공제금액 ÷ 가업상속재산)', 'n'], ['bizCorp', '법인가업(적용률 = 사업무관자산 뺀 자산 ÷ 총자산 · §163의2③2호)', 'c'], ['bizTot', '법인 총자산가액(상증법 평가)', 'm'], ['bizNon', '사업무관자산(상증령 §15⑤2호)', 'm'],
       ['split', '토지·건물 함께 거래 — 기준시가 안분(§100②③)', 'c'], ['spLand', '계약서 토지 가액', 'm'], ['spBldg', '계약서 건물 가액', 'm'], ['spLandStd', '토지 기준시가', 'm'], ['spBldgStd', '건물 기준시가', 'm'], ['spExc', '다른 법령으로 구분 · 철거 후 토지만 사용(§166⑧)', 'c'], ['spPart', '이 계산 대상', 's:all=전체|land=토지분|bldg=건물분', 'all'],
       ['auto', '실지거래가액 확인 안 됨 — 추계 순서 자동(§176의2③)', 'c'], ['tradeV', '매매사례가액(취득일 전후 3개월)', 'm'], ['tradeD', '매매사례 거래일', 'd'], ['appr1', '감정가액 1', 'm'], ['appr2', '감정가액 2', 'm'], ['apprD', '감정평가기준일', 'd'], ['acqStd', '취득 당시 기준시가', 'm'], ['saleStd', '양도 당시 기준시가', 'm']],
-    uf: [['type', '유형', 's:=없음|lowSell=특수관계인에게 시가보다 낮게 양도(§101① · §167③④)|highBuy=특수관계인에게서 시가보다 높게 취득(§167④)|highSellCorp=특수관계법인에 고가양도 — 상여·배당 처분(§96③1호)|highSell=특수관계법인 외 자에게 고가양도(§96③2호)|corpLow=특수관계법인에게서 저가 취득 — 처분액(§163⑩2호)', ''],
+    uf: [['type', '유형', 's:=없음|lowSell=특수관계인에게 시가보다 낮게 양도(§101① · §167③④)|highBuy=특수관계인에게서 시가보다 높게 취득(§167④)|highSellCorp=특수관계법인에 고가양도 — 상여·배당 처분(§96③1호)|highSell=특수관계법인 외 자에게 고가양도(§96③2호가목)|corpLow=특수관계법인에게서 저가 취득 — 처분액(§163⑩2호)', ''],
       ['fmv', '시가(양도·취득일 전후 3개월 · 상증법 준용 §167⑤)', 'm'], ['listed', '주권상장법인 주식(법인세법 시가 · 3억원·5% 기준 없음 §167⑦)', 'c'], ['corpOK', '개인·법인 거래 — 법인세법 §52 부당행위 아님(§167⑥)', 'c'],
-      ['giftV', '상증법 §35 증여재산가액(§96③2호가)', 'm'], ['disp', '법인세법 §67 배당·기타소득 처분액(§96③2호나 · §161의3 / §163⑩2호)', 'm']],
+      ['giftV', '상증법 §35 증여재산가액(§96③2호가목)', 'm'], ['disp', '법인세법 §67 배당·기타소득 처분액(§96③2호나 · §161의3 / §163⑩2호)', 'm']],
     dt: [['on', '특수관계인에게 증여받은 자산을 수증자가 10년 안 양도(이월과세 대상 배우자·직계존비속 제외)', 'c'], ['giftD', '증여일(등기부 소유기간 기준 §97의2③ 준용)', 'd'], ['donorAcq', '증여자 취득가액', 'm'], ['donorAcqD', '증여자 취득일', 'd'], ['donorExp', '증여자 필요경비', 'm'],
       ['giftTax', '수증자 증여세(산출세액 − 공제·감면)', 'm'], ['donorOther', '증여자 같은 해 다른 양도소득금액', 'm'], ['real', '양도소득이 수증자에게 실질 귀속(§101② 단서)', 'c']],
     gx: [['expr', '협의매수·수용으로 양도', 'c'], ['exprNotice', '사업인정고시일(고시일 소급 2년 이전 증여 → 배제 §97의2②1호)', 'd'], ['donorCapex', '증여자가 지출한 자본적지출·양도비(§97의2①2호)', 'm'],
@@ -2641,7 +2641,7 @@ var HTX = (function () {
       F.push('특수관계법인에 고가양도 + 상여·배당 처분 → 양도가액 = 법인세법 §52 시가 ' + won0(fmv) + '(소득세법 §96③1호 · 처분액은 종합소득)'); I.sale = fmv;
     } else if (t === 'highSell') {
       var g = b3M(q.giftV), ds = I.saleDate >= '2026-01-01' ? b3M(q.disp) : 0, au = false; if (!b3has(q.giftV) && fmv > 0 && I.sale > fmv) { g = BK.unfair({ price: I.sale, fmv: fmv, related: true }).gift || 0; au = true; } I.sale = Math.max(0, I.sale - g - ds);
-      F.push('특수관계법인 외 자에게 고가양도 → 양도가액 − 증여재산가액 ' + won0(g) + (au ? '(상증법 §35① 특수관계 : (대가 − 시가) − MIN(시가 30%, 3억원) 자동)' : '') + (ds ? ' − 배당·기타소득 처분액 ' + won0(ds) + '(§96③2호나 · 시행령 §161의3)' : '') + ' = ' + won0(I.sale) + '(소득세법 §96③2호)');
+      F.push('특수관계법인 외 자에게 고가양도 → 양도가액 − 증여재산가액 ' + won0(g) + (au ? '(상증법 §35① 특수관계 : (대가 − 시가) − MIN(시가 30%, 3억원) 자동)' : '') + (ds ? ' − 배당·기타소득 처분액 ' + won0(ds) + '(§96③2호나 · 시행령 §161의3)' : '') + ' = ' + won0(I.sale) + '(소득세법 §96③2호가목)');
       if (b3M(q.disp) && I.saleDate < '2026-01-01') F.push('§96③2호나(배당·기타소득 처분액 차감)는 2026.1.1. 이후 양도분부터(소득세법 부칙 제21221호 §6 · 원문 확인) → 이 양도는 처분액 안 뺌');
     } else if (t === 'corpLow') {
       var ad = b3M(q.disp) || (fmv > I.acq ? fmv - I.acq : 0); I.acq += ad;
@@ -2917,7 +2917,7 @@ var HTX = (function () {
       F.push((ra || da ? '✓ ' : '✗ ') + '특정주식·부동산과다법인 판정 : ' + (q3.golf ? '라목 골프장·스키장·휴양시설·부동산업 + 부동산 등 ' + re + '%(80% 이상 · 시행령 §158⑧)' : '다목 부동산 등 ' + re + '%(50% 이상) · 과점주주 ' + hp + '%(50% 초과 §158①) · 3년 안 양도 ' + s3 + '%(50% 이상 ②)') + (ra || da ? ' → 기타자산(§94①4호' + (ra ? '라' : '다') + ' · ② 주식 규정보다 먼저) · 세율 = 기본세율' + (q3.nbOver ? ' + 10%p(비사업용 토지 50% 이상 §104①9호)' : '') + ' · 양도시기 = 50% 이상 양도되는 날(§162①10호)' : ' → 일반 주식'));
       if (ra || da) { I.kind = 'other'; q.otherType = ra ? 'reCorp' : 'special'; if (q3.nbOver) q.nbHeavy = true; CK.push('부동산 등 비율 = 자산총액(장부가 · 토지·건물은 기준시가 큰 값, 무형자산·1년 안 차입·증자 현금 뺌 §158④⑤) 중 부동산 등 + 다른 법인 주식 × 그 법인 비율(§158⑥⑦)'); }
     }
-    if (I.kind === 'other' && q3.goodAlone) return zero('영업권만 따로 양도 — 양도소득 아님 · 기타소득(소득세법 §21①7호 · 필요경비 60% 시행령 §87 1의2호 · 이 계산 밖)');
+    if (I.kind === 'other' && q3.goodAlone) return zero('영업권만 따로 양도 — 양도소득 아님 · 기타소득(소득세법 §21①7호 · 필요경비 60% 시행령 §87 1호의2 · 이 계산 밖)');
     if (I.kind === 'other' && q3.ichukSep) return zero('이축권 가액을 따로 감정해 신고 — 양도소득 아님 · 기타소득(§94①4호마 단서 · 이 계산 밖)');
     if (I.kind === 'trust' && q3.trustSec) return zero('자본시장법 수익증권·투자신탁 수익권 — 신탁 수익권 양도소득 아님(§94①6호 괄호 · 배당·집합투자 과세)');
     if (I.kind === 'trust' && q3.trustCtl) CK.push('신탁 수익권 양도로 신탁재산 지배·통제 이전 = 신탁재산 자체 양도(§94①6호 단서) → 신탁재산 종류(토지·건물 등) 탭으로 다시 계산');
@@ -3111,7 +3111,7 @@ var HTX = (function () {
         var ap = +I.nb.areaPct > 0 ? Math.min(100, +I.nb.areaPct) / 100 : NJ.over;
         if (ap >= 1) I.kind = 'nonbiz'; else { I._nbArea = { ratio: ap, area: NJ.area, overArea: NJ.overArea }; F.push('기준면적 넘는 ' + NJ.overArea + '㎡ / ' + NJ.area + '㎡ = 비사업용 부분 ' + (ap * 100).toFixed(2) + '%' + (+I.nb.areaPct > 0 ? '(가액 비율 입력)' : '(면적 비율)') + ' → 따로 계산해 합산(소득세법 §104⑤ 후단)'); if (!(+I.nb.areaPct > 0)) D.push('비사업용 면적 부분 가액 = 면적 비율'); }
       } F.push((NJ.nonbiz ? '✗ ' : '✓ ') + '비사업용 토지 판정(' + ({ farm: '농지', forest: '임야', ranch: '목장용지', bare: '나대지·잡종지', houseLand: '주택부수토지', villa: '별장' }[I.nb.jimok] || '토지') + ') : ' + NJ.why + (was !== I.kind ? ' → 「' + (I.kind === 'nonbiz' ? '비사업용 토지' : '주택 외 토지') + '」로 계산' : ''));
-      if (I.kind === 'nonbiz' || I._nbArea) { var NHs = YS.nbHist(I); if (NHs) { I._nbHist = NHs; F.push('비사업용 토지 세율·장특 연혁 : ' + (NHs.why || '') + (NHs.lt === '2016' ? ' · 2016년 양도 장특 보유기간 2016.1.1.부터' : NHs.lt === 'none' ? ' · 장기보유특별공제 없음' : '')); if (NHs.rate === 'b' && I.nb.designated) CK.push('2009.3.16.~2012.12.31. 취득 + 지정지역 : 부칙 §14①(§104①4~9호 대신 기본세율)과 §104④3호 관계 [확인 필요]'); } }
+      if (I.kind === 'nonbiz' || I._nbArea) { var NHs = YS.nbHist(I); if (NHs) { I._nbHist = NHs; F.push('비사업용 토지 세율·장특 연혁 : ' + (NHs.why || '') + (NHs.lt === '2016' ? ' · 2016년 양도 장특 보유기간 2016.1.1.부터' : NHs.lt === 'none' ? ' · 장기보유특별공제 없음' : '')); if (NHs.rate === 'b' && I.nb.designated) CK.push('2009.3.16.~2012.12.31. 취득 + 지정지역 : 부칙(법률 제9270호) §14① = §104①4~9호 대신 기본세율, 지정지역 가산(§104④3호)은 부칙 §14① 문언에 없어 별도 적용'); } }
       if ((I.kind === 'nonbiz' || I._nbArea) && I.nb.designated && !I.nb.designPre) { I._desig = true; F.push('지정지역 비사업용 토지 : 기본세율 + 20%p 후보(소득세법 §104④3호) · 지금 지정지역이 있는지(§104의2 고시) [확인 필요]'); }
       CK.push('사업용 기간 = 지목별 요건(농지 재촌·자경 §168의8, 임야 재촌 §168의9, 목장 축산·기준면적 §168의10, 그 밖 토지 재산세 별도합산·분리과세 §168의11)을 서류로 확인해 넣은 값 · 면적 일부만 비사업용이면 면적 비율 안분 [확인 필요]');
     }
@@ -3394,7 +3394,7 @@ var ACQ = (function () {
     var n = { newSmall: '신축 소형주택(다가구·연립·다세대·도시형, 영 §28의4②1호)', oldSmall: '소형 기축주택 + 60일 이내 임대등록(영 §28의4②2호)', unsold: '지방 준공 후 미분양 아파트(영 §28의4②3호)' }[k];
     return { ok: ok, why: w, n: n };
   }
-  var HXN = { inh: '상속 5년 이내(영 §28의4⑥3호)', low: '시가표준액 1억원(수도권 밖 2억원) 이하 주택(⑥1호가목, 정비구역 등 제외)', uns: '지방 준공 후 미분양 아파트(2026년 취득분, ⑥1호바목)', off: '시가표준액 1억원 이하 오피스텔(⑥4호)', land: '시가표준액 1억원 이하 부속토지만(⑥5호)',
+  var HXN = { inh: '상속 5년 이내(영 §28의4⑥3호)', low: '시가표준액 1억원(수도권 밖 2억원) 이하 주택(⑥1호가목, 정비구역 등 제외)', uns: '지방 준공 후 미분양 아파트(2024.1.10.~2026.12.31. 취득분, ⑥1호바목, 7호)', off: '시가표준액 1억원 이하 오피스텔(⑥4호)', land: '시가표준액 1억원 이하 부속토지만(⑥5호)',
     small: '2024.1.10.~ 소형 신축·기축, 신축 오피스텔 등(⑥7~9호)', etc: '그 밖(가정어린이집·노인복지·사원임대·주택건설사업자 신축 보유·혼인 전 주택 등 ⑥1·2·6호)' };
   function major(Iin) {
     var I = JSON.parse(JSON.stringify(Iin)), err = [], why = [], dual = [], dflt = [], flags0 = [];
@@ -3460,7 +3460,7 @@ var ACQ = (function () {
     return o;
   }
   var RLF = {
-    unsold: { n: '지방 준공 후 미분양 아파트 감면(지특법 §33의3④)', law: '지특법 §33의3④', pct: 25, ord: 1, cause: ['buy'] },
+    unsold: { n: '지방 준공 후 미분양 아파트 감면(지특법 §33의3④⑤)', law: '지특법 §33의3④', pct: 25, ord: 1, cause: ['buy'] },
     rent: { n: '임대사업자 임대주택 감면(지특법 §31의3②1호)', law: '지특법 §31의3②1호, §177의2①', pct: 100, min: 1, nong0: 1, cause: ['buy'] },
     rent50: { n: '장기임대주택 20호 이상 감면(지특법 §31의3②2호)', law: '지특법 §31의3②2호', pct: 50, nong0: 1, cause: ['buy'] },
     poor: { n: '서민주택 감면(지특법 §33②)', law: '지특법 §33②', pct: 100, nong0: 1, cause: ['buy'] },
@@ -3494,8 +3494,8 @@ var ACQ = (function () {
         fg.famLow = { gap: fgp, total: fg.total, rate: fg.rate, adopted: 'gift', decl: { total: fd.total, total10: fd.total10, base: fd.base, rate: fd.rate } };
         fg.declared = fd;
         fg.dual = (fg.dual || []).filter(function (s) { return !/^배우자·직계존비속에게서 산 주택/.test(s); });
-        fg.dual.unshift('배우자·직계존비속 저가 매매 — 차액 ' + won0(fgp) + (fgp >= R.famAmt ? '(3억원 이상)' : '(시가인정액의 30% 이상)') + ' : 대가 증명과 무관하게 증여 취득 의제(§7⑪4호 단서, 영 §11의3, 2026.1.1. 이후 취득분) → 시가인정액 ' + won0(fmv) + ' 증여 기준 ' + won0(fg.total) + '(본값) / 유상(실제 대가 ' + won0(fpr) + ') 기준 ' + won0(fd.total));
-        (fg.notes = fg.notes || []).unshift('배우자·직계존비속으로부터 시가인정액보다 ' + won0(fgp) + ' 낮은 대가로 취득 → 차액 3억원 또는 시가인정액의 30% 이상으로 대가 증명과 무관하게 증여 취득(§7⑪4호 단서, 영 §11의3) — 과세표준 = 시가인정액');
+        fg.dual.unshift('배우자·직계존비속 저가 매매 — 차액 ' + won0(fgp) + (fgp >= R.famAmt ? '(3억원 이상)' : '(시가인정액의 30% 이상)') + ' : 대가 증명과 무관하게 증여 취득 의제(§7⑪4호 각 목 외의 부분 단서, 영 §11의3, 부칙 법률 제21308호 §3 = 2026.1.1. 이후 취득분) → 시가인정액 ' + won0(fmv) + ' 증여 기준 ' + won0(fg.total) + '(본값) / 유상(실제 대가 ' + won0(fpr) + ') 기준 ' + won0(fd.total));
+        (fg.notes = fg.notes || []).unshift('배우자·직계존비속으로부터 시가인정액보다 ' + won0(fgp) + ' 낮은 대가로 취득 → 차액 3억원 또는 시가인정액의 30% 이상으로 대가 증명과 무관하게 증여 취득(§7⑪4호 각 목 외의 부분 단서, 영 §11의3) — 과세표준 = 시가인정액');
         return fg;
       }
     }
@@ -3771,7 +3771,7 @@ var ACQ = (function () {
         var g2 = I.mv - I.price;
         if (g2 >= R.famAmt || g2 * 100 >= I.mv * R.famRate) { var fg = sub({ fam: true, famProof: false });
           out.famLow = { gap: g2, total: fg.total, rate: fg.rate };
-          out.dual.push('배우자·직계존비속 저가 매매 — 차액 ' + won0(g2) + ' : 유상(대가 증명) ' + won0(total) + ' / 증여로 볼 때(§7⑪4호 단서, 2026 개정) ' + won0(fg.total) + ' — 위임 시행령 조문 원문 못 찾음 [확인 필요]'); }
+          out.dual.push('배우자·직계존비속 저가 매매 — 차액 ' + won0(g2) + ' : 유상(대가 증명) ' + won0(total) + ' / 증여로 볼 때(§7⑪4호 각 목 외의 부분 단서, 2026 개정) ' + won0(fg.total) + ' — 위임 시행령 조문 원문 못 찾음 [확인 필요]'); }
       }
     }
     if (I.pen && !Iin._sub) out.pen = penalty(I.pen, out);
@@ -3828,7 +3828,7 @@ var ACQ = (function () {
     if (I.tradeLaw && o.baseSrc === 'real') bl = [I.tradeName || '교환·대물변제 취득당시가액', I.tradeLaw];   
     add('base', '과세표준', o.base, bl[1], bl[0] + (I.share < 100 ? ' × 지분 ' + I.share + '%' : '') + (o.famGift ? ' · 배우자·직계존비속 매매 → 증여(§7⑪)' : ''));
     if (x.house && x.c === 'buy') { var cx = o.cntX, xn = cx ? cx.nX + cx.hx + (cx.self && cx.self.ok ? 1 : 0) : 0;
-      add('cnt', x.corp ? '취득자 = 법인' : '1세대 주택 수', x.corp ? '주택 수 무관' : o.cnt + '주택', x.corp ? '§13의2①1호' : '§13의3, 영 §28의4', !x.corp && xn ? '이번 주택 포함 ' + cx.raw + '개 − 제외 ' + xn : (x.corp ? '' : '이번 주택 포함')); }
+      add('cnt', x.corp ? '취득자 = 법인' : '1세대 주택 수', x.corp ? '주택 수 무관' : o.cnt + '주택', x.corp ? '§13의2①1호' : '§13의2① 각 호 외의 부분 괄호, §13의3, 영 §28의4', !x.corp && xn ? '이번 주택 포함 ' + cx.raw + '개 − 제외 ' + xn : (x.corp ? '' : '이번 주택 포함')); }
     add('std', '표준세율', pct(o.S), x.house && x.c === 'buy' ? '§11①8호' : x.c === 'inh' ? '§11①1호' : x.c === 'gift' ? '§11①2호' : x.c === 'new' ? '§11①3호' : x.c === 'split' ? '§11①5호·6호' : x.c === 'alter' ? '§15②' : '§11①7호');
     var hv = o.mode === 'h8' ? '8% 중과' : o.mode === 'h12' ? '12% 중과' : '중과 아님';
     if (x.house && (x.c === 'buy' || x.c === 'gift')) add('heavy', '주택 중과 판정', hv, x.c === 'gift' ? '§13의2②, 영 §28의6' : '§13의2①, 영 §28의2·§28의5', o.t2 ? '일시적 2주택' : '');
@@ -3865,18 +3865,18 @@ var ACQ = (function () {
     var g = giftPart > 0 ? calc(Object.assign({}, I, base, { cause: 'gift', part: giftPart, fam: false, relief: RB })) : null;
     var b = (!debtAsGift && Ds > 0) ? calc(Object.assign({}, I, base, { cause: 'buy', price: whole ? V : Ds, part: Ds, fam: false, inhNone: false }, RB && g && g.red && g.red.ok ? { reliefLeft: R.birthCut - g.red.amt } : {})) : null;
     if ((g && g.err) || (b && b.err)) return { err: (g && g.err) || b.err };
-    if (famLow) f.push('배우자·직계존비속 부담부증여 — 채무부담액과 시가인정액의 차액 ' + won0(famLow.gap) + (famLow.gap >= R.famAmt ? '(3억원 이상)' : '(시가인정액의 30% 이상)') + ' → 대가 증명과 무관하게 채무분도 증여 취득 의제(§7⑫ 단서, §7⑪4호 단서, 영 §11의3)');
+    if (famLow) f.push('배우자·직계존비속 부담부증여 — 채무부담액과 시가인정액의 차액 ' + won0(famLow.gap) + (famLow.gap >= R.famAmt ? '(3억원 이상)' : '(시가인정액의 30% 이상)') + ' → 대가 증명과 무관하게 채무분도 증여 취득 의제(§7⑫ 단서, §7⑪4호 각 목 외의 부분 단서, 영 §11의3, 부칙 법률 제21308호 §3 = 2026.1.1. 이후 취득분)');
     else if (debtAsGift && D > 0) f.push('배우자·직계존비속 부담부 증여 — 채무 인수 대가(취득자 소득, 재산 처분 등) 증명이 없으면 채무분도 증여 의제(§7⑫ 단서 → §7⑪) · 대가 증명 시 채무분 유상 취득');
     if (!debtAsGift && D > 0) f.push('채무부담액 = 취득일이 속하는 달 말일부터 3개월 이내 인수를 입증한 채무(저당권·금융채무·임대보증금 등, 영 §14의4②) · 유상분 세율 구간 = ' + (whole ? '전체 주택 취득당시가액 ' + won0(V) + '(§11①8호 후단, 조심 2023지4991)' : '채무부담액'));
     if (!I._sub && !I._alt) {    
-      if (famLow) { var a1 = burden(Object.assign({}, Iin, { burdenLow: 'N', _alt: 1 })); if (!a1.err) { famLow.alt = { total: a1.total, total10: a1.total10 }; dual.push('부담부증여 채무분 : 증여 취득 의제 ' + won0((g ? g.total : 0)) + '(본값, §7⑪4호 단서) / 채무분 유상 취득 인정 시 ' + won0(a1.total)); } }
+      if (famLow) { var a1 = burden(Object.assign({}, Iin, { burdenLow: 'N', _alt: 1 })); if (!a1.err) { famLow.alt = { total: a1.total, total10: a1.total10 }; dual.push('부담부증여 채무분 : 증여 취득 의제 ' + won0((g ? g.total : 0)) + '(본값, §7⑪4호 각 목 외의 부분 단서) / 채무분 유상 취득 인정 시 ' + won0(a1.total)); } }
       if (b && whole && (I.kind || 'house') === 'house' && b.mode === 'std') { var a2 = burden(Object.assign({}, Iin, { burdenRate: 'debt', _alt: 1 })), t1 = (g ? g.total : 0) + b.total; if (!a2.err && a2.total !== t1) dual.push('부담부증여 유상분 세율 : 전체 주택 취득당시가액 기준 ' + pct(b.S) + ' = 합계 ' + won0(t1) + '(본값, 조심 2023지4991) / 채무부담액 기준 ' + pct(a2.buy ? a2.buy.S : 0) + ' = 합계 ' + won0(a2.total)); }
     }
     [g, b].forEach(function (o) { if (o && o.dual) o.dual.forEach(function (x) { if (dual.indexOf(x) < 0 && /지방교육세|농어촌특별세/.test(x)) dual.push((o === g ? '무상분 ' : '유상분 ') + x); }); });
     var tot = (g ? g.total : 0) + (b ? b.total : 0), S = [], pr = function (k, fm) { return [['무상분', g ? fm(g[k]) : '—'], ['유상분', b ? fm(b[k]) : '—']]; }, id = function (v) { return v; };
     var add = function (i2, n, v, law, s2, pair) { S.push({ id: i2, n: n, v: v, law: law || '', s: s2 || '', pair: pair || null }); };
     add('split', '과세표준 구분', Vs, '§7⑫, §10의2⑥, 영 §14의4', debtAsGift ? '채무분도 증여(§7⑪)' : '시가인정액 − 채무부담액 / 채무부담액', [['무상분', giftPart], ['유상분', b ? Ds : 0]]);
-    if (b && (I.kind || 'house') === 'house') add('cnt', '유상분 1세대 주택 수', b.cnt + '주택', '§13의3, 영 §28의4');
+    if (b && (I.kind || 'house') === 'house') add('cnt', '유상분 1세대 주택 수', b.cnt + '주택', '§13의2① 각 호 외의 부분 괄호, §13의3, 영 §28의4');
     add('std', '표준세율', '', '§11①2호 · §11①8호', '', pr('S', pct));
     add('heavy', '중과 판정', '', '§13의2①②', '', [['무상분', g ? (g.mode === 'std' ? '중과 아님' : '12% 중과') : '—'], ['유상분', b ? (b.mode === 'h8' ? '8% 중과' : b.mode === 'h12' ? '12% 중과' : '중과 아님') : '—']]);
     add('rate', '적용 세율(취득세)', '', '', '', pr('rate', pct));
@@ -3935,7 +3935,7 @@ var ACQ = (function () {
       if (!o.red.ok) f.push(o.red.n + ' 요건 미달 — ' + o.red.why.join(', ') + ' → 감면 미적용');
       else if (o.red.rateType) {
         f.push(o.red.n + ' : 감면율 ' + o.red.pct + '%' + (o.red.ord ? '(법률 ' + (o.red.pct - o.red.ord) + '% + 조례 ' + o.red.ord + '%)' : RLF[o.red.kind].ord ? '(법률 감면율, 조례 추가 감면 최대 25%는 관할 지방자치단체 조례 확인)' : '') + ', 지방교육세도 같은 비율 감면(§151①1호다목1))');
-        f.push({ unsold: '사업주체로부터 최초 유상취득, 실제 입주기간 1년 미만 아파트', rent: '취득일부터 60일 이내 임대사업자 등록, 건축주로부터 최초 유상취득, 임대의무기간 내 매각·증여 시 추징(지특법 §31의3③)', rent50: '10년 이상 장기임대, 20호 이상 취득 또는 보유, 임대의무기간 내 매각·증여 시 추징(지특법 §31의3③)', poor: '취득일부터 3개월 이내 상시 거주 개시, 2년 이상 거주(지특법 §33③) · 40㎡, 1억원 기준은 시행령 원문 미열람', depop: '인구감소지역·인구감소관심지역 소재, 3년 이내 매각·증여 시 추징(지특법 §75의5⑥) · 주택 가액 기준은 시행령 원문 미열람', vacant: '빈집 철거일부터 3년 이내 신축 취득(지특법 §75의6①)' }[o.red.kind] + ' 요건 확인');
+        f.push({ unsold: '법정 감면 25%(지특법 §33의3④, 2026.12.31.까지), 조례 추가 감면 25% 이내(지특법 §33의3⑤), 사업주체로부터 최초 유상취득(부담부증여 제외, 법인·단체 취득 제외), 실제 입주기간 1년 미만 아파트', rent: '취득일부터 60일 이내 임대사업자 등록, 건축주로부터 최초 유상취득, 임대의무기간 내 매각·증여 시 추징(지특법 §31의3③)', rent50: '10년 이상 장기임대, 20호 이상 취득 또는 보유, 임대의무기간 내 매각·증여 시 추징(지특법 §31의3③)', poor: '취득일부터 3개월 이내 상시 거주 개시, 2년 이상 거주(지특법 §33③) · 40㎡, 1억원 기준은 시행령 원문 미열람', depop: '인구감소지역·인구감소관심지역 소재, 3년 이내 매각·증여 시 추징(지특법 §75의5⑥) · 주택 가액 기준은 시행령 원문 미열람', vacant: '빈집 철거일부터 3년 이내 신축 취득(지특법 §75의6①)' }[o.red.kind] + ' 요건 확인');
       } else {
         f.push(o.red.n + ' 요건(무주택, 거주, 1가구 1주택 등)과 3년 이내 매각·증여·임대 시 추징(§36의3④, §36의5②) 확인');
         f.push(o.red.full ? '취득세 면제(산출세액이 감면 한도 이하) → 지방교육세 0(감면율 100%, §151①1호다목1))' : '세액공제 방식 감면 → 지방교육세 경감 없음(§151①1호다목1)은 감면율을 정하는 경우)');
