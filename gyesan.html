@@ -155,7 +155,7 @@ var FX = (function () {
     return { amt: fl(r.total), jbs: fl((r.jbsPay || 0) + (r.agri || 0)) };
   }
   function cgtIn(S, sale, acq, exp, acqDate, saleDate, cnt) {
-    var X = { kind: S.kind === 'house' ? 'house' : 'land', sale: Math.round(sale), acq: Math.round(acq), exp: Math.round(exp), acqDate: acqDate, saleDate: saleDate, efile: true, unreg: false, transit: false };
+    var X = { kind: S.kind === 'house' ? 'house' : 'land', sale: Math.round(sale), acq: Math.round(acq), exp: Math.round(exp), acqDate: acqDate, saleDate: saleDate, efile: false, unreg: false, transit: false };
     if (S.kind === 'house') { X.count = cnt; X.temp2 = false; X.resY = 0; X.resM = 0; X.adjSale = S.adj; X.adjAcq = S.adj && acqDate >= '2017-08-03'; X.whole = Math.round(sale); }
     X.reform26 = S.law === 'reform'; X._noPassed = true;
     return X;
