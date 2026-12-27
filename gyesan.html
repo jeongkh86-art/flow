@@ -106,7 +106,8 @@ footer{font-size:13px;color:var(--sub);line-height:1.6;margin-top:16px}
 :focus-visible{outline:2px solid var(--accfill);outline-offset:2px}
 @media (min-width:600px){.wrap{padding-top:18px}dialog{border-radius:16px;margin:auto}}
 </style>
-<style>.fl-sw{display:flex;gap:8px;margin:0 0 14px;font-family:inherit}.fl-sw a{flex:1;display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:14px;border:2px solid #D7D7D7;background:#FFFFFF;color:#555555;text-decoration:none}.fl-sw a b{font-size:17px;font-weight:700}.fl-sw a small{font-size:13px}.fl-sw a[aria-current=page]{border-color:#0B7A12;background:#0B7A12;color:#FFFFFF}</style></head>
+<style>.fl-sw{display:flex;gap:8px;margin:0 0 14px;font-family:inherit}.fl-sw a{flex:1;display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:14px;border:2px solid #D7D7D7;background:#FFFFFF;color:#555555;text-decoration:none}.fl-sw a b{font-size:17px;font-weight:700}.fl-sw a small{font-size:13px}.fl-sw a[aria-current=page]{border-color:#0B7A12;background:#0B7A12;color:#FFFFFF}</style><meta name="robots" content="noindex"><script defer src="/taxcalc/lib/rpsty.js"></script><style id="rpGateCss">html.rp-g:not(.rp-d) body>*:not(#rpGate):not(.rp-ov){display:none!important}html.rp-d #rpGate,html:not(.rp-g) #rpGate{display:none!important}
+#rpGate{box-sizing:border-box;max-width:440px;margin:12vh auto 0;padding:32px 24px;border-radius:22px;background:#fff;text-align:center;box-shadow:0 18px 36px -26px rgba(24,40,80,.5);color:#17233B;font-size:16px;line-height:1.5}#rpGate b{display:block;font-size:20px;margin:0 0 8px}#rpGate span{display:block;color:#55607A}#rpGate button{min-width:160px;min-height:48px;margin:20px 0 0;padding:0 20px;border:0;border-radius:12px;background:linear-gradient(180deg,#2C4C82,#1F3A68);color:#fff;font:inherit;font-weight:700;cursor:pointer}@media print{html.rp-g:not(.rp-d) #rpGate{display:none!important}}</style><script>/* 2026-12-27 정기홍 로그인 전용 화면(공개 제외) */document.documentElement.classList.add('rp-g')</script></head>
 <body>
 <div class="wrap">
   <nav class="fl-sw" aria-label="자산 흐름 두 화면"><a href="./geurim.html"><b>① 그림판</b><small>가족 자산 이전 플랜 · 여러 재산 · 상속까지</small></a><a href="./gyesan.html" aria-current="page"><b>② 계산기</b><small>자산 한 건 · 취득 → 보유 → 처분 세금</small></a></nav>
@@ -552,5 +553,6 @@ var FX = (function () {
   }).catch(function (e) { snapshot(e && e.message || '읽기 실패'); });
 })();
 </script>
+<div id="rpGate"><b>로그인 전용 화면</b><span>로그인 후 이용 가능</span><button type="button" id="rpGateIn">로그인</button></div><script>document.addEventListener("DOMContentLoaded",function(){var R=window.RPSTY,b=document.getElementById("rpGateIn"),T=document.title,H=document.documentElement;if(!R||!H.classList.contains("rp-g"))return;b.onclick=function(){R.login()};R.on(function(d){document.title=d?T:"로그인 전용 화면";if(d)window.dispatchEvent(new Event("resize"))})});</script>
 </body>
 </html>
