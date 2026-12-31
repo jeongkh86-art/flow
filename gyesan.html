@@ -554,5 +554,37 @@ var FX = (function () {
 })();
 </script>
 <div id="rpGate"><b>로그인 전용 화면</b><span>로그인 후 이용 가능</span><button type="button" id="rpGateIn">로그인</button></div><script>document.addEventListener("DOMContentLoaded",function(){var R=window.RPSTY,b=document.getElementById("rpGateIn"),T=document.title,H=document.documentElement;if(!R||!H.classList.contains("rp-g"))return;b.onclick=function(){R.login()};R.on(function(d){document.title=d?T:"로그인 전용 화면";if(d)window.dispatchEvent(new Event("resize"))})});</script>
+<script data-amt-part>(function () {
+  if (window.__금액칸) return;
+  var D = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value'), NUM = /^-?\d*\.?\d*$/, U = { 조: 1e12, 억: 1e8, 만: 1e4, 원: 1 };
+  var NOT = /날짜|일자|연도|년도|기준일|취득일|양도일|증여일|상속일|생년|번호|코드|전화|YYYY|\d{8}|\d{2,4}[-.]\d{2}/;
+  var label = function (e) { var l = e.closest('label') || (e.id && document.querySelector('label[for="' + CSS.escape(e.id) + '"]')) || e.parentElement; return ((l && l.textContent.length < 200 ? l.textContent : '') + ' ' + (e.placeholder || '')).replace(/\s+/g, ' '); };
+  var strip = function (s) { return String(s).replace(/[,\s]/g, ''); };
+  function words(s) {   /* 「12억 3천만」 → 원 · 못 읽으면 null */
+    s = strip(s).replace(/원$/, ''); if (!/[조억만천백]/.test(s)) return null; var neg = s[0] === '-'; if (neg) s = s.slice(1); var t = 0, m, r = s;
+    while ((m = r.match(/^(\d*\.?\d*(?:천\d*)?(?:백\d*)?)(조|억|만)/)) && m[1]) { var p = part(m[1]); if (p === null) return null; t += p * U[m[2]]; r = r.slice(m[0].length); }
+    if (r) { var q = part(r); if (q === null) return null; t += q; } return Math.round(neg ? -t : t);
+  }
+  function part(s) { var m = s.match(/^(?:(\d*\.?\d*)천)?(?:(\d*\.?\d*)백)?(\d*\.?\d*)$/); if (!m) return null; return (m[1] !== undefined ? (+m[1] || 1) * 1000 : 0) + (m[2] !== undefined ? (+m[2] || 1) * 100 : 0) + (+m[3] || 0); }
+  function unit(e) { var m = label(e).match(/억\s?원?|만\s?원|천\s?원|원/); if (!m) return 0; return /억/.test(m[0]) ? 1e8 : /만/.test(m[0]) ? 1e4 : /천/.test(m[0]) ? 1e3 : 1; }
+  function comma(s) { s = strip(s); if (!s || !NUM.test(s)) return null; var n = s[0] === '-' ? '-' : '', p = s.replace('-', '').split('.'); return n + p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (p.length > 1 ? '.' + p[1] : ''); }
+  function raw(e) { var t = D.get.call(e), s = strip(t); if (s && NUM.test(s)) return /\d/.test(s) ? s.replace(/\.$/, '') : ''; var w = words(t), u = unit(e); if (w !== null && u) return String(+(w / u).toFixed(6)); return e.__num ? '' : t; }
+  function show(e, v) { var c = comma(v == null ? '' : v); D.set.call(e, c === null ? (v == null ? '' : v) : c); }
+  function on(e) {
+    if (e.__amt || !/^(number|text|tel)$/.test(e.type)) return; if (e.type !== 'number' && !/^(decimal|numeric)$/.test(e.inputMode)) return;
+    if (NOT.test(label(e)) || +e.min >= 1900 || (e.maxLength > 0 && e.maxLength < 6)) return;
+    var v = D.get.call(e); e.__amt = 1; e.__num = e.type === 'number';
+    if (e.__num) { e.type = 'text'; e.inputMode = e.inputMode || 'decimal'; e.setAttribute('data-amt', '1'); }
+    Object.defineProperty(e, 'value', { configurable: true, get: function () { return raw(e); }, set: function (x) { show(e, x); } });
+    Object.defineProperty(e, 'valueAsNumber', { configurable: true, get: function () { var r = raw(e); return r === '' ? NaN : +r; }, set: function (x) { show(e, isFinite(x) ? x : ''); } });
+    e.__show = function () { return D.get.call(e); }; show(e, v);
+    e.addEventListener('input', function () { var t = D.get.call(e), c = comma(t); if (c === null || c === t) return; var k = strip(t.slice(0, e.selectionStart)).length; D.set.call(e, c); for (var i = 0, n = 0; i < c.length && n < k; i++) if (c[i] !== ',') n++; try { e.setSelectionRange(i, i); } catch (x) {} }, true);
+    e.addEventListener('blur', function () { show(e, raw(e)); });
+  }
+  function css() { [].forEach.call(document.styleSheets, function (s) { if (s.__amt) return; s.__amt = 1; var walk = function (g) { var R; try { R = g.cssRules; } catch (x) { return; } for (var i = 0; R && i < R.length; i++) { var r = R[i]; if (r.selectorText && /\[type="?number"?\]/.test(r.selectorText)) { try { r.selectorText = r.selectorText.split(',').map(function (q) { return /\[type="?number"?\]/.test(q) ? q + ',' + q.replace(/\[type="?number"?\]/g, '[data-amt]') : q; }).join(','); } catch (x) {} } else if (r.cssRules) walk(r); } }; walk(s); }); }
+  function all(n) { if (n.nodeType !== 1) return; if (n.tagName === 'INPUT') on(n); [].forEach.call(n.querySelectorAll('input'), on); }
+  window.__금액칸 = { words: words, comma: comma, on: on };
+  css(); all(document.body); new MutationObserver(function (M) { M.forEach(function (m) { [].forEach.call(m.addedNodes, function (n) { if (n.tagName === 'STYLE') css(); all(n); }); }); }).observe(document.documentElement, { childList: true, subtree: true });
+})();</script><!--금액칸 끝-->
 </body>
 </html>
